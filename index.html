@@ -2238,7 +2238,11 @@ function findChannelMirror(name) {
     .trim();
   const target = clean(name);
   if (!target) return null;
-  const list = allChs();
+  const list = [
+    ...(typeof INDIA_CHANNELS !== 'undefined' ? INDIA_CHANNELS : []),
+    ...(typeof GLOBAL_CHANNELS !== 'undefined' ? GLOBAL_CHANNELS : []),
+    ...(typeof importedChannels !== 'undefined' ? importedChannels : [])
+  ];
   let found = list.find(c => c.url && !c.jio && clean(c.name) === target);
   if (found) return found;
   found = list.find(c => c.url && !c.jio && (clean(c.name).includes(target) || target.includes(clean(c.name))));
@@ -2256,7 +2260,9 @@ onCardClick = function(id) {
     const mirror = findChannelMirror(ch.name);
     if (mirror && mirror.url) {
       showToast(`▶ Playing ${ch.name} (Direct Stream)`);
-      playCh(mirror.id);
+      currentChannel = mirror;
+      if (isEchoMode || window.innerWidth <= 1024) playChInTheater(mirror.id);
+      else playCh(mirror.id);
       return;
     }
     openJioModal();
@@ -2306,9 +2312,9 @@ async function playJioChannel(ch) {
       if (mirror && mirror.url) {
         console.log(`Jio channel ${ch.name} is DASH DRM, auto-switching to direct stream:`, mirror.url);
         showToast(`🔄 Playing direct stream for ${ch.name}`);
-        ch.url = mirror.url;
-        if (inTheater) _loadHlsInTheater(ch, mirror.url);
-        else _loadHlsDesktop(ch, mirror.url);
+        currentChannel = mirror;
+        if (inTheater) playChInTheater(mirror.id);
+        else playCh(mirror.id);
         return;
       }
       const msg = 'This channel is protected with DRM (MPEG-DASH/Widevine) and requires the official JioTV app.';
@@ -2333,9 +2339,9 @@ async function playJioChannel(ch) {
     if (mirror && mirror.url) {
       console.log(`Jio getStreamUrl failed for ${ch.name}, auto-switching to direct stream:`, mirror.url);
       showToast(`🔄 Playing direct stream for ${ch.name}`);
-      ch.url = mirror.url;
-      if (inTheater) _loadHlsInTheater(ch, mirror.url);
-      else _loadHlsDesktop(ch, mirror.url);
+      currentChannel = mirror;
+      if (inTheater) playChInTheater(mirror.id);
+      else playCh(mirror.id);
       return;
     }
     const msg = `❌ JioTV stream failed: ${e.message}`;
@@ -2637,6 +2643,16 @@ function _loadHlsDesktop(ch, url) {
           const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
                         (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
           if (isDrm) {
+            const mirror = findChannelMirror(ch.name);
+            if (mirror && mirror.url && mirror.url !== url) {
+              console.log(`DRM stream for ${ch.name}, auto-switching to direct stream:`, mirror.url);
+              showToast(`🔄 Switched to direct stream for ${ch.name}`);
+              ch._proxied = false;
+              ch.url = mirror.url;
+              hls.loadSource(mirror.url);
+              hls.startLoad();
+              return;
+            }
             const msg = 'This channel is protected with DRM (SAMPLE-AES/Widevine) and requires the official JioTV app.';
             showToast('🔒 ' + msg);
             ov.style.display = 'flex';
@@ -2719,6 +2735,16 @@ function _loadHlsInTheater(ch, url) {
           const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
                         (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
           if (isDrm) {
+            const mirror = findChannelMirror(ch.name);
+            if (mirror && mirror.url && mirror.url !== url) {
+              console.log(`DRM stream in theater for ${ch.name}, auto-switching to direct stream:`, mirror.url);
+              showToast(`🔄 Switched to direct stream for ${ch.name}`);
+              ch._proxied = false;
+              ch.url = mirror.url;
+              echoHls.loadSource(mirror.url);
+              echoHls.startLoad();
+              return;
+            }
             const msg = 'This channel is protected with DRM (SAMPLE-AES/Widevine) and requires the official JioTV app.';
             showToast('🔒 ' + msg);
             setDot(ch.id, 'error');
