@@ -2229,6 +2229,22 @@ switchRegion = function(reg) {
   _origSwitchRegion(reg);
 };
 
+function findChannelMirror(name) {
+  if (!name) return null;
+  const clean = s => s.toLowerCase()
+    .replace(/[👑📺📡]/g, '')
+    .replace(/\b(hd|fhd|4k|uhd|tv)\b/gi, '')
+    .replace(/[^a-z0-9]/gi, '')
+    .trim();
+  const target = clean(name);
+  if (!target) return null;
+  const list = allChs();
+  let found = list.find(c => c.url && !c.jio && clean(c.name) === target);
+  if (found) return found;
+  found = list.find(c => c.url && !c.jio && (clean(c.name).includes(target) || target.includes(clean(c.name))));
+  return found || null;
+}
+
 // ── ON-DEMAND JIO STREAM FETCHING ──
 // Override onCardClick for jio channels
 const _origOnCardClick = onCardClick;
@@ -2236,7 +2252,16 @@ onCardClick = function(id) {
   if (currentRegion !== 'jio') { _origOnCardClick(id); return; }
   const ch = jioUiChannels.find(c => c.id === id);
   if (!ch) return;
-  if (!JIO.loggedIn) { openJioModal(); return; }
+  if (!JIO.loggedIn) {
+    const mirror = findChannelMirror(ch.name);
+    if (mirror && mirror.url) {
+      showToast(`▶ Playing ${ch.name} (Direct Stream)`);
+      playCh(mirror.id);
+      return;
+    }
+    openJioModal();
+    return;
+  }
   playJioChannel(ch);
 };
 
@@ -2277,6 +2302,15 @@ async function playJioChannel(ch) {
     ch.url = url; // cache for retry/VLC
     if (srno) ch.srno = srno;
     if (dash) {
+      const mirror = findChannelMirror(ch.name);
+      if (mirror && mirror.url) {
+        console.log(`Jio channel ${ch.name} is DASH DRM, auto-switching to direct stream:`, mirror.url);
+        showToast(`🔄 Playing direct stream for ${ch.name}`);
+        ch.url = mirror.url;
+        if (inTheater) _loadHlsInTheater(ch, mirror.url);
+        else _loadHlsDesktop(ch, mirror.url);
+        return;
+      }
       const msg = 'This channel is protected with DRM (MPEG-DASH/Widevine) and requires the official JioTV app.';
       showToast('🔒 ' + msg);
       if (!inTheater) {
@@ -2295,6 +2329,15 @@ async function playJioChannel(ch) {
       _loadHlsDesktop(ch, url);
     }
   } catch(e) {
+    const mirror = findChannelMirror(ch.name);
+    if (mirror && mirror.url) {
+      console.log(`Jio getStreamUrl failed for ${ch.name}, auto-switching to direct stream:`, mirror.url);
+      showToast(`🔄 Playing direct stream for ${ch.name}`);
+      ch.url = mirror.url;
+      if (inTheater) _loadHlsInTheater(ch, mirror.url);
+      else _loadHlsDesktop(ch, mirror.url);
+      return;
+    }
     const msg = `❌ JioTV stream failed: ${e.message}`;
     showToast(msg);
     console.error('JioTV geturl failed:', e);
@@ -2363,20 +2406,25 @@ function getJioHlsConfig(channel, streamUrl) {
 
       const t0 = performance.now();
       // Ensure target URL includes Akamai token if stream has one
-      const keyUrlWithToken = (tok && targetUrl.indexOf('__hdnea__') < 0 && targetUrl.indexOf('hdnts=') < 0)
+      let keyUrlToFetch = (tok && targetUrl.indexOf('__hdnea__') < 0 && targetUrl.indexOf('hdnts=') < 0)
         ? withToken(targetUrl, tok)
         : targetUrl;
+
+      // Replace stale/dummy srno with active playback session srno if present
+      if (chSrno && keyUrlToFetch.includes('srno=230203144000')) {
+        keyUrlToFetch = keyUrlToFetch.replace('srno=230203144000', `srno=${chSrno}`);
+      }
 
       // Clean headers for browser fetch (browser rejects custom User-Agent in fetch())
       const buildCleanHeaders = () => {
         let channelIdToUse = String(chJioId || '0');
         let srnoToUse = chSrno || '230203144000';
         try {
-          const u = new URL(keyUrlWithToken);
+          const u = new URL(keyUrlToFetch);
           const qCh = u.searchParams.get('channelid') || u.searchParams.get('channel_id') || u.searchParams.get('channelId');
-          if (qCh) channelIdToUse = qCh;
+          if (qCh && qCh !== '0') channelIdToUse = qCh;
           const qSrno = u.searchParams.get('srno');
-          if (qSrno) srnoToUse = qSrno;
+          if (qSrno && qSrno !== '230203144000') srnoToUse = qSrno;
         } catch(e) {}
 
         const raw = JIO.authHeaders(channelIdToUse, srnoToUse);
@@ -2451,7 +2499,7 @@ function getJioHlsConfig(channel, streamUrl) {
 
       // Attempt 1: Fetch via CORS proxy with Jio auth headers
       try {
-        const proxyUrl = JIO._p(keyUrlWithToken);
+        const proxyUrl = JIO._p(keyUrlToFetch);
         let res = await fetch(proxyUrl, { headers: buildCleanHeaders() });
         lastStatus = res.status;
         if (res.status === 419 || res.status === 401 || res.status === 450 || res.status === 403) {
@@ -2473,7 +2521,7 @@ function getJioHlsConfig(channel, streamUrl) {
       // Attempt 2: Fetch via proxy without custom auth headers (in case upstream blocks custom headers)
       if (!keyBuf) {
         try {
-          const proxyUrl = JIO._p(keyUrlWithToken);
+          const proxyUrl = JIO._p(keyUrlToFetch);
           const res = await fetch(proxyUrl);
           lastStatus = res.status;
           if (res.ok) {
@@ -2486,7 +2534,7 @@ function getJioHlsConfig(channel, streamUrl) {
       // Attempt 3: Direct fetch (for public CDNs or when proxy is geo-blocked)
       if (!keyBuf) {
         try {
-          const res = await fetch(keyUrlWithToken, { headers: buildCleanHeaders() });
+          const res = await fetch(keyUrlToFetch, { headers: buildCleanHeaders() });
           if (res.ok) {
             const buf = await toKeyBuffer(res);
             if (buf.byteLength === 16) keyBuf = buf;
@@ -2495,7 +2543,7 @@ function getJioHlsConfig(channel, streamUrl) {
       }
       if (!keyBuf) {
         try {
-          const res = await fetch(keyUrlWithToken);
+          const res = await fetch(keyUrlToFetch);
           if (res.ok) {
             const buf = await toKeyBuffer(res);
             if (buf.byteLength === 16) keyBuf = buf;
@@ -2576,6 +2624,16 @@ function _loadHlsDesktop(ch, url) {
       console.warn('JioTV Stream Error:', d.type, d.details, d);
       if (d.fatal) {
         if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
+          const mirror = findChannelMirror(ch.name);
+          if (mirror && mirror.url && mirror.url !== url) {
+            console.log(`Key error on ${ch.name}, auto-switching to direct stream:`, mirror.url);
+            showToast(`🔄 Playing direct stream for ${ch.name}`);
+            ch._proxied = false;
+            ch.url = mirror.url;
+            hls.loadSource(mirror.url);
+            hls.startLoad();
+            return;
+          }
           const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
                         (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
           if (isDrm) {
@@ -2648,6 +2706,16 @@ function _loadHlsInTheater(ch, url) {
       console.warn('JioTV Theater Stream Error:', d.type, d.details, d);
       if (d.fatal) {
         if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
+          const mirror = findChannelMirror(ch.name);
+          if (mirror && mirror.url && mirror.url !== url) {
+            console.log(`Key error in theater on ${ch.name}, auto-switching to direct stream:`, mirror.url);
+            showToast(`🔄 Playing direct stream for ${ch.name}`);
+            ch._proxied = false;
+            ch.url = mirror.url;
+            echoHls.loadSource(mirror.url);
+            echoHls.startLoad();
+            return;
+          }
           const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
                         (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
           if (isDrm) {

@@ -94,15 +94,14 @@ export async function onRequest(context) {
     targetHost.includes('akamaized.net') ||
     targetHost.includes('n18syndication');
   const hasJioAuth = Boolean(request.headers.get('ssotoken')) || Boolean(request.headers.get('accesstoken'));
+  const cleanPath = targetUrl.split('?')[0].toLowerCase();
   const isKey =
-    targetUrl.includes('.key') ||
-    targetUrl.includes('.pkey') ||
-    targetUrl.includes('getkey') ||
-    targetUrl.includes('/key') ||
-    Boolean(request.headers.get('channelid')) ||
-    Boolean(request.headers.get('channelId')) ||
-    Boolean(request.headers.get('channel_id')) ||
-    hasJioAuth;
+    cleanPath.endsWith('.key') ||
+    cleanPath.endsWith('.pkey') ||
+    targetUrl.includes('.pkey?') ||
+    targetUrl.includes('.key?') ||
+    targetUrl.includes('/getkey') ||
+    targetUrl.includes('/key/');
 
   // ── Forward request (strip browser WAF-triggering headers) ──
   const fwdHeaders = new Headers();
@@ -110,7 +109,7 @@ export async function onRequest(context) {
     'host', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile',
     'sec-ch-ua-platform', 'sec-ch-ua-model', 'sec-fetch-dest',
     'sec-fetch-mode', 'sec-fetch-site', 'sec-fetch-user',
-    'accept-encoding', 'accept-language', 'priority',
+    'accept', 'accept-encoding', 'accept-language', 'priority',
     'cf-connecting-ip', 'cf-ipcountry', 'cf-ray', 'cf-visitor',
     'x-forwarded-for', 'x-forwarded-proto', 'x-real-ip', 'cdn-loop'
   ]);
@@ -129,12 +128,20 @@ export async function onRequest(context) {
     fwdHeaders.set('User-Agent', jioUa);
   }
 
-  // Network18 syndication / Akamai referer fallback
-  if (targetHost.includes('n18syndication') || targetHost.includes('cnbc')) {
+  // Header rules:
+  // 1. For key decryption requests: NEVER send Referer, Origin, or Accept headers!
+  //    JioTV key endpoint (tv.media.jio.com) answers 403 to any request carrying Origin or Referer (PR #790).
+  if (isKey) {
+    fwdHeaders.delete('referer');
+    fwdHeaders.delete('origin');
+    fwdHeaders.delete('accept');
+    fwdHeaders.delete('accept-encoding');
+    fwdHeaders.delete('accept-language');
+  } else if (targetHost.includes('n18syndication') || targetHost.includes('cnbc')) {
     if (!fwdHeaders.has('referer')) {
       fwdHeaders.set('Referer', 'https://www.cnbctv18.com/');
     }
-  } else if (targetHost.includes('jiolivestreaming') || targetHost.includes('jio')) {
+  } else if (targetHost.includes('jiolivestreaming')) {
     if (!fwdHeaders.has('referer')) {
       fwdHeaders.set('Referer', 'https://jiotv.com/');
     }
