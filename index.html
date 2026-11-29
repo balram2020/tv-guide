@@ -555,7 +555,7 @@ body.echo-mode .player-panel{display:none !important}
   <div class="logo" onclick="location.reload()">📺 Universal TV Guide</div>
   <div class="hdr-r">
     <span class="live-badge">● LIVE</span>
-    <span class="stats-badge" id="statsBadge">✅ 2,070 Verified</span>
+    <span class="stats-badge" id="statsBadge">✅ 2,036 Verified</span>
     <button class="echo-btn" id="echoModeBtn" onclick="toggleEchoMode()">📺 Echo Show Mode</button>
     <button class="lock-chip" onclick="lockApp()" title="Lock Portal (2FA)">🔒 Lock</button>
     <div class="lan-chip" onclick="openEchoGuide()" title="Click for Echo Show setup guide">
@@ -573,7 +573,7 @@ body.echo-mode .player-panel{display:none !important}
       <span>🇮🇳</span> India Channels <span class="badge" id="badgeIndia">762</span>
     </button>
     <button class="region-tab" id="tabGlobal" onclick="switchRegion('global')">
-      <span>🌍</span> Global Channels <span class="badge" id="badgeGlobal">1,308</span>
+      <span>🌍</span> Global Channels <span class="badge" id="badgeGlobal">1,274</span>
     </button>
     <button class="region-tab jio-tab" id="tabJio" onclick="switchRegion('jio')">
       <span>📡</span> JioTV Premium <span class="badge" id="badgeJio">—</span>
@@ -958,7 +958,20 @@ function renderGrid(filtered) {
   const grid = document.getElementById("grid");
 
   if (!page.length) {
-    grid.innerHTML = '<div class="empty"><div class="ei">🔍</div><p>No channels found.</p></div>';
+    const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+    let crossHint = "";
+    if (q && currentRegion !== "global" && typeof GLOBAL_CHANNELS !== "undefined") {
+      const gHits = GLOBAL_CHANNELS.filter(c => c.name.toLowerCase().includes(q) || (c.group || "").toLowerCase().includes(q)).length;
+      if (gHits > 0) {
+        crossHint = `<button class="pa-btn primary" style="flex:none;padding:8px 16px;margin-top:6px" onclick="switchRegion('global')">🌍 Found ${gHits} match${gHits > 1 ? 'es' : ''} in Global Channels — View</button>`;
+      }
+    } else if (q && currentRegion !== "in" && typeof INDIA_CHANNELS !== "undefined") {
+      const iHits = INDIA_CHANNELS.filter(c => c.name.toLowerCase().includes(q) || (c.group || "").toLowerCase().includes(q)).length;
+      if (iHits > 0) {
+        crossHint = `<button class="pa-btn primary" style="flex:none;padding:8px 16px;margin-top:6px" onclick="switchRegion('in')">🇮🇳 Found ${iHits} match${iHits > 1 ? 'es' : ''} in India Channels — View</button>`;
+      }
+    }
+    grid.innerHTML = `<div class="empty"><div class="ei">🔍</div><p>No channels found.</p>${crossHint}</div>`;
     renderPager(0, 0, "pagerTop"); renderPager(0, 0, "pagerBot"); return;
   }
 
@@ -1038,7 +1051,7 @@ const HLS_CONFIG = {
   startFragPrefetch: true
 };
 
-// ── STREAM AUTH TOKEN & SIGNING HELPERS ──
+// ── STREAM AUTH TOKEN, PROXY & UNIFIED HLS PLAYER HELPERS ──
 function tokenOf(url) {
   if (!url) return '';
   const m = /[?&](__hdnea__=[^&]+)/.exec(url) || /[?&](hdnts=[^&]+)/.exec(url);
@@ -1048,8 +1061,84 @@ function tokenOf(url) {
 function withToken(u, tok) {
   if (!tok || !u) return u;
   const key = tok.split('=')[0];
-  if (u.indexOf(key) >= 0) return u;
+  if (u.indexOf(key + '=') >= 0) return u;
   return u + (u.indexOf('?') < 0 ? '?' : '&') + tok;
+}
+
+function cleanUaString(ua) {
+  return String(ua || '').replace(/^#EXTVLCOPT:http-user-agent=/i, '').trim();
+}
+
+function isProxyUrl(u) {
+  if (!u || typeof u !== 'string') return false;
+  return /\/proxy\/?(?:\?|$)/i.test(u) || (typeof JIO !== 'undefined' && JIO.PROXY && u.startsWith(JIO.PROXY));
+}
+
+function unwrapProxyUrl(u) {
+  if (!isProxyUrl(u)) return { url: u || '', ua: '', ref: '', proxied: false };
+  try {
+    const parsed = new URL(u, window.location.href);
+    const inner = parsed.searchParams.get('url') || parsed.searchParams.get('u') || u;
+    return {
+      url: inner,
+      ua: parsed.searchParams.get('ua') || '',
+      ref: parsed.searchParams.get('ref') || '',
+      proxied: true
+    };
+  } catch {
+    return { url: u || '', ua: '', ref: '', proxied: true };
+  }
+}
+
+function isJioStreamUrl(u) {
+  if (!u) return false;
+  try {
+    const host = new URL(unwrapProxyUrl(u).url || u).hostname.toLowerCase();
+    return host === 'jio.com' || host.endsWith('.jio.com') || host.endsWith('.jio.in') || host.includes('jiotv') || host.includes('jiolivestreaming');
+  } catch {
+    return false;
+  }
+}
+
+const PROXY_REQUIRED_HOSTS = [
+  'jmp2.uk',
+  'pluto.tv',
+  'd1jzu95oc8fgt3.cloudfront.net',
+  'd9ssxzmclhfo4.cloudfront.net',
+  'd2icntm6fhxrry.cloudfront.net',
+  'd3b6q2ou5kp8ke.cloudfront.net',
+  'dc1644a9jazgj.cloudfront.net',
+  'd1t5afz6qed3xk.cloudfront.net',
+  'dpv6ceilvhyrw.cloudfront.net',
+  'd3qs3d2rkhfqrt.cloudfront.net',
+  'd3181anftsyl2u.cloudfront.net',
+  'd1nzda2a2b3swt.cloudfront.net',
+  'bein-xtra-bein.amagi.tv',
+  'lds-timeline-plex.amagi.tv',
+  'lds-timeline-vizio.amagi.tv',
+  'r.eu.cdn-redge.media',
+  'aegis-cloudfront-1.tubi.video',
+  'raw.githubusercontent.com'
+];
+
+function shouldProxyInitially(ch, rawUrl) {
+  if (!rawUrl || isProxyUrl(rawUrl)) return false;
+  if (window.location.protocol === 'https:' && /^http:\/\//i.test(rawUrl)) return true;
+  if (cleanUaString(ch?.ua) || ch?.referer) return true;
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    if (PROXY_REQUIRED_HOSTS.some(h => host === h || host.endsWith('.' + h))) return true;
+    if (host.includes('sportstribal')) return true;
+  } catch {}
+  return false;
+}
+
+function buildPlaybackUrl(ch, rawUrl, forceProxy = false) {
+  if (!rawUrl || isProxyUrl(rawUrl)) return rawUrl;
+  if (forceProxy || shouldProxyInitially(ch, rawUrl)) {
+    return JIO._p(rawUrl, { ua: cleanUaString(ch?.ua), ref: ch?.referer || '' });
+  }
+  return rawUrl;
 }
 
 function buildHlsErrorUI(id, title, desc, url) {
@@ -1068,6 +1157,175 @@ function buildHlsErrorUI(id, title, desc, url) {
   `;
 }
 
+function attachHlsStream({ ch, initialUrl, vid, isTheater, onParsed, onFatalUI }) {
+  const candidates = [
+    initialUrl,
+    ...(Array.isArray(ch.mirrors) ? ch.mirrors.filter(u => u && u !== initialUrl) : [])
+  ];
+  let candidateIdx = 0;
+  let usedProxy = isProxyUrl(candidates[0]) || shouldProxyInitially(ch, candidates[0]);
+  let netRetries = 0;
+  let mediaRetries = 0;
+  let jioRefreshed = false;
+  let triedJioMirror = false;
+  let activeHls = null;
+
+  const setActiveInstance = (inst) => {
+    if (isTheater) {
+      if (echoHls && echoHls !== inst) echoHls.destroy();
+      echoHls = inst;
+    } else {
+      if (hls && hls !== inst) hls.destroy();
+      hls = inst;
+    }
+    activeHls = inst;
+  };
+
+  const trySwitchMirror = (reasonToast) => {
+    if (candidateIdx + 1 < candidates.length) {
+      candidateIdx++;
+      const nextRaw = candidates[candidateIdx];
+      usedProxy = isProxyUrl(nextRaw) || shouldProxyInitially(ch, nextRaw);
+      netRetries = 0;
+      mediaRetries = 0;
+      if (reasonToast) showToast(reasonToast);
+      if (!isTheater && document.getElementById("pUrl")) {
+        document.getElementById("pUrl").textContent = nextRaw;
+      }
+      loadCurrent();
+      return true;
+    }
+    if (ch.jio && !triedJioMirror) {
+      const mirror = findChannelMirror(ch.name);
+      if (mirror && mirror.url && mirror.url !== candidates[candidateIdx]) {
+        triedJioMirror = true;
+        showToast(`🔄 Switched to direct stream for ${ch.name}`);
+        currentChannel = mirror;
+        if (isTheater) playChInTheater(mirror.id);
+        else playCh(mirror.id);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const loadCurrent = () => {
+    const rawUrl = candidates[candidateIdx];
+    const playUrl = buildPlaybackUrl(ch, rawUrl, usedProxy);
+    if (activeHls) {
+      activeHls.destroy();
+      activeHls = null;
+    }
+
+    if (!Hls.isSupported()) {
+      if (vid.canPlayType("application/vnd.apple.mpegurl")) {
+        vid.src = playUrl;
+        onParsed();
+      }
+      return;
+    }
+
+    const inst = new Hls(getJioHlsConfig(ch, rawUrl));
+    setActiveInstance(inst);
+    inst.loadSource(playUrl);
+    inst.attachMedia(vid);
+
+    inst.on(Hls.Events.MANIFEST_PARSED, () => {
+      onParsed();
+    });
+
+    inst.on(Hls.Events.ERROR, async (e, d) => {
+      console.warn((isTheater ? "Theater" : "Desktop") + " HLS Error:", d.type, d.details, d);
+      if (!d.fatal) return;
+
+      if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
+        const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
+                      (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
+        if (isDrm) {
+          if (trySwitchMirror()) return;
+          const msg = 'This channel is protected with DRM (SAMPLE-AES/Widevine) and requires the official JioTV app.';
+          onFatalUI("🔒 DRM Protected Stream", msg, rawUrl);
+          setDot(ch.id, "error");
+          return;
+        }
+        if (!usedProxy && !(ch.jio || ch.jioId)) {
+          usedProxy = true;
+          loadCurrent();
+          return;
+        }
+        if ((ch.jio || ch.jioId) && !jioRefreshed) {
+          jioRefreshed = true;
+          const ok = await JIO.refreshAuth().catch(() => false);
+          if (ok) {
+            try {
+              const res = await JIO.getStreamUrl(ch.jioId);
+              if (res.srno) ch.srno = res.srno;
+              if (res.url) {
+                candidates[candidateIdx] = res.url;
+                ch.url = res.url;
+                loadCurrent();
+                return;
+              }
+            } catch {}
+          }
+        }
+        if (trySwitchMirror(`🔄 Trying backup stream for ${ch.name}…`)) return;
+        onFatalUI(
+          "🔑 Key Decryption Error",
+          "Stream encryption key could not be loaded. Please ensure you are signed in to JioTV if this is a Jio channel.",
+          rawUrl
+        );
+        setDot(ch.id, "error");
+        return;
+      }
+
+      if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
+        const code = (d.response && d.response.code) || (d.context && d.context.xhr && d.context.xhr.status) || 0;
+        if (!usedProxy) {
+          usedProxy = true;
+          console.log(`Direct stream failed (${code || d.details}), retrying via proxy:`, rawUrl);
+          loadCurrent();
+          return;
+        }
+        if (netRetries < 2 && code !== 403 && code !== 401 && code !== 404) {
+          netRetries++;
+          console.log(`Auto-recovering fragment network error (${d.details})... attempt ${netRetries}/2`);
+          inst.startLoad();
+          return;
+        }
+        if (trySwitchMirror(`🔄 Trying backup stream for ${ch.name}…`)) return;
+        if (code === 403 || code === 401) {
+          onFatalUI("🔒 Geo-Restricted Stream", `CDN returned HTTP ${code} (Geo-blocked). Try external player like VLC.`, rawUrl);
+        } else {
+          onFatalUI("Stream Network Error", `Failed loading segments (${d.details}).`, rawUrl);
+        }
+        setDot(ch.id, "error");
+        return;
+      }
+
+      if (d.type === Hls.ErrorTypes.MEDIA_ERROR) {
+        if (mediaRetries < 2) {
+          mediaRetries++;
+          console.log(`Auto-recovering media error (${d.details})... attempt ${mediaRetries}/2`);
+          inst.recoverMediaError();
+          return;
+        }
+        if (trySwitchMirror(`🔄 Trying backup stream for ${ch.name}…`)) return;
+        onFatalUI("Media Decode Error", "Unable to decode audio/video segments.", rawUrl);
+        setDot(ch.id, "error");
+        return;
+      }
+
+      if (trySwitchMirror(`🔄 Trying backup stream for ${ch.name}…`)) return;
+      inst.destroy();
+      onFatalUI("Playback Error", d.details || "Stream format unsupported.", rawUrl);
+      setDot(ch.id, "error");
+    });
+  };
+
+  loadCurrent();
+}
+
 // ── DESKTOP PLAYER ──
 function playCh(id) {
   const ch = allChs().find(c => c.id === id);
@@ -1081,7 +1339,8 @@ function playCh(id) {
   const logo = document.getElementById("pLogo");
   if (ch.logo) { logo.src = ch.logo; logo.style.display = "block"; } else logo.style.display = "none";
   const uaWarn = document.getElementById("uaWarn");
-  if (ch.ua) { uaWarn.textContent = `⚠️ Needs UA: ${ch.ua.substring(0, 55)}…`; uaWarn.classList.remove("hidden"); }
+  const cleanUa = cleanUaString(ch.ua);
+  if (cleanUa) { uaWarn.textContent = `🛰️ Proxied with UA: ${cleanUa.substring(0, 48)}…`; uaWarn.classList.remove("hidden"); }
   else uaWarn.classList.add("hidden");
 
   const vid = document.getElementById("vid");
@@ -1091,96 +1350,22 @@ function playCh(id) {
   if (hls) { hls.destroy(); hls = null; }
   vid.src = "";
 
-  let netRetries = 0;
-  let mediaRetries = 0;
-
-  if (Hls.isSupported()) {
-    hls = new Hls(getJioHlsConfig(ch, ch.url));
-    hls.loadSource(ch.url);
-    hls.attachMedia(vid);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+  attachHlsStream({
+    ch,
+    initialUrl: ch.url,
+    vid,
+    isTheater: false,
+    onParsed: () => {
       ov.style.display = "none";
       vid.play().catch(() => {});
       setDot(id, "live");
       requestWake();
-    });
-    hls.on(Hls.Events.ERROR, async (e, d) => {
-      console.warn("Desktop HLS Error:", d.type, d.details, d);
-      if (d.fatal) {
-        if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
-          console.warn('Key load error encountered in playCh:', d);
-          const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
-                        (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
-          if (isDrm) {
-            const msg = 'This channel is protected with DRM (SAMPLE-AES/Widevine) and requires the official JioTV app.';
-            ov.style.display = "flex";
-            ov.innerHTML = buildHlsErrorUI(id, "🔒 DRM Protected Stream", msg, ch.url);
-            setDot(id, "error");
-            return;
-          }
-          if (ch.jio || ch.jioId) {
-            const ok = await JIO.refreshAuth().catch(() => false);
-            if (ok) {
-              try {
-                const res = await JIO.getStreamUrl(ch.jioId);
-                if (res.srno) ch.srno = res.srno;
-                hls.loadSource(res.url);
-                hls.startLoad();
-                return;
-              } catch(err) {}
-            }
-          }
-          ov.style.display = "flex";
-          ov.innerHTML = buildHlsErrorUI(id, "🔑 Key Decryption Error", "Stream encryption key could not be loaded. Please ensure you are signed in to JioTV if this is a Jio channel.", ch.url);
-          setDot(id, "error");
-          return;
-        }
-        if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
-          const code = (d.response && d.response.code) || (d.context && d.context.xhr && d.context.xhr.status);
-          if (!ch._proxied && (code === 403 || code === 401 || d.details === 'manifestLoadError')) {
-            ch._proxied = true;
-            const pUrl = JIO._p(ch.url);
-            console.log(`Direct stream returned HTTP ${code || d.details}, retrying via proxy:`, pUrl);
-            hls.loadSource(pUrl);
-            hls.startLoad();
-            return;
-          }
-          if (code === 403 || code === 401) {
-            ov.style.display = "flex";
-            ov.innerHTML = buildHlsErrorUI(id, "🔒 Geo-Restricted Stream", `CDN returned HTTP ${code} (Geo-blocked). Try external player like VLC.`, ch.url);
-            setDot(id, "error");
-            return;
-          }
-          if (netRetries < 3) {
-            netRetries++;
-            console.log(`Auto-recovering fragment network error (${d.details})... attempt ${netRetries}/3`);
-            hls.startLoad();
-            return;
-          }
-          ov.style.display = "flex";
-          ov.innerHTML = buildHlsErrorUI(id, "Stream Network Error", `Failed loading segments (${d.details}).`, ch.url);
-          setDot(id, "error");
-        } else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) {
-          if (mediaRetries < 2) {
-            mediaRetries++;
-            console.log(`Auto-recovering media error (${d.details})... attempt ${mediaRetries}/2`);
-            hls.recoverMediaError();
-            return;
-          }
-          ov.style.display = "flex";
-          ov.innerHTML = buildHlsErrorUI(id, "Media Decode Error", "Unable to decode audio/video segments.", ch.url);
-          setDot(id, "error");
-        } else {
-          hls.destroy();
-          ov.style.display = "flex";
-          ov.innerHTML = buildHlsErrorUI(id, "Playback Error", d.details || "Stream format unsupported.", ch.url);
-          setDot(id, "error");
-        }
-      }
-    });
-  } else if (vid.canPlayType("application/vnd.apple.mpegurl")) {
-    vid.src = ch.url; ov.style.display = "none"; vid.play().catch(() => {});
-  }
+    },
+    onFatalUI: (title, desc, url) => {
+      ov.style.display = "flex";
+      ov.innerHTML = buildHlsErrorUI(id, title, desc, url);
+    }
+  });
   renderGrid(currentFiltered);
 }
 
@@ -1214,87 +1399,20 @@ function playChInTheater(id) {
     }).catch(e => console.log("Play failed", e));
   };
 
-  let netRetries = 0;
-  let mediaRetries = 0;
-
-  if (Hls.isSupported()) {
-    echoHls = new Hls(getJioHlsConfig(ch, ch.url));
-    echoHls.loadSource(ch.url);
-    echoHls.attachMedia(vid);
-    echoHls.on(Hls.Events.MANIFEST_PARSED, () => {
+  attachHlsStream({
+    ch,
+    initialUrl: ch.url,
+    vid,
+    isTheater: true,
+    onParsed: () => {
       vid.play().catch(handleAutoplayFailure);
       setDot(id, "live");
       requestWake();
-    });
-    echoHls.on(Hls.Events.ERROR, async (e, d) => {
-      console.warn("Theater HLS Error:", d.type, d.details, d);
-      if (d.fatal) {
-        if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
-          console.warn('Key load error encountered in theater:', d);
-          const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
-                        (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
-          if (isDrm) {
-            showToast(`🔒 DRM Protected Stream (SAMPLE-AES/Widevine)`);
-            setDot(id, "error");
-            return;
-          }
-          if (ch.jio || ch.jioId) {
-            const ok = await JIO.refreshAuth().catch(() => false);
-            if (ok) {
-              try {
-                const res = await JIO.getStreamUrl(ch.jioId);
-                if (res.srno) ch.srno = res.srno;
-                echoHls.loadSource(res.url);
-                echoHls.startLoad();
-                return;
-              } catch(err) {}
-            }
-          }
-          showToast(`🔑 Key decryption error loading stream`);
-          setDot(id, "error");
-          return;
-        }
-        if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
-          const code = (d.response && d.response.code) || (d.context && d.context.xhr && d.context.xhr.status);
-          if (!ch._proxied && (code === 403 || code === 401 || d.details === 'manifestLoadError')) {
-            ch._proxied = true;
-            const pUrl = JIO._p(ch.url);
-            console.log(`Direct stream returned HTTP ${code || d.details}, retrying via proxy:`, pUrl);
-            echoHls.loadSource(pUrl);
-            echoHls.startLoad();
-            return;
-          }
-          if (code === 403 || code === 401) {
-            showToast(`🔒 Stream Geo-Blocked (HTTP ${code})`);
-            setDot(id, "error");
-            return;
-          }
-          if (netRetries < 3) {
-            netRetries++;
-            echoHls.startLoad();
-            return;
-          }
-          showToast(`⚠️ Network error loading segments (${d.details})`);
-          setDot(id, "error");
-        } else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) {
-          if (mediaRetries < 2) {
-            mediaRetries++;
-            echoHls.recoverMediaError();
-            return;
-          }
-          showToast("⚠️ Media decode error");
-          setDot(id, "error");
-        } else {
-          echoHls.destroy();
-          showToast(`⚠️ Stream error: ${d.details}`);
-          setDot(id, "error");
-        }
-      }
-    });
-  } else if (vid.canPlayType("application/vnd.apple.mpegurl")) {
-    vid.src = ch.url;
-    vid.play().catch(handleAutoplayFailure);
-  }
+    },
+    onFatalUI: (title, desc) => {
+      showToast(`${title}: ${desc}`);
+    }
+  });
 
   renderGrid(currentFiltered);
 }
@@ -1474,7 +1592,11 @@ function parseM3U(text) {
   for (let i = 0; i < lines.length; i++) {
     if (!lines[i].startsWith("#EXTINF")) continue;
     const info = lines[i]; let j = i + 1; let url = "";
+    let ua = (info.match(/http-user-agent="([^"]+)"/i) || ["",""])[1];
+    let referer = (info.match(/http-referrer="([^"]+)"/i) || ["",""])[1];
     while (j < lines.length) {
+      if (lines[j].startsWith("#EXTVLCOPT:http-user-agent=")) { ua = lines[j].slice("#EXTVLCOPT:http-user-agent=".length).trim(); j++; continue; }
+      if (lines[j].startsWith("#EXTVLCOPT:http-referrer=")) { referer = lines[j].slice("#EXTVLCOPT:http-referrer=".length).trim(); j++; continue; }
       if (lines[j].startsWith("#EXTVLCOPT") || lines[j].startsWith("#KODIPROP")) { j++; continue; }
       if (lines[j].startsWith("#")) break;
       if (lines[j].startsWith("http")) { url = lines[j]; i = j; break; }
@@ -1487,7 +1609,7 @@ function parseM3U(text) {
     const lang = (info.match(/tvg-language="([^"]+)"/i) || ["",""])[1];
     const country = (info.match(/tvg-country="([^"]+)"/i) || ["",""])[1];
     const cat = Object.entries(CM).find(([k]) => group.includes(k))?.[1] || "imported";
-    out.push({ id: importIdBase++, name, logo, cat, lang, country, group, url, ua:"", emoji:"📺", imported:true });
+    out.push({ id: importIdBase++, name, logo, cat, lang, country, group, url, ua: cleanUaString(ua), referer: referer.trim(), emoji:"📺", imported:true });
   }
   return out;
 }
@@ -1845,12 +1967,18 @@ const JIO = {
     }
   },
 
-  // Wrap a JioTV URL through the CORS proxy using query param (?url=...)
-  // This avoids Cloudflare path normalization stripping double slashes
-  _p(url) {
-    const base = this.PROXY.replace(/\/+$/, '');
+  // Wrap a URL through the CORS proxy using query param (?url=...), preserving optional ua/ref overrides
+  _p(url, opts) {
+    if (!url || isProxyUrl(url)) return url;
+    let base = this.PROXY;
+    if (!base.includes('?') && !base.endsWith('/')) base += '/';
     const separator = base.includes('?') ? '&' : '?';
-    return `${base}${separator}url=${encodeURIComponent(url)}`;
+    let out = `${base}${separator}url=${encodeURIComponent(url)}`;
+    const ua = opts && cleanUaString(opts.ua);
+    const ref = opts && opts.ref && String(opts.ref).trim();
+    if (ua) out += `&ua=${encodeURIComponent(ua)}`;
+    if (ref) out += `&ref=${encodeURIComponent(ref)}`;
+    return out;
   },
 
   // Safe JSON parse — JioTV can return 204 (empty) or plain-text error pages
@@ -2233,20 +2361,27 @@ function findChannelMirror(name) {
   if (!name) return null;
   const clean = s => s.toLowerCase()
     .replace(/[👑📺📡]/g, '')
-    .replace(/\b(hd|fhd|4k|uhd|tv)\b/gi, '')
+    .replace(/\b(hd|fhd|4k|uhd|sd|tv|in|uk|us|apac|mena)\b/gi, '')
     .replace(/[^a-z0-9]/gi, '')
     .trim();
+  const stripLang = s => s.replace(/(hindi|english|tamil|telugu|kannada|malayalam|marathi|bengali|gujarati|punjabi)$/i, '');
   const target = clean(name);
   if (!target) return null;
   const list = [
     ...(typeof INDIA_CHANNELS !== 'undefined' ? INDIA_CHANNELS : []),
     ...(typeof GLOBAL_CHANNELS !== 'undefined' ? GLOBAL_CHANNELS : []),
     ...(typeof importedChannels !== 'undefined' ? importedChannels : [])
-  ];
-  let found = list.find(c => c.url && !c.jio && clean(c.name) === target);
+  ].filter(c => c && c.url && !c.jio);
+
+  let found = list.find(c => clean(c.name) === target);
   if (found) return found;
-  found = list.find(c => c.url && !c.jio && (clean(c.name).includes(target) || target.includes(clean(c.name))));
-  return found || null;
+
+  const targetBase = stripLang(target);
+  if (targetBase) {
+    found = list.find(c => stripLang(clean(c.name)) === targetBase);
+    if (found) return found;
+  }
+  return null;
 }
 
 // ── ON-DEMAND JIO STREAM FETCHING ──
@@ -2357,14 +2492,18 @@ async function playJioChannel(ch) {
 }
 
 function getJioHlsConfig(channel, streamUrl) {
-  const tok = tokenOf(streamUrl);
+  const rawStream = unwrapProxyUrl(streamUrl).url || streamUrl;
+  const isJioChannel = Boolean(channel && (channel.jio || channel.jioId)) || isJioStreamUrl(rawStream);
+  const tok = isJioChannel ? tokenOf(rawStream) : '';
   const chJioId = channel ? (channel.jioId || channel.id) : '0';
   const chSrno = channel ? (channel.srno || '') : '';
   const BaseLoader = (Hls && Hls.DefaultConfig && Hls.DefaultConfig.loader) || class {};
 
   class JioKeyLoader extends BaseLoader {
     async load(context, config, callbacks) {
-      const targetUrl = String(context.url || '');
+      const requestUrl = String(context.url || '');
+      const unwrapped = unwrapProxyUrl(requestUrl);
+      const targetUrl = unwrapped.url || requestUrl;
       const keyInfo = context.keyInfo || (context.frag && context.frag.keyInfo);
       const isSampleAes = (keyInfo && keyInfo.method === 'SAMPLE-AES') ||
                           targetUrl.startsWith('skd://') ||
@@ -2380,6 +2519,12 @@ function getJioHlsConfig(channel, streamUrl) {
           {}
         );
         return;
+      }
+
+      // Only apply Jio auth/decryption logic to actual Jio channels or Jio key endpoints
+      const isTargetJio = isJioChannel || isJioStreamUrl(targetUrl);
+      if (!isTargetJio) {
+        return super.load(context, config, callbacks);
       }
 
       // Check if this is an actual key request.
@@ -2411,17 +2556,14 @@ function getJioHlsConfig(channel, streamUrl) {
       }
 
       const t0 = performance.now();
-      // Ensure target URL includes Akamai token if stream has one
       let keyUrlToFetch = (tok && targetUrl.indexOf('__hdnea__') < 0 && targetUrl.indexOf('hdnts=') < 0)
         ? withToken(targetUrl, tok)
         : targetUrl;
 
-      // Replace stale/dummy srno with active playback session srno if present
       if (chSrno && keyUrlToFetch.includes('srno=230203144000')) {
         keyUrlToFetch = keyUrlToFetch.replace('srno=230203144000', `srno=${chSrno}`);
       }
 
-      // Clean headers for browser fetch (browser rejects custom User-Agent in fetch())
       const buildCleanHeaders = () => {
         let channelIdToUse = String(chJioId || '0');
         let srnoToUse = chSrno || '230203144000';
@@ -2450,7 +2592,6 @@ function getJioHlsConfig(channel, streamUrl) {
       let lastStatus = 0;
       let lastErrText = '';
 
-      // Comprehensive 16-byte key decoder (handles binary, base64, hex, json, and trailing whitespace)
       const toKeyBuffer = async (res) => {
         const rawBuf = await res.arrayBuffer();
         if (rawBuf.byteLength === 16) return rawBuf;
@@ -2459,13 +2600,11 @@ function getJioHlsConfig(channel, streamUrl) {
         }
         try {
           const txt = new TextDecoder().decode(rawBuf).trim();
-          // 1. Hex string (32 hex characters)
           if (/^[0-9a-fA-F]{32}$/.test(txt)) {
             const u = new Uint8Array(16);
             for (let i = 0; i < 16; i++) u[i] = parseInt(txt.substr(i * 2, 2), 16);
             return u.buffer;
           }
-          // 2. Base64 string (22 to 28 characters)
           if (/^[A-Za-z0-9+/=]{22,28}$/.test(txt)) {
             try {
               const bin = atob(txt);
@@ -2476,7 +2615,6 @@ function getJioHlsConfig(channel, streamUrl) {
               }
             } catch(e) {}
           }
-          // 3. JSON payload
           if (txt.startsWith('{') && txt.endsWith('}')) {
             const j = JSON.parse(txt);
             const val = j.key || j.pKey || j.result || j.data || j.license || j.stream_key || '';
@@ -2503,14 +2641,15 @@ function getJioHlsConfig(channel, streamUrl) {
         return rawBuf;
       };
 
+      const proxiedKeyUrl = JIO._p(keyUrlToFetch);
+
       // Attempt 1: Fetch via CORS proxy with Jio auth headers
       try {
-        const proxyUrl = JIO._p(keyUrlToFetch);
-        let res = await fetch(proxyUrl, { headers: buildCleanHeaders() });
+        let res = await fetch(proxiedKeyUrl, { headers: buildCleanHeaders() });
         lastStatus = res.status;
         if (res.status === 419 || res.status === 401 || res.status === 450 || res.status === 403) {
           if (await JIO.refreshAuth().catch(() => false)) {
-            res = await fetch(proxyUrl, { headers: buildCleanHeaders() });
+            res = await fetch(proxiedKeyUrl, { headers: buildCleanHeaders() });
             lastStatus = res.status;
           }
         }
@@ -2524,11 +2663,10 @@ function getJioHlsConfig(channel, streamUrl) {
         lastErrText = e.message;
       }
 
-      // Attempt 2: Fetch via proxy without custom auth headers (in case upstream blocks custom headers)
+      // Attempt 2: Fetch via proxy without custom auth headers
       if (!keyBuf) {
         try {
-          const proxyUrl = JIO._p(keyUrlToFetch);
-          const res = await fetch(proxyUrl);
+          const res = await fetch(proxiedKeyUrl);
           lastStatus = res.status;
           if (res.ok) {
             const buf = await toKeyBuffer(res);
@@ -2537,7 +2675,7 @@ function getJioHlsConfig(channel, streamUrl) {
         } catch(e) {}
       }
 
-      // Attempt 3: Direct fetch (for public CDNs or when proxy is geo-blocked)
+      // Attempt 3: Direct fetch (when proxy is geo-blocked)
       if (!keyBuf) {
         try {
           const res = await fetch(keyUrlToFetch, { headers: buildCleanHeaders() });
@@ -2559,7 +2697,6 @@ function getJioHlsConfig(channel, streamUrl) {
 
       if (keyBuf && keyBuf.byteLength === 16) {
         const t1 = performance.now();
-        // Directly seed key onto fragment and keyInfo decryptdata for maximum player compatibility
         if (context.keyInfo && context.keyInfo.decryptdata) {
           context.keyInfo.decryptdata.key = new Uint8Array(keyBuf);
         }
@@ -2599,11 +2736,14 @@ function getJioHlsConfig(channel, streamUrl) {
     loader: JioKeyLoader,
     enableWorker: false,
     xhrSetup: function(xhr, u) {
-      if (tok && u.indexOf('__hdnea__') < 0 && u.indexOf('hdnts=') < 0) {
+      if (!isJioChannel || !tok) return;
+      if (isProxyUrl(u)) {
+        const unwrapped = unwrapProxyUrl(u);
+        if (unwrapped.url && unwrapped.url.indexOf('__hdnea__') < 0 && unwrapped.url.indexOf('hdnts=') < 0) {
+          xhr.open('GET', JIO._p(withToken(unwrapped.url, tok), unwrapped), true);
+        }
+      } else if (u.indexOf('__hdnea__') < 0 && u.indexOf('hdnts=') < 0) {
         xhr.open('GET', withToken(u, tok), true);
-      }
-      if (channel && channel.ua) {
-        try { xhr.setRequestHeader("User-Agent", channel.ua); } catch(e){}
       }
     }
   };
@@ -2615,176 +2755,46 @@ function _loadHlsDesktop(ch, url) {
   ov.style.display = 'flex';
   ov.innerHTML = '<div class="spinner"></div><span>Buffering JioTV…</span>';
   if (hls) { hls.destroy(); hls = null; }
-  if (Hls.isSupported()) {
-    hls = new Hls(getJioHlsConfig(ch, url));
-    hls.loadSource(url);
-    hls.attachMedia(vid);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+  attachHlsStream({
+    ch,
+    initialUrl: url,
+    vid,
+    isTheater: false,
+    onParsed: () => {
       ov.style.display = 'none';
-      vid.play().catch(()=>{});
+      vid.play().catch(() => {});
       setDot(ch.id, 'live');
       requestWake();
-    });
-    let netRetries = 0;
-    hls.on(Hls.Events.ERROR, async (e, d) => {
-      console.warn('JioTV Stream Error:', d.type, d.details, d);
-      if (d.fatal) {
-        if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
-          const mirror = findChannelMirror(ch.name);
-          if (mirror && mirror.url && mirror.url !== url) {
-            console.log(`Key error on ${ch.name}, auto-switching to direct stream:`, mirror.url);
-            showToast(`🔄 Playing direct stream for ${ch.name}`);
-            ch._proxied = false;
-            ch.url = mirror.url;
-            hls.loadSource(mirror.url);
-            hls.startLoad();
-            return;
-          }
-          const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
-                        (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
-          if (isDrm) {
-            const mirror = findChannelMirror(ch.name);
-            if (mirror && mirror.url && mirror.url !== url) {
-              console.log(`DRM stream for ${ch.name}, auto-switching to direct stream:`, mirror.url);
-              showToast(`🔄 Switched to direct stream for ${ch.name}`);
-              ch._proxied = false;
-              ch.url = mirror.url;
-              hls.loadSource(mirror.url);
-              hls.startLoad();
-              return;
-            }
-            const msg = 'This channel is protected with DRM (SAMPLE-AES/Widevine) and requires the official JioTV app.';
-            showToast('🔒 ' + msg);
-            ov.style.display = 'flex';
-            ov.innerHTML = buildHlsErrorUI(ch.id, 'DRM Protected Stream', msg, '');
-            setDot(ch.id, 'error');
-            return;
-          }
-          console.log('Key load error encountered, attempting automatic session refresh...');
-          const ok = await JIO.refreshAuth().catch(() => false);
-          if (ok) {
-            try {
-              const res = await JIO.getStreamUrl(ch.jioId);
-              if (res.srno) ch.srno = res.srno;
-              hls.loadSource(res.url);
-              hls.startLoad();
-              return;
-            } catch(err) {}
-          }
-        } else if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
-          const code = (d.response && d.response.code) || (d.context && d.context.xhr && d.context.xhr.status);
-          if (!ch._proxied && (code === 403 || code === 401 || d.details === 'manifestLoadError')) {
-            ch._proxied = true;
-            const pUrl = JIO._p(url);
-            console.log(`JioTV stream returned HTTP ${code || d.details}, retrying via proxy:`, pUrl);
-            hls.loadSource(pUrl);
-            hls.startLoad();
-            return;
-          }
-          if (netRetries < 3) {
-            netRetries++;
-            console.log(`Auto-recovering JioTV network error (${d.details})... attempt ${netRetries}/3`);
-            hls.startLoad();
-            return;
-          }
-        }
-        ov.style.display = 'flex';
-        ov.innerHTML = buildHlsErrorUI(ch.id, 'JioTV Error', d.details || 'Stream failed', '');
-        setDot(ch.id, 'error');
-      }
-    });
-  } else if (vid.canPlayType('application/vnd.apple.mpegurl')) {
-    vid.src = url;
-    ov.style.display = 'none';
-    vid.play().catch(()=>{});
-  }
+    },
+    onFatalUI: (title, desc) => {
+      ov.style.display = 'flex';
+      ov.innerHTML = buildHlsErrorUI(ch.id, title || 'JioTV Error', desc || 'Stream failed', '');
+    }
+  });
 }
 
 function _loadHlsInTheater(ch, url) {
   const vid = document.getElementById('echoVid');
   if (echoHls) { echoHls.destroy(); echoHls = null; }
-  if (Hls.isSupported()) {
-    echoHls = new Hls(getJioHlsConfig(ch, url));
-    echoHls.loadSource(url);
-    echoHls.attachMedia(vid);
-    echoHls.on(Hls.Events.MANIFEST_PARSED, () => {
+  attachHlsStream({
+    ch,
+    initialUrl: url,
+    vid,
+    isTheater: true,
+    onParsed: () => {
       vid.play().catch(() => {
         vid.muted = true;
         vid.play().then(() => {
           document.getElementById('echoUnmuteBtn').style.display = 'block';
-        }).catch(()=>{});
+        }).catch(() => {});
       });
       setDot(ch.id, 'live');
       requestWake();
-    });
-    let theaterNetRetries = 0;
-    echoHls.on(Hls.Events.ERROR, async (e, d) => {
-      console.warn('JioTV Theater Stream Error:', d.type, d.details, d);
-      if (d.fatal) {
-        if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
-          const mirror = findChannelMirror(ch.name);
-          if (mirror && mirror.url && mirror.url !== url) {
-            console.log(`Key error in theater on ${ch.name}, auto-switching to direct stream:`, mirror.url);
-            showToast(`🔄 Playing direct stream for ${ch.name}`);
-            ch._proxied = false;
-            ch.url = mirror.url;
-            echoHls.loadSource(mirror.url);
-            echoHls.startLoad();
-            return;
-          }
-          const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
-                        (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
-          if (isDrm) {
-            const mirror = findChannelMirror(ch.name);
-            if (mirror && mirror.url && mirror.url !== url) {
-              console.log(`DRM stream in theater for ${ch.name}, auto-switching to direct stream:`, mirror.url);
-              showToast(`🔄 Switched to direct stream for ${ch.name}`);
-              ch._proxied = false;
-              ch.url = mirror.url;
-              echoHls.loadSource(mirror.url);
-              echoHls.startLoad();
-              return;
-            }
-            const msg = 'This channel is protected with DRM (SAMPLE-AES/Widevine) and requires the official JioTV app.';
-            showToast('🔒 ' + msg);
-            setDot(ch.id, 'error');
-            return;
-          }
-          console.log('Key load error encountered in theater, attempting automatic session refresh...');
-          const ok = await JIO.refreshAuth().catch(() => false);
-          if (ok) {
-            try {
-              const res = await JIO.getStreamUrl(ch.jioId);
-              if (res.srno) ch.srno = res.srno;
-              echoHls.loadSource(res.url);
-              echoHls.startLoad();
-              return;
-            } catch(err) {}
-          }
-        } else if (d.type === Hls.ErrorTypes.NETWORK_ERROR) {
-          const code = (d.response && d.response.code) || (d.context && d.context.xhr && d.context.xhr.status);
-          if (!ch._proxied && (code === 403 || code === 401 || d.details === 'manifestLoadError')) {
-            ch._proxied = true;
-            const pUrl = JIO._p(url);
-            console.log(`JioTV theater stream returned HTTP ${code || d.details}, retrying via proxy:`, pUrl);
-            echoHls.loadSource(pUrl);
-            echoHls.startLoad();
-            return;
-          }
-          if (theaterNetRetries < 3) {
-            theaterNetRetries++;
-            echoHls.startLoad();
-            return;
-          }
-        }
-        showToast('⚠️ JioTV stream error: ' + (d.details || 'Playback error'));
-        setDot(ch.id, 'error');
-      }
-    });
-  } else if (vid.canPlayType('application/vnd.apple.mpegurl')) {
-    vid.src = url;
-    vid.play().catch(()=>{});
-  }
+    },
+    onFatalUI: (title, desc) => {
+      showToast(`⚠️ ${title}: ${desc || 'Playback error'}`);
+    }
+  });
 }
 
 // Override retry() for jio channels
