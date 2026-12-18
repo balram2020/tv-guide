@@ -6,6 +6,7 @@
 <title>📺 Universal TV Guide — India & Global Live Streams</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script src="channels_data.js?v=2"></script>
+<script src="sportzx_data.js"></script>
 <style>
 :root{
   --bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a26;
@@ -358,58 +359,35 @@ body.echo-mode .player-panel{display:none !important}
   #searchBox{width:130px}
 }
 
-/* ── JIOTV STYLES ── */
-.jio-tab{
-  background:linear-gradient(135deg,rgba(0,120,255,0.18),rgba(0,80,200,0.1));
-  border-color:rgba(0,120,255,0.4);
+/* SportzX */
+.sportzx-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sportzx-filter[hidden],.server-select[hidden]{display:none}
+.sportzx-filter button,.server-select{
+  color:var(--text2);background:var(--bg3);border:1px solid var(--border);
+  padding:8px 12px;border-radius:9px;cursor:pointer;font:600 .83rem system-ui;
 }
-.jio-tab.active{
-  background:linear-gradient(135deg,rgba(0,120,255,0.28),rgba(0,80,200,0.2));
-  border-color:#4f8ef7;color:#fff;box-shadow:0 0 16px rgba(79,142,247,0.3);
+.sportzx-filter button[aria-pressed="true"]{color:var(--accent);background:rgba(255,107,53,.12);border-color:var(--accent)}
+.sportzx-filter small{color:var(--text2);font-size:.76rem}
+.sportzx-filter a{color:var(--text2);font-size:.8rem;margin-left:auto;text-underline-offset:3px}
+.server-select{color:var(--text);min-height:40px}
+#pServer{width:100%;margin-top:12px}
+.server-count{position:absolute;bottom:5px;right:6px;font-size:.65rem;font-weight:600;background:#0a0a0fd9;border-radius:5px;padding:3px 6px;color:var(--text)}
+.echo-top-bar:has(.server-select:not([hidden])) .echo-channel-badge{min-width:0;margin-right:auto}
+.echo-top-bar:has(.server-select:not([hidden])) .echo-channel-badge div{min-width:0}
+.echo-top-bar:has(.server-select:not([hidden])) .echo-ch-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.echo-close-btn{flex-shrink:0}
+@media(max-width:600px){
+  .region-bar{padding:8px;gap:0}
+  .region-tabs{gap:5px;width:100%}
+  .region-tab{padding:8px 4px;gap:4px;font-size:.78rem;justify-content:center;flex:1}
+  .region-tab .badge{padding:1px 4px;font-size:.65rem}
+  .region-indicator,.tab-detail{display:none}
+  .sportzx-filter{gap:5px}
+  .sportzx-filter button{padding:8px}
+  .echo-top-bar{gap:6px}
+  #echoServer{padding:6px;font-size:.78rem}
+  .echo-bottom-bar{flex-wrap:wrap;justify-content:center}
 }
-.jio-login-btn{
-  background:linear-gradient(135deg,#4f8ef7,#2563eb);
-  border:none;color:#fff;padding:7px 14px;border-radius:8px;font-size:.8rem;
-  font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px;
-  box-shadow:0 2px 8px rgba(79,142,247,0.35);transition:all .2s;
-}
-.jio-login-btn:hover{opacity:.85}
-.jio-login-btn.signed-in{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 0 10px rgba(34,197,94,0.4)}
-.jio-logout-btn{
-  background:rgba(239,68,68,0.15);
-  border:1px solid rgba(239,68,68,0.4);color:#f87171;padding:7px 12px;border-radius:8px;font-size:.8rem;
-  font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px;
-  transition:all .2s;
-}
-.jio-logout-btn:hover{background:rgba(239,68,68,0.28);border-color:#ef4444;color:#fff}
-.jio-modal{background:var(--bg2);border:1px solid #2a4a8a;border-radius:16px;
-  padding:24px;width:400px;max-width:95vw;box-shadow:0 12px 48px rgba(0,0,0,.7),0 0 24px rgba(79,142,247,.18);
-  animation:cardFadeIn .3s ease-out;}
-.jio-modal h2{font-size:1.1rem;margin-bottom:6px;display:flex;align-items:center;gap:8px;
-  background:linear-gradient(135deg,#4f8ef7,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.jio-input{width:100%;height:44px;background:var(--bg3);border:1.5px solid var(--border);
-  border-radius:10px;color:var(--text);padding:0 12px;font-size:.92rem;outline:none;transition:border-color .2s;margin-bottom:10px;}
-.jio-input:focus{border-color:#4f8ef7;box-shadow:0 0 10px rgba(79,142,247,0.2);}
-.jio-input::placeholder{color:var(--text2)}
-.jio-btn{width:100%;height:44px;background:linear-gradient(135deg,#4f8ef7,#2563eb);
-  border:none;border-radius:10px;color:#fff;font-size:.95rem;font-weight:800;
-  cursor:pointer;box-shadow:0 4px 16px rgba(79,142,247,0.35);transition:opacity .2s,transform .1s;}
-.jio-btn:active{transform:scale(0.98);opacity:.9}
-.jio-btn:disabled{opacity:.5;cursor:not-allowed}
-.jio-btn-sec{width:100%;height:40px;background:var(--bg3);border:1px solid var(--border);
-  border-radius:10px;color:var(--text2);font-size:.85rem;cursor:pointer;margin-top:8px;transition:.15s;}
-.jio-btn-sec:hover{border-color:#4f8ef7;color:var(--text)}
-.jio-step-label{font-size:.72rem;font-weight:700;color:#a1a1aa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:block}
-.jio-info{background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.25);
-  border-radius:8px;padding:8px 11px;font-size:.74rem;color:#93c5fd;margin-bottom:12px;line-height:1.4}
-.jio-error{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);
-  color:#ef4444;border-radius:8px;padding:7px 10px;font-size:.74rem;font-weight:600;margin-top:8px;animation:shake .3s;display:none}
-.jio-crown{font-size:.6rem;vertical-align:super;margin-left:2px;color:gold}
-.ctag.tj{background:rgba(79,142,247,.18);color:#60a5fa}
-.jio-loading-bar{height:3px;background:linear-gradient(90deg,#4f8ef7,#2563eb,#4f8ef7);
-  background-size:200%;animation:jioLoad 1.2s linear infinite;border-radius:3px;margin-bottom:14px;display:none}
-@keyframes jioLoad{0%{background-position:200% 0}100%{background-position:0 0}}
-.jio-ch-count{font-size:.68rem;color:#60a5fa;margin-left:4px}
 
 /* ── 2FA LOCK OVERLAY ── */
 .lock-overlay {
@@ -570,21 +548,13 @@ body.echo-mode .player-panel{display:none !important}
 <div class="region-bar">
   <div class="region-tabs">
     <button class="region-tab active" id="tabIndia" onclick="switchRegion('in')">
-      <span>🇮🇳</span> India Channels <span class="badge" id="badgeIndia">762</span>
+      <span>🇮🇳</span> India<span class="tab-detail">Channels</span> <span class="badge" id="badgeIndia">762</span>
     </button>
     <button class="region-tab" id="tabGlobal" onclick="switchRegion('global')">
-      <span>🌍</span> Global Channels <span class="badge" id="badgeGlobal">1,274</span>
+      <span>🌍</span> Global<span class="tab-detail">Channels</span> <span class="badge" id="badgeGlobal">1,274</span>
     </button>
-    <button class="region-tab jio-tab" id="tabJio" onclick="switchRegion('jio')">
-      <span>📡</span> JioTV Premium <span class="badge" id="badgeJio">—</span>
-    </button>
-  </div>
-  <div style="display:flex;align-items:center;gap:6px">
-    <button class="jio-login-btn" id="jioLoginBtn" onclick="openJioModal()" style="display:none">
-      🔑 Sign in to Jio
-    </button>
-    <button class="jio-logout-btn" id="jioLogoutBtn" onclick="jioSignOut()" style="display:none" title="Log out of JioTV to sign in again">
-      🚪 Sign Out
+    <button class="region-tab" id="tabSportzx" onclick="switchRegion('sportzx')">
+      <span>📡</span> SportzX <span class="badge" id="badgeSportzx">—</span>
     </button>
   </div>
   <div class="region-indicator" id="regionSummary">
@@ -600,6 +570,11 @@ body.echo-mode .player-panel{display:none !important}
   <aside id="sidebar"></aside>
 
   <div class="content">
+    <div class="sportzx-filter" id="sportzxFilter" role="group" aria-label="SportzX channels" hidden>
+      <button id="sxIndia" onclick="selectSportzx('in')">India</button>
+      <button id="sxWorld" onclick="selectSportzx('global')">International</button>
+      <a id="sxDownload" download>Download M3U</a>
+    </div>
     <div class="section-header">
       <div class="sec-title">
         <span id="secIcon">🇮🇳</span>
@@ -631,6 +606,7 @@ body.echo-mode .player-panel{display:none !important}
       <img class="p-logo" id="pLogo" src="" style="display:none" onerror="this.style.display='none'"/>
       <div class="p-name" id="pName">—</div>
       <div class="p-meta" id="pMeta">—</div>
+      <select class="server-select" id="pServer" aria-label="Playback server" onchange="changeServer(this.selectedIndex)" hidden></select>
       <div class="ua-warn hidden" id="uaWarn"></div>
       <div class="url-row">
         <span class="url-label">Stream URL</span>
@@ -667,6 +643,7 @@ body.echo-mode .player-panel{display:none !important}
           <div class="echo-ch-cat" id="echoMeta">—</div>
         </div>
       </div>
+      <select class="server-select" id="echoServer" aria-label="Playback server" onchange="changeServer(this.selectedIndex)" hidden></select>
       <button class="echo-close-btn" onclick="closeTheaterMode()" title="Exit TV Mode">✕</button>
     </div>
 
@@ -739,72 +716,6 @@ body.echo-mode .player-panel{display:none !important}
 
 <div class="toast" id="toast"></div>
 
-<!-- ══════════════════════════════════════════════════════════════
-     JIOTV LOGIN MODAL
-     ══════════════════════════════════════════════════════════════ -->
-<div class="modal-bg hidden" id="jioModalBg" onclick="closeJioModalOut(event)">
-  <div class="jio-modal">
-    <h2>📡 JioTV Sign In</h2>
-    <p style="color:var(--text2);font-size:.8rem;margin-bottom:14px;line-height:1.4">
-      Sign in with your Jio mobile number to unlock 700+ live premium channels.
-      Your session is stored locally — never shared.
-    </p>
-    <div class="jio-loading-bar" id="jioLoadingBar"></div>
-
-    <!-- STEP 1: Phone number -->
-    <div id="jioStep1">
-      <div class="jio-info">📱 Enter your 10-digit Jio mobile number. An OTP will be sent via SMS.</div>
-      <label class="jio-step-label">Mobile Number</label>
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
-        <span style="color:var(--text2);font-size:.9rem;padding:0 4px;white-space:nowrap">🇮🇳 +91</span>
-        <input class="jio-input" id="jioPhone" type="tel" maxlength="10" inputmode="numeric"
-          placeholder="9XXXXXXXXX" style="margin-bottom:0;flex:1"
-          onkeydown="if(event.key==='Enter')sendJioOtp()"/>
-      </div>
-      <div id="jioErr1" class="jio-error"></div>
-      <button class="jio-btn" id="jioSendOtpBtn" onclick="sendJioOtp()">📲 Send OTP</button>
-      <button class="jio-btn-sec" onclick="closeJioModal()">Cancel</button>
-    </div>
-
-    <!-- STEP 2: OTP -->
-    <div id="jioStep2" style="display:none">
-      <div class="jio-info" id="jioOtpHint">OTP sent to +91 xxxxxxxxxx</div>
-      <label class="jio-step-label">6-Digit OTP</label>
-      <input class="jio-input" id="jioOtp" type="tel" maxlength="6" inputmode="numeric"
-        placeholder="••••••" style="letter-spacing:8px;text-align:center;font-size:1.3rem;font-weight:800"
-        onkeydown="if(event.key==='Enter')verifyJioOtp()"/>
-      <div id="jioErr2" class="jio-error"></div>
-      <button class="jio-btn" id="jioVerifyBtn" onclick="verifyJioOtp()">✅ Verify & Sign In</button>
-      <button class="jio-btn-sec" onclick="backToJioStep1()">← Change Number</button>
-    </div>
-
-    <!-- STEP LIMIT: Device Limit Exceeded -->
-    <div id="jioStepLimit" style="display:none;text-align:center">
-      <div style="font-size:2.2rem;margin-bottom:8px">📱⚠️</div>
-      <div style="font-size:1.05rem;font-weight:700;color:#ff9a00;margin-bottom:6px">Device Limit Reached</div>
-      <div style="font-size:.82rem;color:var(--text2);margin-bottom:14px;line-height:1.4">
-        Your Jio account has reached the maximum active devices allowed by Jio.
-        Click below to log out older devices and activate this screen:
-      </div>
-      <div id="jioErrLimit" class="jio-error" style="margin-bottom:10px"></div>
-      <button class="jio-btn" id="jioExpireBtn" onclick="jioLogOutOthers()">🔓 Log Out Other Devices & Sign In</button>
-      <button class="jio-btn-sec" onclick="backToJioStep1()">← Change Number</button>
-    </div>
-
-    <!-- STEP 3: Signed in -->
-    <div id="jioStep3" style="display:none;text-align:center">
-      <div style="font-size:2.5rem;margin-bottom:8px">✅</div>
-      <div style="font-size:1.05rem;font-weight:700;color:#22c55e;margin-bottom:4px">Connected to JioTV</div>
-      <div style="font-size:.82rem;color:var(--text2);margin-bottom:16px" id="jioSignedInInfo">Loading channels…</div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <button class="jio-btn" onclick="closeJioModal()">Done</button>
-        <button class="jio-btn" style="background:linear-gradient(135deg,#f97316,#ea580c)" onclick="jioSwitchAccount()">🔄 Switch Account / Sign in Again</button>
-        <button class="jio-btn-sec" style="color:#ef4444;border-color:rgba(239,68,68,.3)" onclick="jioSignOut()">🔓 Sign Out of Jio</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
 // ── CATEGORIES CONFIG PER REGION ──
 const INDIA_CATS = [
@@ -849,6 +760,9 @@ const TAG_CLASS = {
 
 const PAGE_SIZE = 60;
 let currentRegion = localStorage.getItem("currentRegion") || "in";
+if (!["in", "global", "sportzx"].includes(currentRegion)) currentRegion = "in";
+let sportzxRegion = localStorage.getItem("sportzxRegion") === "global" ? "global" : "in";
+const sportzx = typeof SPORTZX_CHANNELS === "undefined" ? { in: [], global: [] } : SPORTZX_CHANNELS;
 let currentCat = "all";
 let currentPage = 1;
 let currentChannel = null;
@@ -862,7 +776,15 @@ let isTheaterActive = false;
 let overlayTimer = null;
 let wakeLock = null;
 
+function selectSportzx(region) {
+  if (sportzxRegion === region) return;
+  sportzxRegion = region;
+  localStorage.setItem("sportzxRegion", region);
+  switchRegion("sportzx");
+}
+
 function getRegionBaseChannels() {
+  if (currentRegion === "sportzx") return sportzx[sportzxRegion];
   if (currentRegion === "global") {
     return typeof GLOBAL_CHANNELS !== "undefined" ? GLOBAL_CHANNELS : [];
   }
@@ -870,33 +792,53 @@ function getRegionBaseChannels() {
 }
 
 function getRegionCats() {
+  if (currentRegion === "sportzx") {
+    const categories = sportzxRegion === "in" ? INDIA_CATS : GLOBAL_CATS;
+    return categories.filter(c => c.id !== "imported");
+  }
   return currentRegion === "global" ? GLOBAL_CATS : INDIA_CATS;
 }
 
 function allChs() {
-  return [...getRegionBaseChannels(), ...importedChannels];
+  const base = getRegionBaseChannels();
+  return currentRegion === "sportzx" ? base : [...base, ...importedChannels];
 }
 
 // ── REGION SWITCHING ──
 function switchRegion(reg) {
+  if (currentChannel && (currentRegion === "sportzx" || reg === "sportzx")) {
+    if (isTheaterActive) closeTheaterMode();
+    closePlayer();
+  }
   currentRegion = reg;
   localStorage.setItem("currentRegion", reg);
 
   document.getElementById("tabIndia").classList.toggle("active", reg === "in");
   document.getElementById("tabGlobal").classList.toggle("active", reg === "global");
 
+  const isSportzx = reg === "sportzx";
+  document.getElementById("tabSportzx").classList.toggle("active", isSportzx);
+  document.getElementById("sportzxFilter").hidden = !isSportzx;
+  document.getElementById("badgeSportzx").textContent = sportzx.in.length + sportzx.global.length;
   const summary = document.getElementById("regionSummary");
-  if (reg === "in") {
-    summary.textContent = `Active: India TV (${INDIA_CHANNELS.length} verified streams)`;
+  if (isSportzx) {
+    for (const [id, scope, label] of [["sxIndia", "in", "India"], ["sxWorld", "global", "International"]]) {
+      const button = document.getElementById(id);
+      button.textContent = label + " (" + sportzx[scope].length + ")";
+      button.setAttribute("aria-pressed", String(sportzxRegion === scope));
+    }
+    const list = sportzxRegion === "in" ? "india" : "international";
+    document.getElementById("sxDownload").href = "extracted/sportzx-" + list + ".m3u";
+    summary.textContent = "SportzX · " + getRegionBaseChannels().length + " channels";
   } else {
-    summary.textContent = `Active: Global Channels (${GLOBAL_CHANNELS.length} verified streams)`;
+    summary.textContent = reg === "in"
+      ? `Active: India TV (${INDIA_CHANNELS.length} verified streams)`
+      : `Active: Global Channels (${GLOBAL_CHANNELS.length} verified streams)`;
   }
 
-  currentCat = "all";
-  currentPage = 1;
-  renderSidebar();
-  renderGrid(getFiltered());
-  showToast(reg === "in" ? "🇮🇳 Switched to India Channels" : "🌍 Switched to Global Channels");
+  document.querySelector(".content").scrollTop = 0;
+  selCat("all");
+  if (!isSportzx) showToast(reg === "in" ? "🇮🇳 Switched to India Channels" : "🌍 Switched to Global Channels");
 }
 
 // ── SIDEBAR & HORIZONTAL CATEGORY BAR ──
@@ -907,7 +849,7 @@ function renderSidebar() {
   let pillH = '';
 
   cats.forEach(c => {
-    const cnt = c.id === "all" ? (base.length + importedChannels.length)
+    const cnt = c.id === "all" ? allChs().length
       : c.id === "imported" ? importedChannels.length
       : base.filter(ch => ch.cat === c.id).length;
     if (cnt === 0 && c.id !== "all" && c.id !== "imported") return;
@@ -924,15 +866,14 @@ function renderSidebar() {
   // Update header badges
   if (typeof INDIA_CHANNELS !== "undefined") document.getElementById("badgeIndia").textContent = INDIA_CHANNELS.length;
   if (typeof GLOBAL_CHANNELS !== "undefined") document.getElementById("badgeGlobal").textContent = GLOBAL_CHANNELS.length;
-  const grandTotal = (typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS.length : 0) + (typeof GLOBAL_CHANNELS !== "undefined" ? GLOBAL_CHANNELS.length : 0);
+  const grandTotal = sportzx.in.length + sportzx.global.length + (typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS.length : 0) + (typeof GLOBAL_CHANNELS !== "undefined" ? GLOBAL_CHANNELS.length : 0);
   document.getElementById("statsBadge").textContent = `✅ ${grandTotal.toLocaleString()} Verified`;
 }
 
 // ── FILTER ──
 function getFiltered() {
   const q = document.getElementById("searchBox").value.toLowerCase().trim();
-  const base = getRegionBaseChannels();
-  const list = [...base, ...importedChannels];
+  const list = allChs();
 
   return list.filter(ch => {
     const catOk = currentCat === "all" || ch.cat === currentCat || (currentCat === "imported" && ch.imported);
@@ -960,7 +901,11 @@ function renderGrid(filtered) {
   if (!page.length) {
     const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
     let crossHint = "";
-    if (q && currentRegion !== "global" && typeof GLOBAL_CHANNELS !== "undefined") {
+    if (q && currentRegion === "sportzx") {
+      const other = sportzxRegion === "in" ? "global" : "in";
+      const hits = sportzx[other].filter(c => c.name.toLowerCase().includes(q)).length;
+      if (hits) crossHint = `<button class="pa-btn primary" style="flex:none;padding:8px 16px;margin-top:6px" onclick="selectSportzx('${other}')">View ${hits} in ${other === "in" ? "India" : "International"}</button>`;
+    } else if (q && currentRegion !== "global" && typeof GLOBAL_CHANNELS !== "undefined") {
       const gHits = GLOBAL_CHANNELS.filter(c => c.name.toLowerCase().includes(q) || (c.group || "").toLowerCase().includes(q)).length;
       if (gHits > 0) {
         crossHint = `<button class="pa-btn primary" style="flex:none;padding:8px 16px;margin-top:6px" onclick="switchRegion('global')">🌍 Found ${gHits} match${gHits > 1 ? 'es' : ''} in Global Channels — View</button>`;
@@ -981,11 +926,12 @@ function renderGrid(filtered) {
     const tagCls = TAG_CLASS[ch.cat] || "tg";
     const catLabel = (cats.find(c => c.id === ch.cat) || {label: ch.cat}).label;
     const metaText = [ch.country, ch.lang, ch.group].filter(Boolean).join(" • ");
+    const servers = ch.servers?.length > 1 ? `<span class="server-count">${ch.servers.length} servers</span>` : "";
     const logoHtml = ch.logo
       ? `<img src="${ch.logo}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback-e" style="display:none">${ch.emoji || '📺'}</span>`
       : `<span class="fallback-e">${ch.emoji || '📺'}</span>`;
     return `<div class="ch-card ${isActive ? 'active' : ''}" onclick="onCardClick(${ch.id})" title="${ch.name}">
-      <div class="card-logo">${logoHtml}<div class="dot ${isActive ? 'live' : ''}" id="dot-${ch.id}"></div></div>
+      <div class="card-logo">${logoHtml}${servers}<div class="dot ${isActive ? 'live' : ''}" id="dot-${ch.id}"></div></div>
       <div class="card-info">
         <div class="card-name">${ch.name}</div>
         <div class="card-lang">${metaText || ''}</div>
@@ -1051,18 +997,15 @@ const HLS_CONFIG = {
   startFragPrefetch: true
 };
 
-// ── STREAM AUTH TOKEN, PROXY & UNIFIED HLS PLAYER HELPERS ──
-function tokenOf(url) {
-  if (!url) return '';
-  const m = /[?&](__hdnea__=[^&]+)/.exec(url) || /[?&](hdnts=[^&]+)/.exec(url);
-  return m ? m[1] : '';
-}
-
-function withToken(u, tok) {
-  if (!tok || !u) return u;
-  const key = tok.split('=')[0];
-  if (u.indexOf(key + '=') >= 0) return u;
-  return u + (u.indexOf('?') < 0 ? '?' : '&') + tok;
+// The proxy is shared by the built-in channels, imports and SportzX.
+function streamProxyBase() {
+  const custom = localStorage.getItem("jio_proxy_url");
+  if (custom) return custom.endsWith("/") ? custom : custom + "/";
+  const { protocol, hostname, origin } = window.location;
+  if (protocol === "file:" || hostname.endsWith("github.io") || ["localhost", "127.0.0.1"].includes(hostname)) {
+    return "https://tvguide-live.pages.dev/proxy/";
+  }
+  return origin + "/proxy/";
 }
 
 function cleanUaString(ua) {
@@ -1071,33 +1014,7 @@ function cleanUaString(ua) {
 
 function isProxyUrl(u) {
   if (!u || typeof u !== 'string') return false;
-  return /\/proxy\/?(?:\?|$)/i.test(u) || (typeof JIO !== 'undefined' && JIO.PROXY && u.startsWith(JIO.PROXY));
-}
-
-function unwrapProxyUrl(u) {
-  if (!isProxyUrl(u)) return { url: u || '', ua: '', ref: '', proxied: false };
-  try {
-    const parsed = new URL(u, window.location.href);
-    const inner = parsed.searchParams.get('url') || parsed.searchParams.get('u') || u;
-    return {
-      url: inner,
-      ua: parsed.searchParams.get('ua') || '',
-      ref: parsed.searchParams.get('ref') || '',
-      proxied: true
-    };
-  } catch {
-    return { url: u || '', ua: '', ref: '', proxied: true };
-  }
-}
-
-function isJioStreamUrl(u) {
-  if (!u) return false;
-  try {
-    const host = new URL(unwrapProxyUrl(u).url || u).hostname.toLowerCase();
-    return host === 'jio.com' || host.endsWith('.jio.com') || host.endsWith('.jio.in') || host.includes('jiotv') || host.includes('jiolivestreaming');
-  } catch {
-    return false;
-  }
+  return /\/proxy\/?(?:\?|$)/i.test(u) || u.startsWith(streamProxyBase());
 }
 
 const PROXY_REQUIRED_HOSTS = [
@@ -1123,6 +1040,7 @@ const PROXY_REQUIRED_HOSTS = [
 
 function shouldProxyInitially(ch, rawUrl) {
   if (!rawUrl || isProxyUrl(rawUrl)) return false;
+  if (ch?.proxy) return true;
   if (window.location.protocol === 'https:' && /^http:\/\//i.test(rawUrl)) return true;
   if (cleanUaString(ch?.ua) || ch?.referer) return true;
   try {
@@ -1136,20 +1054,20 @@ function shouldProxyInitially(ch, rawUrl) {
 function buildPlaybackUrl(ch, rawUrl, forceProxy = false) {
   if (!rawUrl || isProxyUrl(rawUrl)) return rawUrl;
   if (forceProxy || shouldProxyInitially(ch, rawUrl)) {
-    return JIO._p(rawUrl, { ua: cleanUaString(ch?.ua), ref: ch?.referer || '' });
+    const params = new URLSearchParams({ url: rawUrl });
+    if (ch?.ua) params.set("ua", cleanUaString(ch.ua));
+    if (ch?.referer) params.set("ref", ch.referer);
+    return streamProxyBase() + "?" + params;
   }
   return rawUrl;
 }
 
 function buildHlsErrorUI(id, title, desc, url) {
-  const isKeyOrJio = title.includes("Key") || title.includes("Jio") || desc.includes("sign") || desc.includes("key");
-  const jioBtn = isKeyOrJio ? `<button class="pa-btn primary" style="min-width:auto;padding:6px 14px;background:#2563eb" onclick="openJioModal()">🔑 Jio Sign-in</button>` : '';
   return `
     <div style="font-size:1.8rem;margin-bottom:4px">⚠️</div>
     <span style="color:#ef4444;font-size:.9rem;font-weight:700">${title}</span>
     <small style="font-size:.74rem;color:#a1a1aa;max-width:320px;line-height:1.4;margin:4px 0 10px">${desc}</small>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-      ${jioBtn}
       <button class="pa-btn primary" style="min-width:auto;padding:6px 14px" onclick="retry()">↺ Retry</button>
       <button class="pa-btn" style="min-width:auto;padding:6px 14px" onclick="openVLC()">▶ VLC</button>
       <button class="pa-btn" style="min-width:auto;padding:6px 14px" onclick="nextCh()">⏭ Next</button>
@@ -1157,18 +1075,40 @@ function buildHlsErrorUI(id, title, desc, url) {
   `;
 }
 
-function attachHlsStream({ ch, initialUrl, vid, isTheater, onParsed, onFatalUI }) {
-  const candidates = [
-    initialUrl,
-    ...(Array.isArray(ch.mirrors) ? ch.mirrors.filter(u => u && u !== initialUrl) : [])
+function changeServer(index) {
+  if (!currentChannel?.servers?.[index]) return;
+  const play = isTheaterActive ? playChInTheater : playCh;
+  play(currentChannel.id, index);
+}
+
+function syncServer(ch, index, isTheater) {
+  const select = document.getElementById(isTheater ? "echoServer" : "pServer");
+  select.hidden = !ch.servers;
+  select.replaceChildren();
+  if (ch.servers) {
+    ch.servers.forEach((_, i) => select.add(new Option("Server " + (i + 1), i)));
+    select.selectedIndex = index;
+    select.disabled = ch.servers.length === 1;
+  }
+  if (!isTheater) {
+    document.getElementById("pUrl").textContent = ch.url;
+    const hint = document.getElementById("uaWarn");
+    const ua = cleanUaString(ch.ua);
+    hint.classList.toggle("hidden", !ua);
+    hint.textContent = ua ? "🛰️ Proxied with UA: " + ua.slice(0, 48) + "…" : "";
+  }
+}
+
+function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI }) {
+  const sources = ch.servers || [
+    ch,
+    ...(ch.mirrors || []).filter(url => url && url !== ch.url).map(url => ({ ...ch, url }))
   ];
+  const order = sources.map((_, i) => (serverIndex + i) % sources.length);
   let candidateIdx = 0;
-  let usedProxy = isProxyUrl(candidates[0]) || shouldProxyInitially(ch, candidates[0]);
+  let usedProxy = false;
   let netRetries = 0;
   let mediaRetries = 0;
-  let jioRefreshed = false;
-  let triedJioMirror = false;
-  let activeHls = null;
 
   const setActiveInstance = (inst) => {
     if (isTheater) {
@@ -1178,54 +1118,41 @@ function attachHlsStream({ ch, initialUrl, vid, isTheater, onParsed, onFatalUI }
       if (hls && hls !== inst) hls.destroy();
       hls = inst;
     }
-    activeHls = inst;
   };
 
   const trySwitchMirror = (reasonToast) => {
-    if (candidateIdx + 1 < candidates.length) {
-      candidateIdx++;
-      const nextRaw = candidates[candidateIdx];
-      usedProxy = isProxyUrl(nextRaw) || shouldProxyInitially(ch, nextRaw);
-      netRetries = 0;
-      mediaRetries = 0;
-      if (reasonToast) showToast(reasonToast);
-      if (!isTheater && document.getElementById("pUrl")) {
-        document.getElementById("pUrl").textContent = nextRaw;
-      }
-      loadCurrent();
-      return true;
-    }
-    if (ch.jio && !triedJioMirror) {
-      const mirror = findChannelMirror(ch.name);
-      if (mirror && mirror.url && mirror.url !== candidates[candidateIdx]) {
-        triedJioMirror = true;
-        showToast(`🔄 Switched to direct stream for ${ch.name}`);
-        currentChannel = mirror;
-        if (isTheater) playChInTheater(mirror.id);
-        else playCh(mirror.id);
-        return true;
-      }
-    }
-    return false;
+    if (candidateIdx + 1 >= sources.length) return false;
+    candidateIdx++;
+    usedProxy = false;
+    netRetries = mediaRetries = 0;
+    if (ch.servers) showToast("Trying Server " + (order[candidateIdx] + 1));
+    else if (reasonToast) showToast(reasonToast);
+    loadCurrent();
+    return true;
   };
 
   const loadCurrent = () => {
-    const rawUrl = candidates[candidateIdx];
-    const playUrl = buildPlaybackUrl(ch, rawUrl, usedProxy);
-    if (activeHls) {
-      activeHls.destroy();
-      activeHls = null;
-    }
-
-    if (!Hls.isSupported()) {
+    const index = order[candidateIdx];
+    const source = sources[index];
+    const rawUrl = source.url;
+    currentChannel = { ...ch, ...source, serverIndex: index };
+    syncServer(currentChannel, index, isTheater);
+    usedProxy = usedProxy || isProxyUrl(rawUrl) || shouldProxyInitially(source, rawUrl);
+    const playUrl = buildPlaybackUrl(source, rawUrl, usedProxy);
+    vid.onerror = null;
+    if (!window.Hls?.isSupported()) {
       if (vid.canPlayType("application/vnd.apple.mpegurl")) {
+        vid.onerror = () => {
+          if (!usedProxy) { usedProxy = true; loadCurrent(); }
+          else if (!trySwitchMirror()) onFatalUI("Playback Error", "Stream unavailable.", rawUrl);
+        };
         vid.src = playUrl;
         onParsed();
-      }
+      } else onFatalUI("Playback Error", "HLS playback is unavailable in this browser.", rawUrl);
       return;
     }
 
-    const inst = new Hls(getJioHlsConfig(ch, rawUrl));
+    const inst = new Hls({ ...HLS_CONFIG, enableWorker: false });
     setActiveInstance(inst);
     inst.loadSource(playUrl);
     inst.attachMedia(vid);
@@ -1234,45 +1161,21 @@ function attachHlsStream({ ch, initialUrl, vid, isTheater, onParsed, onFatalUI }
       onParsed();
     });
 
-    inst.on(Hls.Events.ERROR, async (e, d) => {
+    inst.on(Hls.Events.ERROR, (e, d) => {
+      if (inst !== (isTheater ? echoHls : hls)) return;
       console.warn((isTheater ? "Theater" : "Desktop") + " HLS Error:", d.type, d.details, d);
       if (!d.fatal) return;
 
       if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
-        const isDrm = (d.context && d.context.text === 'DRM_PROTECTED_SAMPLE_AES') ||
-                      (d.response && d.response.text === 'DRM_PROTECTED_SAMPLE_AES');
-        if (isDrm) {
-          if (trySwitchMirror()) return;
-          const msg = 'This channel is protected with DRM (SAMPLE-AES/Widevine) and requires the official JioTV app.';
-          onFatalUI("🔒 DRM Protected Stream", msg, rawUrl);
-          setDot(ch.id, "error");
-          return;
-        }
-        if (!usedProxy && !(ch.jio || ch.jioId)) {
+        if (!usedProxy) {
           usedProxy = true;
           loadCurrent();
           return;
         }
-        if ((ch.jio || ch.jioId) && !jioRefreshed) {
-          jioRefreshed = true;
-          const ok = await JIO.refreshAuth().catch(() => false);
-          if (ok) {
-            try {
-              const res = await JIO.getStreamUrl(ch.jioId);
-              if (res.srno) ch.srno = res.srno;
-              if (res.url) {
-                candidates[candidateIdx] = res.url;
-                ch.url = res.url;
-                loadCurrent();
-                return;
-              }
-            } catch {}
-          }
-        }
         if (trySwitchMirror(`🔄 Trying backup stream for ${ch.name}…`)) return;
         onFatalUI(
           "🔑 Key Decryption Error",
-          "Stream encryption key could not be loaded. Please ensure you are signed in to JioTV if this is a Jio channel.",
+          "The stream encryption key could not be loaded.",
           rawUrl
         );
         setDot(ch.id, "error");
@@ -1294,7 +1197,9 @@ function attachHlsStream({ ch, initialUrl, vid, isTheater, onParsed, onFatalUI }
           return;
         }
         if (trySwitchMirror(`🔄 Trying backup stream for ${ch.name}…`)) return;
-        if (code === 403 || code === 401) {
+        if (code === 403 && usedProxy && /^https?:\/\/\d{1,3}(?:\.\d{1,3}){3}(?::|\/|$)/.test(rawUrl)) {
+          onFatalUI("🌐 Direct IP Blocked by Proxy", "Cloudflare proxy cannot relay raw IP URLs (HTTP 403). Open in VLC or download the M3U playlist.", rawUrl);
+        } else if (code === 403 || code === 401) {
           onFatalUI("🔒 Geo-Restricted Stream", `CDN returned HTTP ${code} (Geo-blocked). Try external player like VLC.`, rawUrl);
         } else {
           onFatalUI("Stream Network Error", `Failed loading segments (${d.details}).`, rawUrl);
@@ -1327,32 +1232,27 @@ function attachHlsStream({ ch, initialUrl, vid, isTheater, onParsed, onFatalUI }
 }
 
 // ── DESKTOP PLAYER ──
-function playCh(id) {
+function playCh(id, serverIndex = 0) {
   const ch = allChs().find(c => c.id === id);
-  if (!ch || !ch.url) { showToast("No stream URL"); return; }
+  if (!ch || !(ch.servers?.[serverIndex]?.url || ch.url)) { showToast("No stream URL"); return; }
   currentChannel = ch;
   document.getElementById("playerPanel").classList.remove("hidden");
   document.getElementById("pName").textContent = ch.name;
   const cats = getRegionCats();
   document.getElementById("pMeta").textContent = [ch.country, ch.lang, (cats.find(c => c.id === ch.cat) || {}).label].filter(Boolean).join(" · ");
-  document.getElementById("pUrl").textContent = ch.url;
   const logo = document.getElementById("pLogo");
   if (ch.logo) { logo.src = ch.logo; logo.style.display = "block"; } else logo.style.display = "none";
-  const uaWarn = document.getElementById("uaWarn");
-  const cleanUa = cleanUaString(ch.ua);
-  if (cleanUa) { uaWarn.textContent = `🛰️ Proxied with UA: ${cleanUa.substring(0, 48)}…`; uaWarn.classList.remove("hidden"); }
-  else uaWarn.classList.add("hidden");
-
   const vid = document.getElementById("vid");
   const ov = document.getElementById("vidOv");
   ov.style.display = "flex";
   ov.innerHTML = '<div class="spinner"></div><span>Connecting stream…</span>';
   if (hls) { hls.destroy(); hls = null; }
-  vid.src = "";
+  vid.onerror = null;
+  vid.removeAttribute("src");
 
   attachHlsStream({
     ch,
-    initialUrl: ch.url,
+    serverIndex,
     vid,
     isTheater: false,
     onParsed: () => {
@@ -1370,9 +1270,9 @@ function playCh(id) {
 }
 
 // ── ECHO SHOW THEATER MODE LOGIC ──
-function playChInTheater(id) {
+function playChInTheater(id, serverIndex = 0) {
   const ch = allChs().find(c => c.id === id);
-  if (!ch || !ch.url) { showToast("No stream URL"); return; }
+  if (!ch || !(ch.servers?.[serverIndex]?.url || ch.url)) { showToast("No stream URL"); return; }
   currentChannel = ch;
 
   const theater = document.getElementById("echoTheater");
@@ -1387,7 +1287,8 @@ function playChInTheater(id) {
 
   const vid = document.getElementById("echoVid");
   if (echoHls) { echoHls.destroy(); echoHls = null; }
-  vid.src = "";
+  vid.onerror = null;
+  vid.removeAttribute("src");
 
   showTheaterOverlay();
   resetOverlayTimer();
@@ -1401,7 +1302,7 @@ function playChInTheater(id) {
 
   attachHlsStream({
     ch,
-    initialUrl: ch.url,
+    serverIndex,
     vid,
     isTheater: true,
     onParsed: () => {
@@ -1418,7 +1319,10 @@ function playChInTheater(id) {
 }
 
 function openTheaterMode() {
-  if (currentChannel) playChInTheater(currentChannel.id);
+  if (!currentChannel) return;
+  const { id, serverIndex } = currentChannel;
+  closePlayer();
+  playChInTheater(id, serverIndex);
 }
 
 function closeTheaterMode() {
@@ -1426,9 +1330,13 @@ function closeTheaterMode() {
   theater.classList.remove("active");
   isTheaterActive = false;
   const vid = document.getElementById("echoVid");
+  vid.onerror = null;
   vid.pause();
+  vid.removeAttribute("src");
   if (echoHls) { echoHls.destroy(); echoHls = null; }
   document.getElementById("echoUnmuteBtn").style.display = "none";
+  currentChannel = null;
+  renderGrid(currentFiltered);
   releaseWake();
 }
 
@@ -1484,7 +1392,7 @@ function resetOverlayTimer() {
 }
 
 document.getElementById("echoTheater").addEventListener("pointerdown", e => {
-  if (e.target.closest("button") || e.target.closest(".echo-channel-badge")) return;
+  if (e.target.closest("button,select") || e.target.closest(".echo-channel-badge")) return;
   const ctrls = document.getElementById("echoControls");
   if (ctrls.classList.contains("autohide")) {
     showTheaterOverlay();
@@ -1535,11 +1443,15 @@ function setDot(id, s) { const d = document.getElementById(`dot-${id}`); if (d) 
 function closePlayer() {
   document.getElementById("playerPanel").classList.add("hidden");
   if (hls) { hls.destroy(); hls = null; }
-  document.getElementById("vid").src = "";
+  const vid = document.getElementById("vid");
+  vid.onerror = null;
+  vid.pause();
+  vid.removeAttribute("src");
+  vid.load();
   currentChannel = null; renderGrid(currentFiltered);
   releaseWake();
 }
-function retry() { if (currentChannel) (isTheaterActive ? playChInTheater : playCh)(currentChannel.id); }
+function retry() { if (currentChannel) (isTheaterActive ? playChInTheater : playCh)(currentChannel.id, currentChannel.serverIndex); }
 function openVLC() { if (!currentChannel?.url) return; window.location.href = `vlc://${currentChannel.url}`; showToast("Opening in VLC…"); }
 function copyUrl() { if (!currentChannel?.url) return; navigator.clipboard.writeText(currentChannel.url).then(() => showToast("✅ Copied!")); }
 
@@ -1578,7 +1490,9 @@ async function importM3U() {
   if (!parsed.length) { showToast("❌ No valid channels found"); return; }
   importedChannels = [...importedChannels, ...parsed];
   localStorage.setItem("importedChannels", JSON.stringify(importedChannels));
-  closeModal(); renderSidebar(); renderGrid(getFiltered());
+  closeModal();
+  if (currentRegion === "sportzx") { switchRegion("in"); selCat("imported"); }
+  else { renderSidebar(); renderGrid(getFiltered()); }
   showToast(`✅ Imported ${parsed.length} channels!`);
   document.getElementById("m3uUrl").value = "";
   document.getElementById("m3uContent").value = "";
@@ -1627,7 +1541,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (isTheaterActive) closeTheaterMode(); else closePlayer();
   }
-  if (!e.target.matches("input,textarea")) {
+  if (!e.target.matches("input,textarea,select")) {
     if (e.key === "ArrowLeft" && currentChannel) prevCh();
     if (e.key === "ArrowRight" && currentChannel) nextCh();
     if (e.key === " " && currentChannel) { e.preventDefault(); togglePlayPause(); }
@@ -1815,9 +1729,9 @@ function lockApp() {
   document.getElementById("lockError").style.display = "none";
   document.getElementById("lockOverlay").style.display = "flex";
   if (hls) { hls.destroy(); hls = null; }
-  const video = document.getElementById("videoPlayer");
-  if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
-  if (theaterHls) { theaterHls.destroy(); theaterHls = null; }
+  const video = document.getElementById("vid");
+  if (video) { video.onerror = null; video.pause(); video.removeAttribute("src"); video.load(); }
+  if (isTheaterActive) closeTheaterMode();
   showToast("🔒 App locked. 2FA required to access.");
 }
 
@@ -1853,1123 +1767,6 @@ function checkAuthSession() {
 const isAuthed = checkAuthSession();
 
 if (isAuthed) { switchRegion(currentRegion); }
-
-// ══════════════════════════════════════════════════════════════════════════════
-//  JIOTV INTEGRATION
-//  Uses the same API endpoints recovered from JioTV 7.1.8 (see vistaar repo)
-// ══════════════════════════════════════════════════════════════════════════════
-
-const JIO = {
-  // API constants (from vistaar/app/src/main/java/com/vistaar/tv/Api.kt)
-  APP_KEY:    'NzNiMDhlYzQyNjJm',
-  APP_NAME:   'RJIL_JioTV',
-  USER_GROUP: 'tvYR7NSNn7rymo3F',
-  VER_CODE:   '424',
-  // Dynamic CORS proxy:
-  // When running on Cloudflare Pages (*.pages.dev) or custom domain, uses same-origin '/proxy/' automatically.
-  // When on GitHub Pages or local preview, falls back to Cloudflare Pages proxy URL.
-  get PROXY() {
-    const custom = localStorage.getItem('jio_proxy_url');
-    if (custom) return custom.endsWith('/') ? custom : custom + '/';
-    if (window.location.hostname.endsWith('pages.dev') || (!window.location.hostname.endsWith('github.io') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')) {
-      return window.location.origin + '/proxy/';
-    }
-    return 'https://tvguide-live.pages.dev/proxy/';
-  },
-  LOGIN_BASE: 'https://jiotvapi.media.jio.com/userservice/apis/',
-  LISTS_BASE: 'https://jiotvapi.cdn.jio.com/apis/',
-  PLAY_BASE:  'https://jiotvapi.media.jio.com/playback/apis/',
-  TOKEN_BASE: 'https://auth.media.jio.com/tokenservice/apis/',
-  UA:         'plaYtv/7.1.8 (Linux;Android 13) ExoPlayerLib/1.3.1',
-
-  // Session (persisted in localStorage)
-  get sso()          { return localStorage.getItem('jio_sso') || '' },
-  get auth()         { return localStorage.getItem('jio_auth') || '' },
-  get refresh()      { return localStorage.getItem('jio_refresh') || '' },
-  get lb()           { return localStorage.getItem('jio_lb') || '1' },
-  get uniqueId()     { return localStorage.getItem('jio_uid') || '' },
-  get subscriberId() { return localStorage.getItem('jio_sub') || '' },
-  get userId()       { return localStorage.getItem('jio_userId') || this.subscriberId || this.uniqueId },
-  get deviceId()     { return localStorage.getItem('jio_dev') || (() => { const d = Math.random().toString(36).slice(2,18); localStorage.setItem('jio_dev',d); return d; })() },
-  get loggedIn()     { return !!this.sso },
-
-  save(sso, auth, refresh, lb, uid, sub, userId) {
-    localStorage.setItem('jio_sso', sso);
-    localStorage.setItem('jio_auth', auth);
-    localStorage.setItem('jio_refresh', refresh);
-    localStorage.setItem('jio_lb', lb || '1');
-    localStorage.setItem('jio_uid', uid || '');
-    localStorage.setItem('jio_sub', sub || '');
-    localStorage.setItem('jio_userId', userId || sub || uid || '');
-  },
-  clear() {
-    ['jio_sso','jio_auth','jio_refresh','jio_lb','jio_uid','jio_sub','jio_userId'].forEach(k => localStorage.removeItem(k));
-    jioChannels = [];
-  },
-
-  loginHeaders() {
-    return {
-      'Content-Type': 'application/json',
-      'appkey': this.APP_KEY, 'appName': this.APP_NAME,
-      'devicetype': 'phone', 'os': 'android',
-      'deviceId': this.deviceId, 'versionCode': this.VER_CODE,
-      'x-platform': 'androidmobile', 'osVersion': '13',
-      'User-Agent': this.UA,
-    };
-  },
-  sdkHeaders(channelId = '') {
-    return {
-      'appkey': this.APP_KEY, 'devicetype': 'phone', 'os': 'android',
-      'deviceId': this.deviceId, 'versionCode': this.VER_CODE,
-      'osVersion': '11', 'isott': 'false', 'dm': 'LG webOS TV',
-      'x-platform': 'android_mobile', 'uniqueId': this.uniqueId,
-      'usergroup': this.USER_GROUP, 'languageId': '6',
-      'userId': this.subscriberId,
-      'sid': crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2),
-      'crmid': this.subscriberId, 'channel_id': String(channelId || ''),
-      'langid': '', 'camid': '', 'accesstoken': this.auth,
-      'ssotoken': this.sso, 'subscriberId': this.subscriberId,
-      'lbcookie': this.lb || '1', 'User-Agent': this.UA,
-    };
-  },
-  authHeaders(channelId = '0', srno = 0) {
-    return {
-      'uniqueId': this.uniqueId, 'ssotoken': this.sso, 'accesstoken': this.auth,
-      'subscriberId': this.subscriberId, 'deviceId': this.deviceId,
-      'userId': this.userId || this.subscriberId,
-      'os': 'android', 'devicetype': 'phone', 'appkey': this.APP_KEY,
-      'appName': this.APP_NAME, 'versioncode': this.VER_CODE, 'versionCode': this.VER_CODE,
-      'osVersion': '11', 'x-platform': 'android_mobile', 'usergroup': this.USER_GROUP,
-      'lbcookie': this.lb || '1', 'channelid': String(channelId || '0'),
-      'channel_id': String(channelId || '0'),
-      'srno': String(srno || 0), 'crmid': this.subscriberId, 'User-Agent': this.UA,
-    };
-  },
-  async beginSession() {
-    if (!this.loggedIn) return;
-    const h = this.authHeaders();
-    const allowed = ['uniqueId', 'ssotoken', 'accesstoken', 'deviceId', 'os', 'devicetype', 'appkey', 'appName', 'versioncode', 'x-platform', 'usergroup', 'lbcookie', 'channelid', 'srno'];
-    const hdr = {};
-    allowed.forEach(k => { if (h[k]) hdr[k] = h[k]; });
-    const target = 'https://tv.media.jio.com/apis/v3.0/beginsession/begin?langId=6';
-    try {
-      let r = await fetch(this._p(target), { headers: hdr });
-      if (r.status === 419) {
-        if (await this.refreshAuth()) {
-          const h2 = this.authHeaders();
-          const hdr2 = {};
-          allowed.forEach(k => { if (h2[k]) hdr2[k] = h2[k]; });
-          await fetch(this._p(target), { headers: hdr2 });
-        }
-      }
-    } catch(e) {
-      console.warn('beginSession notice:', e);
-    }
-  },
-
-  // Wrap a URL through the CORS proxy using query param (?url=...), preserving optional ua/ref overrides
-  _p(url, opts) {
-    if (!url || isProxyUrl(url)) return url;
-    let base = this.PROXY;
-    if (!base.includes('?') && !base.endsWith('/')) base += '/';
-    const separator = base.includes('?') ? '&' : '?';
-    let out = `${base}${separator}url=${encodeURIComponent(url)}`;
-    const ua = opts && cleanUaString(opts.ua);
-    const ref = opts && opts.ref && String(opts.ref).trim();
-    if (ua) out += `&ua=${encodeURIComponent(ua)}`;
-    if (ref) out += `&ref=${encodeURIComponent(ref)}`;
-    return out;
-  },
-
-  // Safe JSON parse — JioTV can return 204 (empty) or plain-text error pages
-  _parse(t) {
-    if (!t || !t.trim()) return {};
-    try { return JSON.parse(t); }
-    catch(e) { return { _raw: t, message: t.slice(0, 200) }; }
-  },
-
-  async post(url, body, headers) {
-    let r, t;
-    try {
-      r = await fetch(this._p(url), { method: 'POST', body: JSON.stringify(body), headers: { ...headers } });
-      t = await r.text();
-    } catch(e) {
-      // Network / CORS failure
-      throw new Error('Network error — JioTV API may be blocked by CORS in browser. ' + e.message);
-    }
-    return { code: r.status, data: this._parse(t), raw: t };
-  },
-
-  async get(url, headers) {
-    let r, t;
-    try {
-      r = await fetch(this._p(url), { headers: { ...headers } });
-      t = await r.text();
-    } catch(e) {
-      throw new Error('Network error — JioTV API unreachable. ' + e.message);
-    }
-    return { code: r.status, data: this._parse(t), raw: t };
-  },
-
-  // ── LOGIN FLOW ──
-  async sendOtp(phone) {
-    const encodedPhone = btoa('+91' + phone);
-    const { code, data, raw } = await this.post(
-      this.LOGIN_BASE + 'v1/loginotp/send',
-      { number: encodedPhone },
-      this.loginHeaders()
-    );
-    // 200 or 204 = OTP sent successfully
-    if (code < 200 || code > 299) {
-      const msg = data?.message || data?.errorMessage || data?._raw || `Server returned HTTP ${code}`;
-      throw new Error(msg);
-    }
-    return data;
-  },
-
-  async verifyOtp(phone, otp) {
-    const encodedPhone = btoa('+91' + phone);
-    const body = {
-      number: encodedPhone,
-      otp: otp,
-      deviceInfo: {
-        consumptionDeviceName: 'Chrome Web',
-        info: {
-          type: 'android',
-          platform: { name: 'webos' },
-          androidId: this.deviceId
-        }
-      }
-    };
-    const { code, data, raw } = await this.post(
-      this.LOGIN_BASE + 'v2/loginotp/verify',
-      body,
-      this.loginHeaders()
-    );
-    if (code < 200 || code > 299) {
-      const msg = data?.message || data?.errorMessage || data?._raw || `HTTP ${code}`;
-      throw new Error(msg);
-    }
-
-    const d = data.data || data;
-    const user = d.sessionAttributes && d.sessionAttributes.user;
-
-    // Check if Jio device limit is reached
-    const tempToken = d.tempToken || (d.device_limit_exceeded && d.device_limit_exceeded.tempToken);
-    if (tempToken || d.device_limit_exceeded) {
-      this._pending = {
-        temp: tempToken || d.tempToken || '',
-        lb: d.lbCookie || '1',
-        unique: (user && (user.unique || user.uniqueId)) || '',
-        sub: (user && user.subscriberId) || '',
-        uid: (user && user.uid) || ''
-      };
-      return { deviceLimit: true };
-    }
-
-    const authToken  = d.authToken || '';
-    const ssoToken   = d.ssoToken  || '';
-    const refreshTok = d.refreshToken || '';
-    const lb         = d.lbCookie || '1';
-    const uniqueId   = (user && user.unique) || '';
-    const sub        = (user && user.subscriberId) || '';
-    const userId     = (user && user.uid) || sub || uniqueId;
-
-    if (!authToken || !ssoToken) {
-      console.error('verifyOTP raw response:', raw);
-      throw new Error('Sign-in response missing token: ' + (raw || '').slice(0, 120));
-    }
-    this.save(ssoToken, authToken, refreshTok, lb, uniqueId, sub, userId);
-    await this.beginSession().catch(e => console.warn('beginSession notice:', e));
-    return { success: true };
-  },
-
-  async expireAllUsers() {
-    const p = this._pending;
-    if (!p || !p.temp) throw new Error('Session expired. Please request a new OTP.');
-    const url = this.TOKEN_BASE + 'v2/expireallusers';
-    const body = { appName: this.APP_NAME, deviceId: this.deviceId };
-    const headers = {
-      'Content-Type': 'application/json',
-      'x-platform': 'androidmobile',
-      'temptoken': p.temp
-    };
-    const { code, data, raw } = await this.post(url, body, headers);
-    if (code < 200 || code > 299) {
-      throw new Error((data && (data.message || data.errorMessage)) || `Could not log out other devices (${code})`);
-    }
-    const d = data.data || data;
-    if (!d.ssoToken || !d.authToken) {
-      throw new Error('Other devices were logged out. Please request a new OTP to finish sign-in.');
-    }
-    this.save(d.ssoToken, d.authToken, d.refreshToken || '', p.lb, p.unique, p.sub, p.uid);
-    this._pending = null;
-    await this.beginSession().catch(e => console.warn('beginSession notice:', e));
-    return d;
-  },
-
-  async refreshAuth() {
-    if (!this.refresh) return false;
-    try {
-      const { code, data } = await this.post(
-        this.TOKEN_BASE + 'v2/refreshtoken',
-        { appName: this.APP_NAME, deviceId: this.deviceId, refreshToken: this.refresh },
-        { 'Content-Type': 'application/json', 'accesstoken': this.auth,
-          'devicetype': 'phone', 'versionCode': this.VER_CODE, 'os': 'android',
-          'uniqueId': this.uniqueId }
-      );
-      if (code < 200 || code > 299) return false;
-      const auth = (data.data || data).authToken;
-      if (!auth) return false;
-      localStorage.setItem('jio_auth', auth);
-      return true;
-    } catch { return false; }
-  },
-
-  // ── CHANNEL LIST ──
-  async fetchChannels() {
-    const listHeaders = {
-      'usergroup': this.USER_GROUP,
-      'usertype': 'jio',
-      'appkey': this.APP_KEY,
-      'devicetype': 'phone',
-      'os': 'android',
-      'deviceId': '55a8a2b6299fb995',
-      'appversioncode': '404',
-      'appversion': '7.1.7.P.20260225.1',
-      'lbcookie': '1'
-    };
-    const target = this.LISTS_BASE + 'v3.1/getMobileChannelList/get/?langId=6&os=android&devicetype=phone&usertype=jio&version=404';
-
-    let arr = null;
-    // Jio CDN sends Access-Control-Allow-Origin: * natively, so fetch directly for speed
-    try {
-      const r = await fetch(target, { headers: listHeaders });
-      if (r.ok) {
-        const j = await r.json();
-        if (Array.isArray(j.result)) arr = j.result;
-      }
-    } catch(e) {
-      console.warn('Direct channel list fetch failed, falling back to proxy:', e);
-    }
-
-    if (!arr) {
-      const { code, data } = await this.get(target, listHeaders);
-      if (Array.isArray(data.result)) arr = data.result;
-      else throw new Error(data?.message || `Channels API returned HTTP ${code}`);
-    }
-
-    return arr.filter(x => !x.isHidden && x.channel_id).map(x => ({
-      jioId: String(x.channel_id),
-      name: String(x.channel_name),
-      order: x.channel_order == null ? 1e9 : x.channel_order,
-      lang: x.channelLanguageId | 0,
-      hd: !!x.isHD,
-      logo: x.logoUrl ? 'https://jiotv.catchup.cdn.jio.com/dare_images/images/' + x.logoUrl : '',
-      cat: x.channelCategoryId | 0,
-      premium: !!x.is_premium,
-    })).sort((a, b) => a.order - b.order);
-  },
-
-  // ── STREAM URL ──
-  async getStreamUrl(jioId) {
-    await this.beginSession().catch(() => {});
-    const now = new Date();
-    const pad = (n, l=2) => String(n).padStart(l, '0');
-    const srnoVal = pad(now.getFullYear()%100) + pad(now.getMonth()+1) + pad(now.getDate()) + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getMilliseconds(), 3);
-    const body = new URLSearchParams({
-      stream_type: 'Seek', channel_id: String(jioId),
-      programId: '0', showtime: '000000', srno: srnoVal, begin: '', end: ''
-    }).toString();
-    const h = this.sdkHeaders(jioId);
-    h['Content-Type'] = 'application/x-www-form-urlencoded';
-    const targetUrl = this.PLAY_BASE + 'v1.1/geturl?langId=6';
-    let r = await fetch(this._p(targetUrl), { method: 'POST', headers: h, body });
-    if (r.status === 419 || r.status === 401) {
-      await this.refreshAuth();
-      const retryH = this.sdkHeaders(jioId);
-      retryH['Content-Type'] = 'application/x-www-form-urlencoded';
-      r = await fetch(this._p(targetUrl), { method: 'POST', headers: retryH, body });
-    }
-    if (!r.ok) {
-      const errText = await r.text();
-      throw new Error(`Playback HTTP ${r.status}: ${errText.slice(0, 100)}`);
-    }
-    const j = await r.json();
-    const url = j.bitrates?.auto || j.result || j.m3u8?.auto || j.mpd?.result || '';
-    if (!url) throw new Error(`No stream URL: ${j.message || j.code}`);
-    return { url, dash: url.split('?')[0].endsWith('.mpd'), license: j.mpd?.key || '', srno: srnoVal };
-  },
-};
-
-// ── JIOTV STATE ──
-let jioChannels = [];   // raw channel list from API
-let jioUiChannels = []; // mapped to tv-guide channel format
-const JIO_GENRE = {5:'Entertainment',6:'Movies',12:'News',13:'Music',7:'Kids',8:'Sports',
-  15:'Devotional',17:'Education',10:'Knowledge',9:'Lifestyle',16:'Business',18:'Shopping'};
-const JIO_GENRE_CAT = {5:'entertainment',6:'movies',12:'news',13:'music',7:'kids',8:'sports',
-  15:'devotional',17:'education',10:'general',9:'lifestyle',16:'business',18:'general'};
-const JIO_LANG = {1:'Hindi',2:'Marathi',3:'Punjabi',4:'Urdu',5:'Bengali',6:'English',
-  7:'Malayalam',8:'Tamil',9:'Gujarati',10:'Odia',11:'Telugu',12:'Bhojpuri',13:'Kannada',14:'Assamese',15:'Nepali',16:'French'};
-const JIO_ID_BASE = 90000;
-
-const JIO_CATS = [
-  {id:'all',          label:'All JioTV',      icon:'📡'},
-  {id:'news',         label:'News',           icon:'📰'},
-  {id:'entertainment',label:'Entertainment',  icon:'🎬'},
-  {id:'movies',       label:'Movies',         icon:'🎥'},
-  {id:'sports',       label:'Sports',         icon:'⚽'},
-  {id:'music',        label:'Music',          icon:'🎵'},
-  {id:'kids',         label:'Kids',           icon:'🧸'},
-  {id:'devotional',   label:'Devotional',     icon:'🙏'},
-  {id:'lifestyle',    label:'Lifestyle',      icon:'🌿'},
-  {id:'education',    label:'Education',      icon:'📚'},
-  {id:'business',     label:'Business',       icon:'💼'},
-  {id:'general',      label:'General',        icon:'📺'},
-  {id:'imported',     label:'My Channels',    icon:'📥'},
-];
-
-function mapJioChannels(raw) {
-  return raw.map((ch, idx) => ({
-    id: JIO_ID_BASE + idx,
-    jioId: ch.jioId,
-    name: ch.name + (ch.premium ? ' 👑' : '') + (ch.hd ? ' HD' : ''),
-    logo: ch.logo,
-    cat: JIO_GENRE_CAT[ch.cat] || 'general',
-    lang: JIO_LANG[ch.lang] || 'Hindi',
-    group: JIO_GENRE[ch.cat] || 'General',
-    url: '',              // empty → needs on-demand stream fetch
-    ua: JIO.UA,
-    emoji: '📡',
-    region: 'jio',
-    jio: true,
-    premium: ch.premium,
-    hd: ch.hd,
-    jioOrder: ch.order,
-  }));
-}
-
-async function loadJioChannels(force = false) {
-  if (!JIO.loggedIn) return;
-  if (jioUiChannels.length && !force) return;
-
-  const cached = localStorage.getItem('jio_channels');
-  const cachedAt = Number(localStorage.getItem('jio_channels_at') || 0);
-  if (!force && cached && cached !== '[]' && JSON.parse(cached || '[]').length > 0 && Date.now() - cachedAt < 6 * 3600_000) {
-    jioChannels = JSON.parse(cached);
-    jioUiChannels = mapJioChannels(jioChannels);
-    updateJioBadge();
-    if (currentRegion === 'jio') { renderSidebar(); renderGrid(getFiltered()); }
-    return;
-  }
-
-  document.getElementById('jioLoadingBar').style.display = 'block';
-  try {
-    jioChannels = await JIO.fetchChannels();
-    localStorage.setItem('jio_channels', JSON.stringify(jioChannels));
-    localStorage.setItem('jio_channels_at', String(Date.now()));
-    jioUiChannels = mapJioChannels(jioChannels);
-    updateJioBadge();
-    if (currentRegion === 'jio') { renderSidebar(); renderGrid(getFiltered()); }
-    showToast(`📡 JioTV: ${jioUiChannels.length} channels loaded`);
-  } catch(e) {
-    showToast('❌ JioTV channel list failed: ' + e.message);
-    console.error('JioTV fetch failed:', e);
-  } finally {
-    document.getElementById('jioLoadingBar').style.display = 'none';
-  }
-}
-
-function updateJioBadge() {
-  const badge = document.getElementById('badgeJio');
-  if (badge) badge.textContent = jioUiChannels.length ? jioUiChannels.length.toLocaleString() : '—';
-}
-
-// ── OVERRIDE getRegionBaseChannels / getRegionCats for jio region ──
-const _origGetBase = getRegionBaseChannels;
-getRegionBaseChannels = function() {
-  if (currentRegion === 'jio') return jioUiChannels;
-  return _origGetBase();
-};
-
-const _origGetCats = getRegionCats;
-getRegionCats = function() {
-  if (currentRegion === 'jio') return JIO_CATS;
-  return _origGetCats();
-};
-
-// Override switchRegion to handle jio tab
-const _origSwitchRegion = switchRegion;
-switchRegion = function(reg) {
-  document.getElementById('tabJio').classList.toggle('active', reg === 'jio');
-  const jioBtn = document.getElementById('jioLoginBtn');
-  const logoutBtn = document.getElementById('jioLogoutBtn');
-  if (reg === 'jio') {
-    jioBtn.style.display = 'flex';
-    if (JIO.loggedIn) {
-      jioBtn.textContent = '✅ Jio Connected';
-      jioBtn.classList.add('signed-in');
-      if (logoutBtn) logoutBtn.style.display = 'flex';
-    } else {
-      jioBtn.textContent = '🔑 Sign in to Jio';
-      jioBtn.classList.remove('signed-in');
-      if (logoutBtn) logoutBtn.style.display = 'none';
-    }
-  } else {
-    jioBtn.style.display = 'none';
-    if (logoutBtn) logoutBtn.style.display = 'none';
-  }
-  if (reg === 'jio') {
-    // Handle jio region manually
-    currentRegion = 'jio';
-    localStorage.setItem('currentRegion', 'jio');
-    document.getElementById('tabIndia').classList.remove('active');
-    document.getElementById('tabGlobal').classList.remove('active');
-    document.getElementById('regionSummary').textContent =
-      JIO.loggedIn
-        ? `Active: JioTV Premium (${jioUiChannels.length} channels)`
-        : 'Sign in to your Jio account to load premium channels';
-    currentCat = 'all';
-    currentPage = 1;
-    renderSidebar();
-    if (!JIO.loggedIn) {
-      document.getElementById('grid').innerHTML = `
-        <div class="empty" style="grid-column:1/-1;padding:60px 20px">
-          <div style="font-size:3rem;margin-bottom:12px">📡</div>
-          <div style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:8px">JioTV Premium Channels</div>
-          <div style="font-size:.85rem;color:var(--text2);max-width:360px;line-height:1.5;margin-bottom:20px">
-            Sign in with your Jio mobile number to unlock 700+ live premium Indian channels
-            — entertainment, sports, movies, news and more.
-          </div>
-          <button onclick="openJioModal()" style="background:linear-gradient(135deg,#4f8ef7,#2563eb);border:none;color:#fff;padding:12px 28px;border-radius:12px;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(79,142,247,.4)">
-            🔑 Sign in to Jio
-          </button>
-        </div>`;
-      document.getElementById('chCount').textContent = '';
-      document.getElementById('pagerTop').innerHTML = '';
-      document.getElementById('pagerBot').innerHTML = '';
-    } else {
-      loadJioChannels().then(() => renderGrid(getFiltered()));
-    }
-    showToast('📡 JioTV Premium');
-    return;
-  }
-  _origSwitchRegion(reg);
-};
-
-function findChannelMirror(name) {
-  if (!name) return null;
-  const clean = s => s.toLowerCase()
-    .replace(/[👑📺📡]/g, '')
-    .replace(/\b(hd|fhd|4k|uhd|sd|tv|in|uk|us|apac|mena)\b/gi, '')
-    .replace(/[^a-z0-9]/gi, '')
-    .trim();
-  const stripLang = s => s.replace(/(hindi|english|tamil|telugu|kannada|malayalam|marathi|bengali|gujarati|punjabi)$/i, '');
-  const target = clean(name);
-  if (!target) return null;
-  const list = [
-    ...(typeof INDIA_CHANNELS !== 'undefined' ? INDIA_CHANNELS : []),
-    ...(typeof GLOBAL_CHANNELS !== 'undefined' ? GLOBAL_CHANNELS : []),
-    ...(typeof importedChannels !== 'undefined' ? importedChannels : [])
-  ].filter(c => c && c.url && !c.jio);
-
-  let found = list.find(c => clean(c.name) === target);
-  if (found) return found;
-
-  const targetBase = stripLang(target);
-  if (targetBase) {
-    found = list.find(c => stripLang(clean(c.name)) === targetBase);
-    if (found) return found;
-  }
-  return null;
-}
-
-// ── ON-DEMAND JIO STREAM FETCHING ──
-// Override onCardClick for jio channels
-const _origOnCardClick = onCardClick;
-onCardClick = function(id) {
-  if (currentRegion !== 'jio') { _origOnCardClick(id); return; }
-  const ch = jioUiChannels.find(c => c.id === id);
-  if (!ch) return;
-  if (!JIO.loggedIn) {
-    const mirror = findChannelMirror(ch.name);
-    if (mirror && mirror.url) {
-      showToast(`▶ Playing ${ch.name} (Direct Stream)`);
-      currentChannel = mirror;
-      if (isEchoMode || window.innerWidth <= 1024) playChInTheater(mirror.id);
-      else playCh(mirror.id);
-      return;
-    }
-    openJioModal();
-    return;
-  }
-  playJioChannel(ch);
-};
-
-async function playJioChannel(ch) {
-  const inTheater = isEchoMode || window.innerWidth <= 1024;
-  // Show loading state first
-  currentChannel = ch;
-  if (inTheater) {
-    const theater = document.getElementById('echoTheater');
-    theater.classList.add('active');
-    isTheaterActive = true;
-    document.getElementById('echoTitle').textContent = ch.name;
-    document.getElementById('echoMeta').textContent = `${ch.lang} · ${ch.group} · JioTV`;
-    const elogo = document.getElementById('echoLogo');
-    if (ch.logo) { elogo.src = ch.logo; elogo.style.display = 'block'; } else elogo.style.display = 'none';
-    showTheaterOverlay(); resetOverlayTimer();
-    document.getElementById('echoVid').src = '';
-    if (echoHls) { echoHls.destroy(); echoHls = null; }
-  } else {
-    document.getElementById('playerPanel').classList.remove('hidden');
-    document.getElementById('pName').textContent = ch.name;
-    document.getElementById('pMeta').textContent = `${ch.lang} · ${ch.group} · JioTV`;
-    const logo = document.getElementById('pLogo');
-    if (ch.logo) { logo.src = ch.logo; logo.style.display = 'block'; } else logo.style.display = 'none';
-    document.getElementById('uaWarn').classList.add('hidden');
-    document.getElementById('pUrl').textContent = 'Fetching stream URL…';
-    const ov = document.getElementById('vidOv');
-    ov.style.display = 'flex';
-    ov.innerHTML = '<div class="spinner"></div><span>Connecting to JioTV…</span>';
-    if (hls) { hls.destroy(); hls = null; }
-    document.getElementById('vid').src = '';
-  }
-  renderGrid(getFiltered());
-
-  try {
-    showToast('📡 Fetching JioTV stream…');
-    const { url, dash, license, srno } = await JIO.getStreamUrl(ch.jioId);
-    ch.url = url; // cache for retry/VLC
-    if (srno) ch.srno = srno;
-    if (dash) {
-      const mirror = findChannelMirror(ch.name);
-      if (mirror && mirror.url) {
-        console.log(`Jio channel ${ch.name} is DASH DRM, auto-switching to direct stream:`, mirror.url);
-        showToast(`🔄 Playing direct stream for ${ch.name}`);
-        currentChannel = mirror;
-        if (inTheater) playChInTheater(mirror.id);
-        else playCh(mirror.id);
-        return;
-      }
-      const msg = 'This channel is protected with DRM (MPEG-DASH/Widevine) and requires the official JioTV app.';
-      showToast('🔒 ' + msg);
-      if (!inTheater) {
-        const ov = document.getElementById('vidOv');
-        ov.style.display = 'flex';
-        ov.innerHTML = buildHlsErrorUI(ch.id, 'DRM Protected Stream', msg, '');
-      }
-      setDot(ch.id, 'error');
-      return;
-    }
-    if (inTheater) {
-      document.getElementById('pUrl') && (document.getElementById('pUrl').textContent = url);
-      _loadHlsInTheater(ch, url);
-    } else {
-      document.getElementById('pUrl').textContent = url;
-      _loadHlsDesktop(ch, url);
-    }
-  } catch(e) {
-    const mirror = findChannelMirror(ch.name);
-    if (mirror && mirror.url) {
-      console.log(`Jio getStreamUrl failed for ${ch.name}, auto-switching to direct stream:`, mirror.url);
-      showToast(`🔄 Playing direct stream for ${ch.name}`);
-      currentChannel = mirror;
-      if (inTheater) playChInTheater(mirror.id);
-      else playCh(mirror.id);
-      return;
-    }
-    const msg = `❌ JioTV stream failed: ${e.message}`;
-    showToast(msg);
-    console.error('JioTV geturl failed:', e);
-    if (!inTheater) {
-      const ov = document.getElementById('vidOv');
-      ov.style.display = 'flex';
-      ov.innerHTML = buildHlsErrorUI(ch.id, 'JioTV Stream Error', e.message, '');
-    }
-    setDot(ch.id, 'error');
-  }
-}
-
-function getJioHlsConfig(channel, streamUrl) {
-  const rawStream = unwrapProxyUrl(streamUrl).url || streamUrl;
-  const isJioChannel = Boolean(channel && (channel.jio || channel.jioId)) || isJioStreamUrl(rawStream);
-  const tok = isJioChannel ? tokenOf(rawStream) : '';
-  const chJioId = channel ? (channel.jioId || channel.id) : '0';
-  const chSrno = channel ? (channel.srno || '') : '';
-  const BaseLoader = (Hls && Hls.DefaultConfig && Hls.DefaultConfig.loader) || class {};
-
-  class JioKeyLoader extends BaseLoader {
-    async load(context, config, callbacks) {
-      const requestUrl = String(context.url || '');
-      const unwrapped = unwrapProxyUrl(requestUrl);
-      const targetUrl = unwrapped.url || requestUrl;
-      const keyInfo = context.keyInfo || (context.frag && context.frag.keyInfo);
-      const isSampleAes = (keyInfo && keyInfo.method === 'SAMPLE-AES') ||
-                          targetUrl.startsWith('skd://') ||
-                          targetUrl.includes('fairplay') ||
-                          targetUrl.includes('widevine');
-
-      if (isSampleAes) {
-        console.warn('JioKeyLoader: Stream uses DRM/SAMPLE-AES protection:', targetUrl);
-        callbacks.onError(
-          { code: 403, text: 'DRM_PROTECTED_SAMPLE_AES' },
-          context,
-          null,
-          {}
-        );
-        return;
-      }
-
-      // Only apply Jio auth/decryption logic to actual Jio channels or Jio key endpoints
-      const isTargetJio = isJioChannel || isJioStreamUrl(targetUrl);
-      if (!isTargetJio) {
-        return super.load(context, config, callbacks);
-      }
-
-      // Check if this is an actual key request.
-      // Must NEVER intercept media segments (.ts, .m4s, .mp4, .aac) or playlists (.m3u8).
-      const cleanPath = targetUrl.split('?')[0].toLowerCase();
-      const isMediaOrPlaylist = cleanPath.endsWith('.m3u8') ||
-                                cleanPath.endsWith('.ts') ||
-                                cleanPath.endsWith('.m4s') ||
-                                cleanPath.endsWith('.mp4') ||
-                                cleanPath.endsWith('.aac') ||
-                                context.type === 'manifest' ||
-                                context.type === 'level' ||
-                                context.type === 'fragment' ||
-                                context.type === 'part' ||
-                                context.type === 'audioTrack' ||
-                                context.type === 'subtitleTrack';
-
-      const isKey = !isMediaOrPlaylist && (
-        context.type === 'key' ||
-        (context.frag && context.frag.type === 'key') ||
-        /\.pkey(\?|$)/i.test(targetUrl) ||
-        /\.key(\?|$)/i.test(targetUrl) ||
-        /\/getkey(\?|$|\/)/i.test(targetUrl) ||
-        /\/key(\?|$|\/)/i.test(targetUrl)
-      );
-
-      if (!isKey) {
-        return super.load(context, config, callbacks);
-      }
-
-      const t0 = performance.now();
-      let keyUrlToFetch = (tok && targetUrl.indexOf('__hdnea__') < 0 && targetUrl.indexOf('hdnts=') < 0)
-        ? withToken(targetUrl, tok)
-        : targetUrl;
-
-      if (chSrno && keyUrlToFetch.includes('srno=230203144000')) {
-        keyUrlToFetch = keyUrlToFetch.replace('srno=230203144000', `srno=${chSrno}`);
-      }
-
-      const buildCleanHeaders = () => {
-        let channelIdToUse = String(chJioId || '0');
-        let srnoToUse = chSrno || '230203144000';
-        try {
-          const u = new URL(keyUrlToFetch);
-          const qCh = u.searchParams.get('channelid') || u.searchParams.get('channel_id') || u.searchParams.get('channelId');
-          if (qCh && qCh !== '0') channelIdToUse = qCh;
-          const qSrno = u.searchParams.get('srno');
-          if (qSrno && qSrno !== '230203144000') srnoToUse = qSrno;
-        } catch(e) {}
-
-        const raw = JIO.authHeaders(channelIdToUse, srnoToUse);
-        const clean = {};
-        Object.keys(raw).forEach(k => {
-          if (k.toLowerCase() !== 'user-agent') clean[k] = raw[k];
-        });
-        clean['channelId'] = channelIdToUse;
-        clean['channelid'] = channelIdToUse;
-        clean['channel_id'] = channelIdToUse;
-        clean['srno'] = srnoToUse;
-        clean['x-platform'] = 'android_mobile';
-        return clean;
-      };
-
-      let keyBuf = null;
-      let lastStatus = 0;
-      let lastErrText = '';
-
-      const toKeyBuffer = async (res) => {
-        const rawBuf = await res.arrayBuffer();
-        if (rawBuf.byteLength === 16) return rawBuf;
-        if (rawBuf.byteLength >= 16 && rawBuf.byteLength <= 18) {
-          return rawBuf.slice(0, 16);
-        }
-        try {
-          const txt = new TextDecoder().decode(rawBuf).trim();
-          if (/^[0-9a-fA-F]{32}$/.test(txt)) {
-            const u = new Uint8Array(16);
-            for (let i = 0; i < 16; i++) u[i] = parseInt(txt.substr(i * 2, 2), 16);
-            return u.buffer;
-          }
-          if (/^[A-Za-z0-9+/=]{22,28}$/.test(txt)) {
-            try {
-              const bin = atob(txt);
-              if (bin.length === 16) {
-                const u = new Uint8Array(16);
-                for (let i = 0; i < 16; i++) u[i] = bin.charCodeAt(i);
-                return u.buffer;
-              }
-            } catch(e) {}
-          }
-          if (txt.startsWith('{') && txt.endsWith('}')) {
-            const j = JSON.parse(txt);
-            const val = j.key || j.pKey || j.result || j.data || j.license || j.stream_key || '';
-            if (typeof val === 'string') {
-              const cleanVal = val.trim();
-              if (/^[0-9a-fA-F]{32}$/.test(cleanVal)) {
-                const u = new Uint8Array(16);
-                for (let i = 0; i < 16; i++) u[i] = parseInt(cleanVal.substr(i * 2, 2), 16);
-                return u.buffer;
-              }
-              if (/^[A-Za-z0-9+/=]{22,28}$/.test(cleanVal)) {
-                try {
-                  const bin = atob(cleanVal);
-                  if (bin.length === 16) {
-                    const u = new Uint8Array(16);
-                    for (let i = 0; i < 16; i++) u[i] = bin.charCodeAt(i);
-                    return u.buffer;
-                  }
-                } catch(e) {}
-              }
-            }
-          }
-        } catch(e) {}
-        return rawBuf;
-      };
-
-      const proxiedKeyUrl = JIO._p(keyUrlToFetch);
-
-      // Attempt 1: Fetch via CORS proxy with Jio auth headers
-      try {
-        let res = await fetch(proxiedKeyUrl, { headers: buildCleanHeaders() });
-        lastStatus = res.status;
-        if (res.status === 419 || res.status === 401 || res.status === 450 || res.status === 403) {
-          if (await JIO.refreshAuth().catch(() => false)) {
-            res = await fetch(proxiedKeyUrl, { headers: buildCleanHeaders() });
-            lastStatus = res.status;
-          }
-        }
-        if (res.ok) {
-          const buf = await toKeyBuffer(res);
-          if (buf.byteLength === 16) keyBuf = buf;
-        } else {
-          lastErrText = await res.text().catch(() => '');
-        }
-      } catch(e) {
-        lastErrText = e.message;
-      }
-
-      // Attempt 2: Fetch via proxy without custom auth headers
-      if (!keyBuf) {
-        try {
-          const res = await fetch(proxiedKeyUrl);
-          lastStatus = res.status;
-          if (res.ok) {
-            const buf = await toKeyBuffer(res);
-            if (buf.byteLength === 16) keyBuf = buf;
-          }
-        } catch(e) {}
-      }
-
-      // Attempt 3: Direct fetch (when proxy is geo-blocked)
-      if (!keyBuf) {
-        try {
-          const res = await fetch(keyUrlToFetch, { headers: buildCleanHeaders() });
-          if (res.ok) {
-            const buf = await toKeyBuffer(res);
-            if (buf.byteLength === 16) keyBuf = buf;
-          }
-        } catch(e) {}
-      }
-      if (!keyBuf) {
-        try {
-          const res = await fetch(keyUrlToFetch);
-          if (res.ok) {
-            const buf = await toKeyBuffer(res);
-            if (buf.byteLength === 16) keyBuf = buf;
-          }
-        } catch(e) {}
-      }
-
-      if (keyBuf && keyBuf.byteLength === 16) {
-        const t1 = performance.now();
-        if (context.keyInfo && context.keyInfo.decryptdata) {
-          context.keyInfo.decryptdata.key = new Uint8Array(keyBuf);
-        }
-        if (context.frag && context.frag.decryptdata) {
-          context.frag.decryptdata.key = new Uint8Array(keyBuf);
-        }
-        callbacks.onSuccess(
-          { url: context.url, data: keyBuf },
-          {
-            aborted: false,
-            loaded: 16,
-            retry: 0,
-            total: 16,
-            chunkCount: 1,
-            bwEstimate: 0,
-            loading: { start: t0, first: t1, end: t1 },
-            parsing: { start: t1, end: t1 },
-            buffering: { start: 0, first: 0, end: 0 }
-          },
-          context,
-          null
-        );
-      } else {
-        console.error('JioKeyLoader failed to load 16-byte key for:', targetUrl, 'status:', lastStatus, lastErrText);
-        callbacks.onError(
-          { code: lastStatus || 500, text: lastErrText || 'Failed to decrypt stream key' },
-          context,
-          null,
-          {}
-        );
-      }
-    }
-  }
-
-  return {
-    ...HLS_CONFIG,
-    loader: JioKeyLoader,
-    enableWorker: false,
-    xhrSetup: function(xhr, u) {
-      if (!isJioChannel || !tok) return;
-      if (isProxyUrl(u)) {
-        const unwrapped = unwrapProxyUrl(u);
-        if (unwrapped.url && unwrapped.url.indexOf('__hdnea__') < 0 && unwrapped.url.indexOf('hdnts=') < 0) {
-          xhr.open('GET', JIO._p(withToken(unwrapped.url, tok), unwrapped), true);
-        }
-      } else if (u.indexOf('__hdnea__') < 0 && u.indexOf('hdnts=') < 0) {
-        xhr.open('GET', withToken(u, tok), true);
-      }
-    }
-  };
-}
-
-function _loadHlsDesktop(ch, url) {
-  const vid = document.getElementById('vid');
-  const ov = document.getElementById('vidOv');
-  ov.style.display = 'flex';
-  ov.innerHTML = '<div class="spinner"></div><span>Buffering JioTV…</span>';
-  if (hls) { hls.destroy(); hls = null; }
-  attachHlsStream({
-    ch,
-    initialUrl: url,
-    vid,
-    isTheater: false,
-    onParsed: () => {
-      ov.style.display = 'none';
-      vid.play().catch(() => {});
-      setDot(ch.id, 'live');
-      requestWake();
-    },
-    onFatalUI: (title, desc) => {
-      ov.style.display = 'flex';
-      ov.innerHTML = buildHlsErrorUI(ch.id, title || 'JioTV Error', desc || 'Stream failed', '');
-    }
-  });
-}
-
-function _loadHlsInTheater(ch, url) {
-  const vid = document.getElementById('echoVid');
-  if (echoHls) { echoHls.destroy(); echoHls = null; }
-  attachHlsStream({
-    ch,
-    initialUrl: url,
-    vid,
-    isTheater: true,
-    onParsed: () => {
-      vid.play().catch(() => {
-        vid.muted = true;
-        vid.play().then(() => {
-          document.getElementById('echoUnmuteBtn').style.display = 'block';
-        }).catch(() => {});
-      });
-      setDot(ch.id, 'live');
-      requestWake();
-    },
-    onFatalUI: (title, desc) => {
-      showToast(`⚠️ ${title}: ${desc || 'Playback error'}`);
-    }
-  });
-}
-
-// Override retry() for jio channels
-const _origRetry = retry;
-retry = function() {
-  if (currentChannel && currentChannel.jio) { playJioChannel(currentChannel); return; }
-  _origRetry();
-};
-
-// ── JIO LOGIN MODAL ──
-function openJioModal() {
-  const modal = document.getElementById('jioModalBg');
-  modal.classList.remove('hidden');
-  if (JIO.loggedIn) {
-    showJioStep(3);
-    const info = document.getElementById('jioSignedInInfo');
-    info.textContent = `${jioUiChannels.length} channels loaded · Sub ID: ${JIO.subscriberId.slice(0,6)}…`;
-  } else {
-    showJioStep(1);
-  }
-}
-
-function closeJioModal() { document.getElementById('jioModalBg').classList.add('hidden'); }
-function closeJioModalOut(e) { if (e.target === document.getElementById('jioModalBg')) closeJioModal(); }
-
-function showJioStep(n) {
-  document.getElementById('jioStep1').style.display = n === 1 ? 'block' : 'none';
-  document.getElementById('jioStep2').style.display = n === 2 ? 'block' : 'none';
-  document.getElementById('jioStepLimit').style.display = n === 'limit' ? 'block' : 'none';
-  document.getElementById('jioStep3').style.display = n === 3 ? 'block' : 'none';
-}
-
-function backToJioStep1() { showJioStep(1); }
-
-async function sendJioOtp() {
-  const phone = document.getElementById('jioPhone').value.trim();
-  if (!/^\d{10}$/.test(phone)) {
-    const e = document.getElementById('jioErr1');
-    e.textContent = '⚠️ Enter a valid 10-digit mobile number.'; e.style.display = 'block'; return;
-  }
-  document.getElementById('jioErr1').style.display = 'none';
-  const btn = document.getElementById('jioSendOtpBtn');
-  btn.disabled = true; btn.textContent = '⏳ Sending…';
-  document.getElementById('jioLoadingBar').style.display = 'block';
-  try {
-    await JIO.sendOtp(phone);
-    document.getElementById('jioOtpHint').textContent = `OTP sent to +91 ${phone.slice(0,5)}…${phone.slice(-2)}`;
-    showJioStep(2);
-    setTimeout(() => document.getElementById('jioOtp').focus(), 100);
-    showToast('📲 OTP sent!');
-  } catch(e) {
-    const err = document.getElementById('jioErr1');
-    err.textContent = '❌ ' + e.message; err.style.display = 'block';
-  } finally {
-    btn.disabled = false; btn.textContent = '📲 Send OTP';
-    document.getElementById('jioLoadingBar').style.display = 'none';
-  }
-}
-
-async function verifyJioOtp() {
-  const phone = document.getElementById('jioPhone').value.trim();
-  const otp   = document.getElementById('jioOtp').value.trim();
-  if (!/^\d{6}$/.test(otp)) {
-    const e = document.getElementById('jioErr2');
-    e.textContent = '⚠️ Enter the 6-digit OTP from SMS.'; e.style.display = 'block'; return;
-  }
-  document.getElementById('jioErr2').style.display = 'none';
-  const btn = document.getElementById('jioVerifyBtn');
-  btn.disabled = true; btn.textContent = '⏳ Verifying…';
-  document.getElementById('jioLoadingBar').style.display = 'block';
-  try {
-    const res = await JIO.verifyOtp(phone, otp);
-    if (res && res.deviceLimit) {
-      showJioStep('limit');
-      showToast('⚠️ Jio device limit reached');
-      return;
-    }
-    await onJioLoginSuccess();
-  } catch(e) {
-    const err = document.getElementById('jioErr2');
-    err.textContent = '❌ ' + (e.message || 'OTP verification failed'); err.style.display = 'block';
-  } finally {
-    btn.disabled = false; btn.textContent = '✅ Verify & Sign In';
-    document.getElementById('jioLoadingBar').style.display = 'none';
-  }
-}
-
-async function jioLogOutOthers() {
-  const btn = document.getElementById('jioExpireBtn');
-  btn.disabled = true; btn.textContent = '⏳ Logging out other devices…';
-  document.getElementById('jioLoadingBar').style.display = 'block';
-  const errBox = document.getElementById('jioErrLimit');
-  errBox.style.display = 'none';
-  try {
-    await JIO.expireAllUsers();
-    await onJioLoginSuccess();
-  } catch(e) {
-    errBox.textContent = '❌ ' + e.message; errBox.style.display = 'block';
-  } finally {
-    btn.disabled = false; btn.textContent = '🔓 Log Out Other Devices & Sign In';
-    document.getElementById('jioLoadingBar').style.display = 'none';
-  }
-}
-
-async function onJioLoginSuccess() {
-  showJioStep(3);
-  showToast('✅ Jio sign-in successful!');
-  const jioBtn = document.getElementById('jioLoginBtn');
-  jioBtn.textContent = '✅ Jio Connected';
-  jioBtn.classList.add('signed-in');
-  const logoutBtn = document.getElementById('jioLogoutBtn');
-  if (logoutBtn && currentRegion === 'jio') logoutBtn.style.display = 'flex';
-  await loadJioChannels(true);
-  document.getElementById('jioSignedInInfo').textContent =
-    `${jioUiChannels.length} channels loaded · Sub: ${JIO.subscriberId.slice(0,6)}…`;
-  if (currentRegion === 'jio') switchRegion('jio');
-}
-
-function jioSignOut() {
-  JIO.clear();
-  jioUiChannels = [];
-  localStorage.removeItem('jio_channels');
-  localStorage.removeItem('jio_channels_at');
-  updateJioBadge();
-  closeJioModal();
-  const jioBtn = document.getElementById('jioLoginBtn');
-  if (jioBtn) {
-    jioBtn.textContent = '🔑 Sign in to Jio';
-    jioBtn.classList.remove('signed-in');
-  }
-  const logoutBtn = document.getElementById('jioLogoutBtn');
-  if (logoutBtn) logoutBtn.style.display = 'none';
-
-  if (currentChannel && (currentChannel.jio || currentChannel.region === 'jio')) {
-    if (hls) { hls.destroy(); hls = null; }
-    if (echoHls) { echoHls.destroy(); echoHls = null; }
-    const vid = document.getElementById('vid');
-    if (vid) vid.src = '';
-    const echoVid = document.getElementById('echoVid');
-    if (echoVid) echoVid.src = '';
-    const ov = document.getElementById('vidOv');
-    if (ov) {
-      ov.style.display = 'flex';
-      ov.innerHTML = '<span style="color:var(--text2)">Signed out of JioTV.</span>';
-    }
-    setDot(currentChannel.id, 'none');
-    currentChannel = null;
-  }
-
-  if (currentRegion === 'jio') switchRegion('jio');
-  showToast('🔓 Signed out of JioTV');
-}
-
-function jioSwitchAccount() {
-  jioSignOut();
-  document.getElementById('jioPhone').value = '';
-  document.getElementById('jioOtp').value = '';
-  openJioModal();
-  showJioStep(1);
-  setTimeout(() => {
-    const p = document.getElementById('jioPhone');
-    if (p) p.focus();
-  }, 100);
-}
-
-// ── INIT JIO on page load ──
-(function initJio() {
-  updateJioBadge();
-  if (JIO.loggedIn) {
-    const jioBtn = document.getElementById('jioLoginBtn');
-    // Load cached channels silently
-    loadJioChannels();
-  }
-})();
-
 </script>
 </body>
 </html>
