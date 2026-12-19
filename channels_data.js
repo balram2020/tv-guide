@@ -4627,6 +4627,7 @@ const INDIA_CHANNELS = [
     "lang": "",
     "group": "News",
     "url": "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8",
+    "mirrors": ["https://ndtvindiaelemarchana.akamaized.net/hls/live/2003679/ndtvindia/master.m3u8"],
     "ua": "",
     "emoji": "📰",
     "region": "in"
@@ -7306,6 +7307,19 @@ const INDIA_CHANNELS = [
     "ua": "",
     "emoji": "🎬",
     "region": "in"
+  },
+  {
+    "id": 700001,
+    "name": "Sony Max",
+    "logo": "https://dtil.tmsimg.com/assets/s157590_ld_h15_aa.png?lock=720x540",
+    "cat": "movies",
+    "lang": "Hindi",
+    "group": "Movies",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
+    "ua": "",
+    "emoji": "🎬",
+    "region": "in",
+    "openSourceName": "Gnaidu"
   },
   {
     "id": 717,

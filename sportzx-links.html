@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportzX stream links · TV Guide</title>
+  <script src="sportzx_raw_data.js"></script>
+  <script src="sportzx_proxy.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#0b0d16;color:#f5f5f7}
+    *{box-sizing:border-box}body{margin:0}a{color:#ffac79}button,input,select{font:inherit}
+    header{background:linear-gradient(115deg,#1e1424,#141c37);border-bottom:1px solid #343343;padding:22px max(20px,calc((100vw - 1200px)/2))}
+    header a{text-decoration:none;font-size:.9rem}h1{font-size:clamp(1.5rem,3vw,2.3rem);margin:12px 0 6px}header p{color:#bec1d0;margin:0;line-height:1.5}
+    main{max-width:1240px;margin:auto;padding:22px 20px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    input,select,button{border:1px solid #43465b;background:#1c2133;color:#f5f5f7;border-radius:10px;padding:10px 12px;min-height:44px}
+    input{flex:1;min-width:220px}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #ff9050;outline-offset:2px}
+    button{cursor:pointer}button:hover{border-color:#ff9050}.summary{color:#c9cad5;margin:8px 0 17px;font-size:.9rem}
+    .list{display:grid;gap:10px}.row{background:#171b2a;border:1px solid #30364b;border-radius:13px;padding:15px;display:grid;grid-template-columns:minmax(145px,240px) minmax(0,1fr) auto;align-items:center;gap:14px}
+    .name{font-weight:700;overflow-wrap:anywhere}.meta{color:#aeb5c7;font-size:.8rem;margin-top:5px}.url{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.82rem;overflow-wrap:anywhere;color:#d4dbed;text-decoration:none}.url:hover{text-decoration:underline}
+    .actions{display:flex;gap:7px}.actions button{font-size:.85rem}.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:22px 0}.pager span{font-size:.85rem;color:#c9cad5}
+    .empty{padding:40px 15px;text-align:center;color:#c9cad5;border:1px dashed #43465b;border-radius:12px}
+    .player{background:#171b2a;border:1px solid #42465c;border-radius:14px;padding:15px;margin:0 0 18px}.player[hidden]{display:none}.player h2{font-size:1.1rem;margin:0 0 9px}.player video{width:100%;max-height:60vh;background:#000;border-radius:9px;aspect-ratio:16/9}.player p{color:#c9cad5;margin:8px 0 0;overflow-wrap:anywhere}.player button{margin-top:9px}
+    @media(max-width:780px){.row{grid-template-columns:1fr}.actions{justify-content:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">← Back to TV Guide</a>
+    <h1>SportzX stream links</h1>
+    <p>Public stream candidates captured from SportzX playlists and channel screens. Earlier test results are historical; use the verification tab for a fresh check.</p>
+  </header>
+  <main>
+    <section class="player" id="player" hidden><h2 id="playerName"></h2><video id="video" controls playsinline></video><p id="playerStatus" aria-live="polite"></p><details><summary>Attempt details</summary><ol id="attemptLog"></ol></details><button id="stopPlayer" type="button">Stop playback</button></section>
+    <div class="toolbar"><a href="extracted/sportzx-raw.m3u" download>Download unchecked candidates M3U</a><a href="sportzx-check.html" target="_blank" rel="noopener">Open verification tab</a></div>
+    <p class="summary" id="sourceStatus">Captured from the earlier SportzX runtime session. Status filters use historical test results.</p>
+    <p class="summary" id="proxyStatus">Proxy not checked yet.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search channel or URL (Star, Zee, Sony…)" aria-label="Search channel or URL">
+      <select id="region" aria-label="Region"><option value="all">All regions</option><option value="in">India</option><option value="global">Other / unclassified</option></select>
+      <select id="category" aria-label="Category"><option value="all">All categories</option></select>
+      <select id="capture" aria-label="Earlier test result"><option value="all">All earlier results</option><option value="passed">Media passed earlier</option><option value="403">HTTP 403 earlier</option><option value="404">HTTP 404 earlier</option><option value="other">Other / unchecked earlier</option></select>
+    </div>
+    <p class="summary" id="summary" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+    <nav class="pager" aria-label="Pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav>
+  </main>
+  <script>
+    const entries = typeof SPORTZX_RAW_LINKS === "undefined" ? [] : SPORTZX_RAW_LINKS;
+    const pageSize = 100;
+    let page = 1;
+    const search = document.getElementById("search");
+    const region = document.getElementById("region");
+    const category = document.getElementById("category");
+    const capture = document.getElementById("capture");
+    const list = document.getElementById("list");
+    for (const label of [...new Set(entries.map(item => item.group))].sort()) category.add(new Option(label, label));
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = entries.filter(item =>
+        (region.value === "all" || item.region === region.value) &&
+        (category.value === "all" || item.group === category.value) &&
+        (capture.value === "all" || (capture.value === "passed" && item.captureRank === 3) || (capture.value === "403" && item.captureError === "http_403") || (capture.value === "404" && item.captureError === "http_404") || (capture.value === "other" && item.captureRank !== 3 && !["http_403", "http_404"].includes(item.captureError))) &&
+        (!query || item.name.toLowerCase().includes(query) || item.url.toLowerCase().includes(query))
+      ).sort((a, b) => b.captureRank - a.captureRank || a.name.localeCompare(b.name));
+      const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      page = Math.min(page, pages);
+      document.getElementById("summary").textContent = `${filtered.length.toLocaleString()} of ${entries.length.toLocaleString()} links shown`;
+      document.getElementById("page").textContent = `Page ${page} of ${pages}`;
+      document.getElementById("prev").disabled = page === 1;
+      document.getElementById("next").disabled = page === pages;
+      list.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement("div"); empty.className = "empty"; empty.textContent = "No captured SportzX links match this search."; list.append(empty); return;
+      }
+      for (const item of filtered.slice((page - 1) * pageSize, page * pageSize)) {
+        const row = document.createElement("article"); row.className = "row";
+        const detail = document.createElement("div");
+        const name = document.createElement("div"); name.className = "name"; name.textContent = item.name;
+        const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = `${item.region === "in" ? "India" : "Other / unclassified"} · ${item.group} · Source ${item.source} · Earlier: ${item.captureRank === 3 ? "media passed" : item.captureError || "not confirmed"}`;
+        detail.append(name, meta);
+        const url = document.createElement("a"); url.className = "url"; url.href = item.url; url.target = "_blank"; url.rel = "noopener noreferrer"; url.textContent = item.url;
+        const actions = document.createElement("div"); actions.className = "actions";
+        const copy = document.createElement("button"); copy.type = "button"; copy.textContent = "Copy";
+        copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(item.url); copy.textContent = "Copied"; setTimeout(() => { copy.textContent = "Copy"; }, 1800); } catch { copy.textContent = "Copy failed"; } });
+        const play = document.createElement("button"); play.type = "button"; play.textContent = "Play";
+        play.addEventListener("click", () => playChannel(item));
+        actions.append(play, copy); row.append(detail, url, actions); list.append(row);
+      }
+    }
+    for (const control of [search, region, category, capture]) control.addEventListener(control === search ? "input" : "change", () => { page = 1; render(); });
+    document.getElementById("prev").addEventListener("click", () => { page--; render(); window.scrollTo(0, 0); });
+    document.getElementById("next").addEventListener("click", () => { page++; render(); window.scrollTo(0, 0); });
+    const video = document.getElementById("video");
+    const player = document.getElementById("player");
+    const playerStatus = document.getElementById("playerStatus");
+    let hls = null, timeout = null, playToken = 0;
+    function stopStream() {
+      clearTimeout(timeout);
+      if (hls) { hls.destroy(); hls = null; }
+      video.onerror = null;
+      video.onplaying = null;
+      video.pause(); video.removeAttribute("src"); video.load();
+    }
+    document.getElementById("stopPlayer").addEventListener("click", () => { playToken++; stopStream(); player.hidden = true; });
+    function proxyBase() { return SPORTZX_PROXY.current(); }
+    function playbackUrl(item, headers, proxy) {
+      if (!proxy) return item.url;
+      const params = new URLSearchParams({ url: item.url });
+      if (headers.ua) params.set("ua", headers.ua);
+      if (headers.referer) params.set("ref", headers.referer);
+      return proxyBase() + "?" + params;
+    }
+    function sameChannel(name) {
+      return name.toLowerCase().replace(/\s*\([^)]*(?:\dp|hd|sd)[^)]*\)/g, "").replace(/\s*\[[^\]]*\]/g, "").replace(/\s+(?:fhd|hd|sd|4k)$/g, "").trim();
+    }
+    async function playChannel(selected) {
+      const token = ++playToken;
+      const backups = entries.filter(item => item !== selected && item.region === selected.region && item.group === selected.group && sameChannel(item.name) === sameChannel(selected.name))
+        .sort((a, b) => b.captureRank - a.captureRank);
+      const related = [selected, ...backups];
+      const choices = related.flatMap(item => (item.headers?.length ? item.headers : [{ ua: "", referer: "" }]).map(headers => ({ item, headers }))).slice(0, 12);
+      let index = 0, proxy = false, lastError = "";
+      document.getElementById("playerName").textContent = selected.name;
+      const attemptLog = document.getElementById("attemptLog"); attemptLog.replaceChildren();
+      player.hidden = false; player.scrollIntoView({ behavior: "smooth", block: "start" });
+      playerStatus.textContent = "Checking available proxy…";
+      await SPORTZX_PROXY.detect();
+      document.getElementById("proxyStatus").textContent = SPORTZX_PROXY.status();
+      if (token !== playToken) return;
+      function fail(reason) {
+        if (token !== playToken) return;
+        lastError = reason;
+        const choice = choices[index];
+        const line = document.createElement("li"); line.textContent = `${choice.item.name} (${proxy ? "proxy" : "direct"}): ${reason}`; attemptLog.append(line);
+        if (!proxy && !choice.headers.ua && !choice.headers.referer && choice.item.url.startsWith("https:")) {
+          proxy = true; attempt(); return;
+        }
+        index++; proxy = false;
+        if (index < choices.length) attempt();
+        else { stopStream(); playerStatus.textContent = `All ${choices.length} source options failed. Last error: ${lastError}. This stream may require app access, a valid key, or a reachable server.`; }
+      }
+      function attempt() {
+        if (token !== playToken) return;
+        stopStream();
+        const { item, headers } = choices[index];
+        proxy = proxy || !!headers.ua || !!headers.referer || item.url.startsWith("http:");
+        if (proxy && !proxyBase()) { fail("No reachable proxy for this source"); return; }
+        const target = playbackUrl(item, headers, proxy);
+        playerStatus.textContent = `Trying ${index + 1}/${choices.length}: ${item.name} ${proxy ? "via proxy" : "direct"}${lastError ? ` · previous: ${lastError}` : ""}`;
+        timeout = setTimeout(() => fail("Timed out waiting for video"), 18000);
+        video.onplaying = () => { if (token === playToken) { clearTimeout(timeout); playerStatus.textContent = `Playing ${item.name} · ${proxy ? "proxied" : "direct"} source`; } };
+        video.onerror = () => fail("Browser could not load this stream");
+        if (window.Hls?.isSupported()) {
+          hls = new Hls({ enableWorker: false, manifestLoadingTimeOut: 12000, fragLoadingTimeOut: 12000 });
+          const instance = hls;
+          instance.on(Hls.Events.MANIFEST_PARSED, () => { if (token === playToken && instance === hls) video.play().catch(() => { clearTimeout(timeout); playerStatus.textContent = "Stream ready. Press play in the video controls."; }); });
+          instance.on(Hls.Events.ERROR, (_, data) => {
+            if (token !== playToken || instance !== hls || !data.fatal) return;
+            const code = data.response?.code || data.context?.response?.code;
+            fail(code ? `HTTP ${code} (${data.details})` : data.details || "HLS error");
+          });
+          instance.loadSource(target); instance.attachMedia(video);
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = target; video.play().catch(() => { clearTimeout(timeout); playerStatus.textContent = "Press play in the video controls."; });
+        } else { clearTimeout(timeout); playerStatus.textContent = "HLS playback is unavailable in this browser. Download the M3U and try a compatible player."; }
+      }
+      attempt();
+    }
+    render();
+    SPORTZX_PROXY.detect().then(() => {
+      document.getElementById("proxyStatus").textContent = SPORTZX_PROXY.status();
+    });
+  </script>
+</body>
+</html>

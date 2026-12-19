@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
 <title>📺 Universal TV Guide — India & Global Live Streams</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-<script src="channels_data.js?v=2"></script>
+<script src="channels_data.js?v=3"></script>
 <script src="sportzx_data.js"></script>
+<script src="sportzx_proxy.js"></script>
 <style>
 :root{
   --bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a26;
@@ -129,6 +130,8 @@ aside{width:210px;background:var(--bg2);border-right:1px solid var(--border);
 .content{background:radial-gradient(circle at 85% 0%,rgba(124,58,237,.12),transparent 32%),linear-gradient(180deg,#0d0d16 0%,var(--bg) 26%)}
 .india-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;margin:-2px 0 16px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:linear-gradient(120deg,rgba(255,107,53,.18),rgba(124,58,237,.16) 55%,rgba(20,184,166,.1));box-shadow:0 14px 40px rgba(0,0,0,.22)}
 .india-hero h1{font-size:clamp(1.25rem,2.5vw,1.8rem);letter-spacing:-.03em}.india-hero p{color:var(--text2);font-size:.82rem;margin-top:5px}.hero-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.hero-pill{padding:8px 11px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);font-size:.72rem;color:#ddd}.hero-pill strong{display:block;color:#fff;font-size:1rem}
+.brand-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}.brand-bar span{color:var(--text2);font-size:.86rem;margin-right:3px}.brand-btn{background:#20202e;border:1px solid #39394c;border-radius:999px;color:var(--text);padding:8px 16px;cursor:pointer;font-size:.86rem;font-weight:700}.brand-btn:hover,.brand-btn.active{background:rgba(255,107,53,.18);border-color:var(--accent);color:#fff}.brand-note{width:100%;color:var(--text2);font-size:.78rem;margin-top:2px}
+.source-tag{position:absolute;left:7px;top:7px;background:#321d29;border:1px solid #a74e64;color:#ffe3e9;border-radius:5px;padding:3px 6px;font-size:.68rem;font-weight:700}
 .section-header{display:flex;align-items:center;justify-content:space-between;
   margin-bottom:12px;flex-wrap:wrap;gap:8px}
 .sec-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:7px}
@@ -391,6 +394,7 @@ body.echo-mode .player-panel{display:none !important}
   .echo-top-bar{gap:6px}
   #echoServer{padding:6px;font-size:.78rem}
   .echo-bottom-bar{flex-wrap:wrap;justify-content:center}
+  .india-hero{align-items:flex-start;flex-direction:column}.hero-pills{justify-content:flex-start}
 }
 
 /* ── 2FA LOCK OVERLAY ── */
@@ -537,7 +541,7 @@ body.echo-mode .player-panel{display:none !important}
   <div class="logo" onclick="location.reload()">📺 Universal TV Guide</div>
   <div class="hdr-r">
     <span class="live-badge">● LIVE</span>
-    <span class="stats-badge" id="statsBadge">✅ 2,036 Verified</span>
+    <span class="stats-badge" id="statsBadge">Channels</span>
     <button class="echo-btn" id="echoModeBtn" onclick="toggleEchoMode()">📺 Echo Show Mode</button>
     <button class="lock-chip" onclick="lockApp()" title="Lock Portal (2FA)">🔒 Lock</button>
     <div class="lan-chip" onclick="openEchoGuide()" title="Click for Echo Show setup guide">
@@ -562,7 +566,7 @@ body.echo-mode .player-panel{display:none !important}
     </button>
   </div>
   <div class="region-indicator" id="regionSummary">
-    Active: India TV (762 verified streams)
+    India channels
   </div>
 </div>
 
@@ -576,11 +580,14 @@ body.echo-mode .player-panel{display:none !important}
   <div class="content">
     <div class="india-hero" id="indiaHero">
       <div><h1>🇮🇳 India Live TV</h1><p>News, entertainment, sports and regional channels in one place.</p></div>
-      <div class="hero-pills"><div class="hero-pill"><strong id="heroTotal">—</strong> verified</div><div class="hero-pill"><strong id="heroCats">—</strong> categories</div></div>
+      <div class="hero-pills"><div class="hero-pill"><strong id="heroTotal">—</strong> listed channels</div><div class="hero-pill"><strong id="heroCats">—</strong> categories</div></div>
     </div>
+    <div class="brand-bar" id="brandBar"><span>Browse networks</span><button class="brand-btn" data-brand="star" onclick="browseBrand('star')">Star</button><button class="brand-btn" data-brand="zee" onclick="browseBrand('zee')">Zee</button><button class="brand-btn" data-brand="sony" onclick="browseBrand('sony')">Sony</button><span>New sources</span><button class="brand-btn" onclick="showIndiaChannel('Sony Max')">Sony Max</button><button class="brand-btn" onclick="showIndiaChannel('Sony KAL Hindi')">Sony KAL Hindi</button><button class="brand-btn" onclick="showIndiaChannel('NDTV India')">NDTV backup</button><small class="brand-note">These stream links are candidates; playback depends on source access.</small></div>
     <div class="sportzx-filter" id="sportzxFilter" role="group" aria-label="SportzX channels" hidden>
       <button id="sxIndia" onclick="selectSportzx('in')">India</button>
       <button id="sxWorld" onclick="selectSportzx('global')">International</button>
+      <a href="sportzx-links.html">Browse all stream URLs</a>
+      <a href="sportzx-check.html" target="_blank" rel="noopener">Verify streams</a>
       <a id="sxDownload" download>Download M3U</a>
     </div>
     <div class="section-header">
@@ -710,6 +717,13 @@ body.echo-mode .player-panel{display:none !important}
   <div class="modal">
     <h2>📥 Import M3U Playlist</h2>
     <p>Paste your M3U URL or raw content. Only use streams you are authorized to access.</p>
+    <p>Refresh an open source India playlist. Imported channels are candidates until they play on your network:</p>
+    <div class="m-actions" style="justify-content:flex-start;flex-wrap:wrap">
+      <button class="m-btn" type="button" onclick="importCurated('nexonic')">Nexonic India · frequent checks</button>
+      <button class="m-btn" type="button" onclick="importCurated('gnaidu')">Gnaidu India · weekly checks</button>
+      <button class="m-btn" type="button" onclick="importCurated('iptvorg')">iptv-org India · community list</button>
+    </div>
+    <p id="importStatus" aria-live="polite"></p>
     <label class="m-label">M3U Playlist URL</label>
     <input class="m-url" id="m3uUrl" type="url" placeholder="https://…/playlist.m3u"/>
     <div class="or-line">or paste raw M3U</div>
@@ -771,22 +785,31 @@ let currentRegion = localStorage.getItem("currentRegion") || "in";
 if (!["in", "global", "sportzx"].includes(currentRegion)) currentRegion = "in";
 let sportzxRegion = localStorage.getItem("sportzxRegion") === "global" ? "global" : "in";
 const sportzx = typeof SPORTZX_CHANNELS === "undefined" ? { in: [], global: [] } : SPORTZX_CHANNELS;
-// SportzX has a newer India catalogue and multiple stream fallbacks. Enrich the
-// main India experience with entries missing from the legacy catalogue.
+// Include Indian channels filed under SportzX International as well as its
+// India collection. Preserve server metadata for proxy and fallback handling.
 if (typeof INDIA_CHANNELS !== "undefined" && sportzx.in?.length) {
   const seen = new Map(INDIA_CHANNELS.map(c => [String(c.name).trim().toLowerCase(), c]));
-  for (const sx of sportzx.in) {
+  const internationalIndia = sportzx.global.filter(c => ["Star Bharat"].includes(c.name));
+  for (const sx of [...sportzx.in, ...internationalIndia]) {
     const key = String(sx.name || "").trim().toLowerCase();
     if (!key || !sx.servers?.length) continue;
     const urls = sx.servers.map(s => typeof s === "string" ? s : s.url).filter(Boolean);
     if (!urls.length) continue;
     const existing = seen.get(key);
     if (existing) {
-      existing.mirrors = [...new Set([...(existing.mirrors || []), ...urls.filter(u => u !== existing.url)])];
+      const previous = existing.servers?.length ? existing.servers : [
+        { url: existing.url, ua: existing.ua, referer: existing.referer },
+        ...(existing.mirrors || []).map(url => ({ url }))
+      ];
+      const unique = new Set();
+      existing.servers = [...sx.servers, ...previous]
+        .map(source => typeof source === "string" ? { url: source } : source)
+        .filter(source => source?.url && !unique.has(source.url) && unique.add(source.url));
+      existing.url = existing.servers[0].url;
       if (!existing.logo && sx.logo) existing.logo = sx.logo;
+      existing.sportzxSource = true;
     } else {
-      const added = { ...sx, id: 700000 + INDIA_CHANNELS.length, region: "in", url: urls[0], mirrors: urls.slice(1), ua: "" };
-      delete added.servers;
+      const added = { ...sx, id: 700000 + INDIA_CHANNELS.length, region: "in", url: urls[0], ua: "", sportzxSource: true };
       INDIA_CHANNELS.push(added); seen.set(key, added);
     }
   }
@@ -798,7 +821,7 @@ let currentFiltered = [];
 let hls = null;
 let echoHls = null;
 let importedChannels = JSON.parse(localStorage.getItem("importedChannels") || "[]");
-let importIdBase = 50000;
+let importIdBase = importedChannels.reduce((max, ch) => Math.max(max, (Number(ch.id) || 0) + 1), 50000);
 let isEchoMode = false;
 let isTheaterActive = false;
 let overlayTimer = null;
@@ -829,7 +852,7 @@ function getRegionCats() {
 
 function allChs() {
   const base = getRegionBaseChannels();
-  return currentRegion === "sportzx" ? base : [...base, ...importedChannels];
+  return currentRegion === "sportzx" ? base : [...base, ...importedChannels.filter(ch => !ch.region || ch.region === currentRegion)];
 }
 
 // ── REGION SWITCHING ──
@@ -846,6 +869,7 @@ function switchRegion(reg) {
 
   const isSportzx = reg === "sportzx";
   document.getElementById("tabSportzx").classList.toggle("active", isSportzx);
+  document.getElementById("brandBar").style.display = reg === "in" ? "flex" : "none";
   document.getElementById("indiaHero").style.display = reg === "in" ? "flex" : "none";
   document.getElementById("sportzxFilter").hidden = !isSportzx;
   document.getElementById("badgeSportzx").textContent = sportzx.in.length + sportzx.global.length;
@@ -861,8 +885,8 @@ function switchRegion(reg) {
     summary.textContent = "SportzX · " + getRegionBaseChannels().length + " channels";
   } else {
     summary.textContent = reg === "in"
-      ? `Active: India TV (${INDIA_CHANNELS.length} verified streams)`
-      : `Active: Global Channels (${GLOBAL_CHANNELS.length} verified streams)`;
+      ? `India TV · ${INDIA_CHANNELS.length} listed channels`
+      : `Global · ${GLOBAL_CHANNELS.length} listed channels`;
   }
   document.getElementById("heroTotal").textContent = typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS.length.toLocaleString() : "—";
   document.getElementById("heroCats").textContent = INDIA_CATS.filter(c => c.id !== "all").length;
@@ -881,7 +905,7 @@ function renderSidebar() {
 
   cats.forEach(c => {
     const cnt = c.id === "all" ? allChs().length
-      : c.id === "imported" ? importedChannels.length
+      : c.id === "imported" ? importedChannels.filter(ch => !ch.region || ch.region === currentRegion).length
       : base.filter(ch => ch.cat === c.id).length;
     if (cnt === 0 && c.id !== "all" && c.id !== "imported") return;
 
@@ -898,7 +922,7 @@ function renderSidebar() {
   if (typeof INDIA_CHANNELS !== "undefined") document.getElementById("badgeIndia").textContent = INDIA_CHANNELS.length;
   if (typeof GLOBAL_CHANNELS !== "undefined") document.getElementById("badgeGlobal").textContent = GLOBAL_CHANNELS.length;
   const grandTotal = sportzx.in.length + sportzx.global.length + (typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS.length : 0) + (typeof GLOBAL_CHANNELS !== "undefined" ? GLOBAL_CHANNELS.length : 0);
-  document.getElementById("statsBadge").textContent = `✅ ${grandTotal.toLocaleString()} Verified`;
+  document.getElementById("statsBadge").textContent = `${grandTotal.toLocaleString()} listed`;
 }
 
 // ── FILTER ──
@@ -962,7 +986,7 @@ function renderGrid(filtered) {
       ? `<img src="${ch.logo}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback-e" style="display:none">${ch.emoji || '📺'}</span>`
       : `<span class="fallback-e">${ch.emoji || '📺'}</span>`;
     return `<div class="ch-card ${isActive ? 'active' : ''}" onclick="onCardClick(${ch.id})" title="${ch.name}">
-      <div class="card-logo">${logoHtml}${servers}<div class="dot ${isActive ? 'live' : ''}" id="dot-${ch.id}"></div></div>
+      <div class="card-logo">${logoHtml}${servers}${ch.sportzxSource ? '<span class="source-tag">SportzX</span>' : ''}${ch.openSourceName ? `<span class="source-tag">${ch.openSourceName}</span>` : ''}<div class="dot ${isActive ? 'live' : ''}" id="dot-${ch.id}"></div></div>
       <div class="card-info">
         <div class="card-name">${ch.name}</div>
         <div class="card-lang">${metaText || ''}</div>
@@ -992,7 +1016,28 @@ function renderPager(total, cur, elId) {
 }
 
 function goPage(p) { currentPage = p; renderGrid(currentFiltered); document.querySelector(".content").scrollTop = 0; }
-function filterChannels() { currentPage = 1; renderGrid(getFiltered()); }
+function filterChannels() {
+  currentPage = 1;
+  const query = document.getElementById("searchBox").value.toLowerCase().trim();
+  document.querySelectorAll(".brand-btn").forEach(button => button.classList.toggle("active", button.dataset.brand === query));
+  renderGrid(getFiltered());
+}
+function browseBrand(brand) {
+  if (currentRegion !== "in") switchRegion("in");
+  selCat("all");
+  const search = document.getElementById("searchBox");
+  search.value = search.value.toLowerCase().trim() === brand ? "" : brand;
+  document.querySelectorAll(".brand-btn").forEach(button => button.classList.toggle("active", button.dataset.brand === search.value));
+  filterChannels();
+  document.querySelector(".content").scrollTop = 0;
+}
+function showIndiaChannel(name) {
+  if (currentRegion !== "in") switchRegion("in");
+  selCat("all");
+  document.getElementById("searchBox").value = name;
+  filterChannels();
+  document.querySelector(".content").scrollTop = 0;
+}
 function selCat(cat) {
   currentCat = cat; currentPage = 1;
   const cats = getRegionCats();
@@ -1030,6 +1075,7 @@ const HLS_CONFIG = {
 
 // The proxy is shared by the built-in channels, imports and SportzX.
 function streamProxyBase() {
+  if (SPORTZX_PROXY.current()) return SPORTZX_PROXY.current();
   const custom = localStorage.getItem("jio_proxy_url");
   if (custom) return custom.endsWith("/") ? custom : custom + "/";
   const { protocol, hostname, origin } = window.location;
@@ -1169,6 +1215,16 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     currentChannel = { ...ch, ...source, serverIndex: index };
     syncServer(currentChannel, index, isTheater);
     usedProxy = usedProxy || isProxyUrl(rawUrl) || shouldProxyInitially(source, rawUrl);
+    if (usedProxy && !SPORTZX_PROXY.current() && !isProxyUrl(rawUrl)) {
+      SPORTZX_PROXY.detect().then(base => {
+        if (vid.dataset.streamRequestId !== requestId) return;
+        if (base) { loadCurrent(); return; }
+        if (trySwitchMirror()) return;
+        onFatalUI("Proxy unavailable", SPORTZX_PROXY.status(), rawUrl);
+        setDot(ch.id, "error");
+      });
+      return;
+    }
     const playUrl = buildPlaybackUrl(source, rawUrl, usedProxy);
     vid.onerror = null;
     if (!window.Hls?.isSupported()) {
@@ -1228,10 +1284,8 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
           return;
         }
         if (trySwitchMirror(`🔄 Trying backup stream for ${ch.name}…`)) return;
-        if (code === 403 && usedProxy && /^https?:\/\/\d{1,3}(?:\.\d{1,3}){3}(?::|\/|$)/.test(rawUrl)) {
-          onFatalUI("🌐 Direct IP Blocked by Proxy", "Cloudflare proxy cannot relay raw IP URLs (HTTP 403). Open in VLC or download the M3U playlist.", rawUrl);
-        } else if (code === 403 || code === 401) {
-          onFatalUI("🔒 Geo-Restricted Stream", `CDN returned HTTP ${code} (Geo-blocked). Try external player like VLC.`, rawUrl);
+        if (code === 403 || code === 401) {
+          onFatalUI("🔒 Source denied access", `HTTP ${code}: this source may require a login, location, app headers, or another network. Try another server if available.`, rawUrl);
         } else {
           onFatalUI("Stream Network Error", `Failed loading segments (${d.details}).`, rawUrl);
         }
@@ -1259,6 +1313,8 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     });
   };
 
+  const requestId = vid.dataset.streamRequestId = String(Number(vid.dataset.streamRequestId || 0) + 1);
+  SPORTZX_PROXY.detect();
   loadCurrent();
 }
 
@@ -1507,26 +1563,96 @@ function nextCh() {
 function openModal() { document.getElementById("modalBg").classList.remove("hidden"); }
 function closeModal() { document.getElementById("modalBg").classList.add("hidden"); }
 function closeModalOut(e) { if (e.target === document.getElementById("modalBg")) closeModal(); }
-async function importM3U() {
+const OPEN_SOURCE_LISTS = {
+  nexonic: { name: "Nexonic", url: "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/in.m3u" },
+  gnaidu: { name: "Gnaidu", url: "https://raw.githubusercontent.com/gnaidu05/iptv/main/playlists/india-active.m3u" },
+  iptvorg: { name: "iptv-org", url: "https://iptv-org.github.io/iptv/countries/in.m3u" }
+};
+let importBusy = false;
+function importCurated(key) {
+  const source = OPEN_SOURCE_LISTS[key];
+  if (!source) return;
+  document.getElementById("m3uUrl").value = source.url;
+  document.getElementById("m3uContent").value = "";
+  importM3U(key);
+}
+async function fetchM3UText(url) {
+  let lastError = null;
+  async function attempt(target) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(target, { signal: controller.signal, cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const body = (await response.text()).replace(/^\uFEFF/, "").trimStart();
+      if (!body.startsWith("#EXTM3U")) throw new Error("Response is not an M3U playlist");
+      return body;
+    } finally { clearTimeout(timer); }
+  }
+  try { return await attempt(url); } catch (error) { lastError = error; }
+  const proxy = await SPORTZX_PROXY.detect();
+  if (proxy) {
+    try { return await attempt(proxy + "?url=" + encodeURIComponent(url)); }
+    catch (error) { lastError = error; }
+  }
+  throw lastError || new Error("Playlist unavailable");
+}
+function expiredStreamUrl(rawUrl) {
+  try {
+    const params = new URL(rawUrl).searchParams;
+    for (const value of params.values()) {
+      const expiry = /(?:^|[~&])exp=(\d{10})/.exec(value)?.[1];
+      if (expiry && Number(expiry) * 1000 <= Date.now()) return true;
+      const parts = value.split(".");
+      if (parts.length === 3) {
+        try {
+          const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")));
+          if (payload.exp && Number(payload.exp) * 1000 <= Date.now()) return true;
+        } catch {}
+      }
+    }
+  } catch { return true; }
+  return false;
+}
+async function importM3U(sourceKey = "") {
+  if (importBusy) return;
+  importBusy = true;
+  const status = document.getElementById("importStatus");
   const urlIn = document.getElementById("m3uUrl").value.trim();
   const raw = document.getElementById("m3uContent").value.trim();
-  let content = raw;
-  if (urlIn && !raw) {
-    showToast("Fetching M3U…");
-    try { const r = await fetch(urlIn); content = await r.text(); }
-    catch { showToast("❌ Fetch failed — paste content directly"); return; }
-  }
-  if (!content) { showToast("❌ Nothing to import"); return; }
-  const parsed = parseM3U(content);
-  if (!parsed.length) { showToast("❌ No valid channels found"); return; }
-  importedChannels = [...importedChannels, ...parsed];
-  localStorage.setItem("importedChannels", JSON.stringify(importedChannels));
-  closeModal();
-  if (currentRegion === "sportzx") { switchRegion("in"); selCat("imported"); }
-  else { renderSidebar(); renderGrid(getFiltered()); }
-  showToast(`✅ Imported ${parsed.length} channels!`);
-  document.getElementById("m3uUrl").value = "";
-  document.getElementById("m3uContent").value = "";
+  try {
+    status.textContent = "Fetching current playlist…";
+    const content = raw || (urlIn ? await fetchM3UText(urlIn) : "");
+    if (!content) throw new Error("Nothing to import");
+    const parsed = parseM3U(content);
+    if (!parsed.length) throw new Error("No HLS channels found");
+    const known = new Set([...INDIA_CHANNELS, ...GLOBAL_CHANNELS, ...sportzx.in, ...sportzx.global, ...importedChannels]
+      .flatMap(ch => [ch.url, ...(ch.servers || []).map(server => server.url)]).filter(Boolean));
+    let skipped = 0;
+    const added = [];
+    for (const ch of parsed) {
+      let address;
+      try { address = new URL(ch.url); } catch { skipped++; continue; }
+      if (sourceKey && (address.protocol !== "https:" || !address.pathname.toLowerCase().endsWith(".m3u8") || expiredStreamUrl(ch.url))) { skipped++; continue; }
+      if (known.has(ch.url)) { skipped++; continue; }
+      known.add(ch.url);
+      if (sourceKey) { ch.region = "in"; ch.openSourceName = OPEN_SOURCE_LISTS[sourceKey].name; }
+      added.push(ch);
+    }
+    if (!added.length) throw new Error("No new HLS candidates; " + skipped + " duplicates or unsupported URLs skipped");
+    importedChannels = [...importedChannels, ...added];
+    try { localStorage.setItem("importedChannels", JSON.stringify(importedChannels)); }
+    catch { status.textContent = "Browser storage is full; imported channels are available until this page closes."; }
+    closeModal();
+    if (sourceKey || currentRegion === "sportzx") { switchRegion("in"); selCat("imported"); }
+    else { renderSidebar(); renderGrid(getFiltered()); }
+    showToast(`Imported ${added.length} candidates; ${skipped} skipped`);
+    document.getElementById("m3uUrl").value = "";
+    document.getElementById("m3uContent").value = "";
+    status.textContent = "";
+  } catch (error) {
+    status.textContent = "Import failed: " + error.message;
+  } finally { importBusy = false; }
 }
 function parseM3U(text) {
   const lines = text.split("\n").map(l => l.trim()).filter(Boolean);

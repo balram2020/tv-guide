@@ -179,6 +179,13 @@ export async function handleProxyRequest(request) {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
 
+  if (url.searchParams.has('health')) {
+    return new Response('TV_GUIDE_PROXY_OK', {
+      status: 200,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', ...corsHeaders },
+    });
+  }
+
   const targetUrl = extractTargetUrl(url);
   if (!targetUrl) {
     return jsonError({ error: 'Usage: /proxy?url=<target_url>' }, 400, corsHeaders);
@@ -404,6 +411,13 @@ export async function handleProxyRequest(request) {
       const fullBytes = await readStreamWithLimit(value, reader, MAX_PLAYLIST_BYTES);
       if (fullBytes && startsWithExtM3u(fullBytes)) {
         const rawText = new TextDecoder().decode(fullBytes);
+        // A channel catalogue is an M3U file, but its URLs are independent streams.
+        // Leave them untouched so each channel's #EXTVLCOPT headers still apply.
+        if (/#EXTINF:/i.test(rawText) && !/#EXT-X-(?:TARGETDURATION|STREAM-INF|MEDIA-SEQUENCE)/i.test(rawText)) {
+          respHeaders.set('Content-Type', 'audio/x-mpegurl; charset=utf-8');
+          respHeaders.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+          return new Response(rawText, { status: upstream.status, statusText: upstream.statusText, headers: respHeaders });
+        }
         const rewritten = rewriteM3u8Playlist(rawText, finalUrl, proxyBase, {
           customUa,
           customRef: parsedCustomRef ? parsedCustomRef.href : '',
