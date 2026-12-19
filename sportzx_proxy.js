@@ -1,51 +1,61 @@
-// Select a reachable CORS proxy before using it for browser HLS requests.
+// Prefer the local server when the guide is opened from disk or on loopback.
 const SPORTZX_PROXY = (() => {
-  let selected = null;
-  let message = 'Not checked';
-  let pending = null;
-  let checked = false;
+  const local = 'http://127.0.0.1:8765/proxy/';
+  const fromFile = location.protocol === 'file:';
+  const onLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  let selected = null, pending = null, retryAfter = 0;
+  let message = 'Checking playback routes…';
+
   function candidates() {
     const choices = [];
-    try { const saved = localStorage.getItem('jio_proxy_url'); if (saved) choices.push(saved); } catch {}
-    const host = location.hostname;
-    if (location.protocol !== 'file:' && !host.endsWith('github.io')) choices.push(location.origin + '/proxy/');
-    choices.push('https://tv-guide-2rm.pages.dev/proxy/');
-    choices.push('https://tvguide-live.pages.dev/proxy/');
+    if (fromFile) choices.push(local);
+    if (onLoopback) choices.push(location.origin + '/proxy/');
+    try {
+      const saved = localStorage.getItem('jio_proxy_url');
+      if (saved && /^https?:\/\//i.test(saved)) choices.push(saved);
+    } catch {}
+    if (!fromFile && !onLoopback && !location.hostname.endsWith('github.io')) choices.push(location.origin + '/proxy/');
+    choices.push('https://tv-guide-2rm.pages.dev/proxy/', 'https://tvguide-live.pages.dev/proxy/');
     return [...new Set(choices.map(value => value.endsWith('/') ? value : value + '/'))];
   }
+
+  async function healthy(base) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), base === local ? 1200 : 3200);
+    try {
+      const options = { signal: controller.signal, cache: 'no-store', credentials: 'omit' };
+      const response = await fetch(base + '?health=1', options);
+      if (response.ok && (await response.text()).trim() === 'TV_GUIDE_PROXY_OK') return true;
+      // Older deployments only implement the URL endpoint.
+      if (response.status === 400 || response.status === 404) {
+        const legacy = await fetch(base + '?url=https%3A%2F%2Fexample.com%2F', options);
+        return legacy.ok && (await legacy.text()).includes('Example Domain');
+      }
+    } catch {
+      // Network, CORS or timeout. Direct HTTPS playback is still possible.
+    } finally { clearTimeout(timer); }
+    return false;
+  }
+
   async function detect() {
-    if (checked) return selected;
     if (pending) return pending;
+    if (Date.now() < retryAfter) return selected;
     pending = (async () => {
-      const failures = [];
       for (const base of candidates()) {
-        const probes = [
-          { url: base + '?health=1', marker: 'TV_GUIDE_PROXY_OK' },
-          { url: base + '?url=' + encodeURIComponent('https://example.com/'), marker: 'Example Domain' },
-        ];
-        for (const probe of probes) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 6000);
-          try {
-            const response = await fetch(probe.url, { signal: controller.signal, cache: 'no-store' });
-            const body = await response.text();
-            if (response.ok && body.includes(probe.marker)) {
-              selected = base;
-              message = 'Proxy route ready: ' + base + ' · stream access is checked separately';
-              try { localStorage.setItem('jio_proxy_url', base); } catch {}
-              return base;
-            }
-            failures.push(base + ' returned HTTP ' + response.status);
-          } catch (error) { failures.push(base + ': ' + (error.name === 'AbortError' ? 'timeout' : 'network/CORS error')); }
-          finally { clearTimeout(timer); }
+        if (await healthy(base)) {
+          selected = base;
+          message = 'Proxy ready · ' + base;
+          retryAfter = Date.now() + 60000;
+          return base;
         }
       }
       selected = null;
-      message = 'No proxy passed the health check. ' + failures.join(' · ');
+      message = 'Direct playback only. HTTP and custom headers need a reachable proxy.';
+      retryAfter = Date.now() + 10000;
       return null;
     })();
-    try { return await pending; } finally { checked = true; pending = null; }
+    try { return await pending; } finally { pending = null; }
   }
-  function reset() { checked = false; selected = null; message = 'Not checked'; }
+  function reset() { retryAfter = 0; selected = null; message = 'Checking playback routes…'; }
   return { detect, reset, current: () => selected, status: () => message };
 })();

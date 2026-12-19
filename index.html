@@ -4,9 +4,10 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
 <title>📺 Universal TV Guide — India & Global Live Streams</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-<script src="channels_data.js?v=3"></script>
+<script src="vendor/hls.min.js"></script>
+<script src="channels_data.js?v=4"></script>
 <script src="sportzx_data.js"></script>
+<script src="sportzx_raw_data.js"></script>
 <script src="sportzx_proxy.js"></script>
 <style>
 :root{
@@ -376,6 +377,29 @@ body.echo-mode .player-panel{display:none !important}
 .sportzx-filter button[aria-pressed="true"]{color:var(--accent);background:rgba(255,107,53,.12);border-color:var(--accent)}
 .sportzx-filter small{color:var(--text2);font-size:.76rem}
 .sportzx-filter a{color:var(--text2);font-size:.8rem;margin-left:auto;text-underline-offset:3px}
+.review-bar,.review-filters,.review-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.review-bar{margin:0 0 14px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.review-bar button,.review-bar select,.review-actions button{
+  padding:8px 12px;font:600 .82rem system-ui;color:var(--text);background:var(--bg3);
+  border:1px solid #39394c;border-radius:8px;cursor:pointer;min-height:38px}
+.review-bar button:hover,.review-actions button:hover{border-color:var(--text2)}
+.review-bar button[aria-pressed="true"]{background:#422419;color:#ffd3b5;border-color:var(--accent)}
+.review-bar button:disabled{opacity:.5;cursor:default}
+.review-bar small,.review-actions small{font-size:.77rem;line-height:1.45;color:var(--text2)}
+.review-filters[hidden],.review-actions[hidden]{display:none}
+.review-filters{width:100%;border-top:1px solid var(--border);padding-top:9px}
+#reviewHint{width:100%}
+.review-actions{margin-top:12px}
+.review-actions small{width:100%;overflow-wrap:anywhere}
+.review-actions [data-mark="working"],.mark-working{color:#71e4a0}
+.review-actions [data-mark="broken"],.mark-broken{color:#ff9494}
+.review-actions button[aria-pressed="true"]{border-color:currentColor;background:#14141d}
+.review-tag{font-size:.7rem;font-weight:700;margin-top:6px;display:block}
+.mark-unchecked{color:var(--text2)}
+#echoReview{margin:0;justify-content:center;background:#10101bea;padding:6px;border-radius:10px}
+#echoReview small{text-align:center}
+.echo-bottom-bar:has(#echoReview:not([hidden])){flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.review-bar button,.review-actions button,.review-bar select{padding:7px 9px;font-size:.78rem}}
 .server-select{color:var(--text);min-height:40px}
 #pServer{width:100%;margin-top:12px}
 .server-count{position:absolute;bottom:5px;right:6px;font-size:.65rem;font-weight:600;background:#0a0a0fd9;border-radius:5px;padding:3px 6px;color:var(--text)}
@@ -578,6 +602,27 @@ body.echo-mode .player-panel{display:none !important}
   <aside id="sidebar"></aside>
 
   <div class="content">
+    <section class="review-bar" aria-label="Channel review">
+      <button id="guideView" onclick="setReviewView('guide')" aria-pressed="true">Guide</button>
+      <button id="manualView" onclick="setReviewView('all')" aria-pressed="false">Manual check</button>
+      <button id="workingView" onclick="setReviewView('working')" aria-pressed="false">Working</button>
+      <small id="reviewSummary" aria-live="polite"></small>
+      <div class="review-filters" id="reviewFilters" hidden>
+        <select id="reviewSource" aria-label="Playlist" onchange="reviewFilterChanged()">
+          <option value="all">All sources</option>
+          <option value="raw">SportzX captures</option>
+          <option value="guide">TV Guide sources</option>
+        </select>
+        <select id="reviewStatus" aria-label="My playback checks" onchange="reviewFilterChanged()">
+          <option value="all">All checks</option>
+          <option value="unchecked">Unchecked</option>
+          <option value="working">Working</option>
+          <option value="broken">Not working</option>
+        </select>
+        <button id="reviewExport" onclick="exportWorking()">Download working M3U</button>
+        <small id="reviewHint">Pick a stream, then mark it in the player. Each card tests one URL. Your choices are saved in this browser.</small>
+      </div>
+    </section>
     <div class="india-hero" id="indiaHero">
       <div><h1>🇮🇳 India Live TV</h1><p>News, entertainment, sports and regional channels in one place.</p></div>
       <div class="hero-pills"><div class="hero-pill"><strong id="heroTotal">—</strong> listed channels</div><div class="hero-pill"><strong id="heroCats">—</strong> categories</div></div>
@@ -621,6 +666,7 @@ body.echo-mode .player-panel{display:none !important}
       <img class="p-logo" id="pLogo" src="" style="display:none" onerror="this.style.display='none'"/>
       <div class="p-name" id="pName">—</div>
       <div class="p-meta" id="pMeta">—</div>
+      <div class="review-actions" id="desktopReview" role="group" aria-label="Mark this stream" hidden></div>
       <select class="server-select" id="pServer" aria-label="Playback server" onchange="changeServer(this.selectedIndex)" hidden></select>
       <div class="ua-warn hidden" id="uaWarn"></div>
       <div class="url-row">
@@ -669,6 +715,7 @@ body.echo-mode .player-panel{display:none !important}
     </div>
 
     <div class="echo-bottom-bar">
+      <div class="review-actions" id="echoReview" role="group" aria-label="Mark this stream" hidden></div>
       <div class="echo-quick-nav">
         <button class="echo-pill-btn" onclick="prevCh()">◀ Prev Channel</button>
         <button class="echo-pill-btn" onclick="nextCh()">Next Channel ▶</button>
@@ -834,12 +881,195 @@ function selectSportzx(region) {
   switchRegion("sportzx");
 }
 
-function getRegionBaseChannels() {
-  if (currentRegion === "sportzx") return sportzx[sportzxRegion];
-  if (currentRegion === "global") {
-    return typeof GLOBAL_CHANNELS !== "undefined" ? GLOBAL_CHANNELS : [];
+// Manual checks belong to a specific URL. Keep the captured lists immutable.
+const reviewParams = new URLSearchParams(location.search);
+const reviewKey = "tv-guide.manual-streams.v1";
+const reviewCatalogs = new Map();
+let manualCheck = false;
+let streamMarks = new Map();
+try { streamMarks = new Map(JSON.parse(localStorage.getItem(reviewKey) || "[]")); } catch {}
+if (["in", "global"].includes(reviewParams.get("review"))) {
+  manualCheck = true;
+  currentRegion = reviewParams.get("review");
+  if (reviewParams.get("source") === "sportzx") document.getElementById("reviewSource").value = "raw";
+}
+function streamStatus(url) {
+  return streamMarks.get(url) || "unchecked";
+}
+function streamLabel(url) {
+  return {working:"Working", broken:"Not working", unchecked:"Unchecked"}[streamStatus(url)];
+}
+function sourcesOf(channel) {
+  if (channel.servers?.length) return channel.servers;
+  return [{url:channel.url, ua:channel.ua || "", referer:channel.referer || "", proxy:channel.proxy},
+    ...(channel.mirrors || []).map(url => ({url}))];
+}
+function reviewRegion() {
+  return currentRegion === "sportzx" ? sportzxRegion : currentRegion;
+}
+function reviewCategory(group) {
+  const label = group.toLowerCase().split(";")[0].trim();
+  if (label === "religious") return "devotional";
+  if (label === "legislative") return "public";
+  if (label === "animation") return "kids";
+  return INDIA_CATS.some(c => c.id === label) ? label : "general";
+}
+function reviewCatalog(region) {
+  if (reviewCatalogs.has(region)) return reviewCatalogs.get(region);
+  const urls = new Map();
+  const guide = region === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
+  const imports = importedChannels.filter(c => !c.region || c.region === region);
+  const firstId = region === "in" ? 4000000 : 5000000;
+  const add = (ch, source, raw) => {
+    if (!/^https?:\/\//i.test(source.url)) return;
+    const prior = urls.get(source.url);
+    if (prior) {
+      if (raw) {
+        prior.captured = true;
+        prior.captureName = ch.name;
+        prior.captureRank = ch.captureRank;
+        prior.captureError = ch.captureError;
+      }
+      return;
+    }
+    let host;
+    try { host = new URL(source.url).host; } catch { return; }
+    const group = ch.group || "General";
+    urls.set(source.url, {
+      id:firstId + urls.size, name:ch.name, group, cat:ch.cat || reviewCategory(group),
+      logo:ch.logo || "", lang:ch.lang || "", emoji:ch.emoji || "📺", region,
+      url:source.url, ua:source.ua || "", referer:source.referer || "", proxy:source.proxy,
+      review:true, host, captured:raw, inGuide:!raw, captureRank:ch.captureRank,
+      captureError:ch.captureError, imported:ch.imported
+    });
+  };
+  for (const ch of [...guide, ...imports]) {
+    for (const source of sourcesOf(ch)) add(ch, source, false);
   }
-  return typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS : [];
+  if (typeof SPORTZX_RAW_LINKS !== "undefined") {
+    for (const row of SPORTZX_RAW_LINKS) {
+      if (row.region === region) add(row, {url:row.url, ...row.headers?.[0]}, true);
+    }
+  }
+  const entries = Array.from(urls.values());
+  reviewCatalogs.set(region, entries);
+  return entries;
+}
+function reviewRows() {
+  const scope = currentRegion === "sportzx" ? "raw" : document.getElementById("reviewSource").value;
+  return reviewCatalog(reviewRegion()).filter(ch =>
+    scope === "raw" ? ch.captured : scope === "guide" ? ch.inGuide : true);
+}
+function includeInGuide(ch) {
+  const sources = sourcesOf(ch);
+  const allowed = sources.filter(s => streamStatus(s.url) !== "broken");
+  if (!allowed.length) return null;
+  allowed.sort((a,b) => Number(streamStatus(b.url) === "working") - Number(streamStatus(a.url) === "working"));
+  if (allowed.length === sources.length && allowed[0] === sources[0]) return ch;
+  return {...ch, ...allowed[0], mirrors:[], servers:allowed};
+}
+function visibleGuide(base, region, isSportzx = false) {
+  if (!streamMarks.size) return base;
+  const list = base.map(includeInGuide).filter(Boolean);
+  const present = new Set(list.flatMap(ch => sourcesOf(ch).map(source => source.url)));
+  for (const ch of reviewCatalog(region)) {
+    if (ch.captured && streamStatus(ch.url) === "working" && !present.has(ch.url) &&
+        (isSportzx || !ch.inGuide)) {
+      list.push({...ch, review:false, sportzxSource:true});
+    }
+  }
+  return list;
+}
+function getRegionBaseChannels() {
+  if (manualCheck) return reviewRows();
+  if (currentRegion === "sportzx") return visibleGuide(sportzx[sportzxRegion], sportzxRegion, true);
+  return visibleGuide(currentRegion === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS, currentRegion);
+}
+
+function renderReviewBar() {
+  const source = document.getElementById("reviewSource");
+  const status = document.getElementById("reviewStatus").value;
+  const rows = manualCheck ? reviewRows() : reviewCatalog(reviewRegion()).filter(ch => currentRegion !== "sportzx" || ch.captured);
+  const count = {working:0, broken:0, unchecked:0};
+  for (const ch of rows) count[streamStatus(ch.url)]++;
+  document.getElementById("reviewFilters").hidden = !manualCheck;
+  source.hidden = currentRegion === "sportzx";
+  document.getElementById("guideView").setAttribute("aria-pressed", String(!manualCheck));
+  document.getElementById("manualView").setAttribute("aria-pressed", String(manualCheck && status !== "working"));
+  document.getElementById("workingView").setAttribute("aria-pressed", String(manualCheck && status === "working"));
+  document.getElementById("workingView").textContent = "Working (" + count.working + ")";
+  document.getElementById("reviewSummary").textContent = count.unchecked + " unchecked · " + count.broken + " marked not working";
+  document.getElementById("reviewExport").disabled = !count.working;
+}
+function setReviewView(view) {
+  manualCheck = view !== "guide";
+  document.getElementById("reviewStatus").value = manualCheck ? view : "all";
+  if (!manualCheck) document.getElementById("reviewSource").value = "all";
+  reviewFilterChanged();
+}
+function reviewFilterChanged() {
+  if (isTheaterActive) closeTheaterMode();
+  if (currentChannel) closePlayer();
+  document.getElementById("searchBox").value = "";
+  switchRegion(currentRegion);
+}
+function renderMarks(ch, theater) {
+  const container = document.getElementById(theater ? "echoReview" : "desktopReview");
+  container.hidden = !ch.review;
+  if (!ch.review) return;
+  container.replaceChildren();
+  const label = document.createElement("small");
+  label.textContent = ch.host + " · " + streamLabel(ch.url);
+  container.append(label);
+  for (const [value, text] of [["working","Working"], ["broken","Not working"], ["unchecked","Reset"]]) {
+    const button = document.createElement("button");
+    button.textContent = text;
+    button.dataset.mark = value;
+    button.setAttribute("aria-pressed", String(value !== "unchecked" && streamStatus(ch.url) === value));
+    button.onclick = () => markStream(ch, value);
+    container.append(button);
+  }
+}
+function markStream(ch, value) {
+  if (!manualCheck || currentChannel?.url !== ch.url) return;
+  const index = currentFiltered.findIndex(c => c.url === ch.url);
+  if (value === "unchecked") streamMarks.delete(ch.url);
+  else streamMarks.set(ch.url, value);
+  let saved = true;
+  try { localStorage.setItem(reviewKey, JSON.stringify([...streamMarks])); }
+  catch { saved = false; }
+  renderMarks(ch, isTheaterActive);
+  renderSidebar();
+  const filtered = getFiltered();
+  renderGrid(filtered);
+  const status = document.getElementById("reviewStatus").value;
+  if (status !== "all" && status !== value) {
+    const next = filtered[index] || filtered.at(-1);
+    if (next) {
+      currentPage = Math.floor(filtered.indexOf(next) / PAGE_SIZE) + 1;
+      onCardClick(next.id);
+    } else if (isTheaterActive) closeTheaterMode();
+    else closePlayer();
+  }
+  showToast(ch.name + " · " + streamLabel(ch.url) + (saved ? "" : " · saved for this session only"));
+  if (isTheaterActive) resetOverlayTimer();
+}
+function exportWorking() {
+  const items = reviewRows().filter(ch => streamStatus(ch.url) === "working");
+  if (!items.length) return;
+  const clean = value => String(value).replace(/[\r\n]/g, " ");
+  const lines = ["#EXTM3U"];
+  for (const ch of items) {
+    lines.push('#EXTINF:-1 group-title="' + clean(ch.group).replace(/"/g, "") + '",' + clean(ch.name));
+    if (ch.ua) lines.push("#EXTVLCOPT:http-user-agent=" + clean(ch.ua));
+    if (ch.referer) lines.push("#EXTVLCOPT:http-referrer=" + clean(ch.referer));
+    lines.push(clean(ch.url));
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], {type:"audio/x-mpegurl"}));
+  link.download = "tv-guide-working-" + reviewRegion() + ".m3u";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
 
 function getRegionCats() {
@@ -852,12 +1082,20 @@ function getRegionCats() {
 
 function allChs() {
   const base = getRegionBaseChannels();
-  return currentRegion === "sportzx" ? base : [...base, ...importedChannels.filter(ch => !ch.region || ch.region === currentRegion)];
+  if (manualCheck || currentRegion === "sportzx") return base;
+  const imports = importedChannels.filter(ch => !ch.region || ch.region === currentRegion).map(includeInGuide).filter(Boolean);
+  return [...base, ...imports];
+}
+
+function displayChannels() {
+  const status = document.getElementById("reviewStatus").value;
+  const channels = allChs();
+  return manualCheck && status !== "all" ? channels.filter(ch => streamStatus(ch.url) === status) : channels;
 }
 
 // ── REGION SWITCHING ──
 function switchRegion(reg) {
-  if (currentChannel && (currentRegion === "sportzx" || reg === "sportzx")) {
+  if (currentChannel && (currentRegion !== reg || reg === "sportzx")) {
     if (isTheaterActive) closeTheaterMode();
     closePlayer();
   }
@@ -870,14 +1108,17 @@ function switchRegion(reg) {
   const isSportzx = reg === "sportzx";
   document.getElementById("tabSportzx").classList.toggle("active", isSportzx);
   document.getElementById("brandBar").style.display = reg === "in" ? "flex" : "none";
-  document.getElementById("indiaHero").style.display = reg === "in" ? "flex" : "none";
+  document.getElementById("indiaHero").style.display = reg === "in" && !manualCheck ? "flex" : "none";
   document.getElementById("sportzxFilter").hidden = !isSportzx;
-  document.getElementById("badgeSportzx").textContent = sportzx.in.length + sportzx.global.length;
+  const sxCount = scope => manualCheck ? reviewCatalog(scope).filter(c => c.captured).length :
+    visibleGuide(sportzx[scope], scope, true).length;
+  const sxCounts = { in:sxCount("in"), global:sxCount("global") };
+  document.getElementById("badgeSportzx").textContent = sxCounts.in + sxCounts.global;
   const summary = document.getElementById("regionSummary");
   if (isSportzx) {
     for (const [id, scope, label] of [["sxIndia", "in", "India"], ["sxWorld", "global", "International"]]) {
       const button = document.getElementById(id);
-      button.textContent = label + " (" + sportzx[scope].length + ")";
+      button.textContent = label + " (" + sxCounts[scope] + ")";
       button.setAttribute("aria-pressed", String(sportzxRegion === scope));
     }
     const list = sportzxRegion === "in" ? "india" : "international";
@@ -888,24 +1129,28 @@ function switchRegion(reg) {
       ? `India TV · ${INDIA_CHANNELS.length} listed channels`
       : `Global · ${GLOBAL_CHANNELS.length} listed channels`;
   }
-  document.getElementById("heroTotal").textContent = typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS.length.toLocaleString() : "—";
+  if (manualCheck) summary.textContent = (reviewRegion() === "in" ? "India" : "Global") + " · " + reviewRows().length + " streams";
+  document.getElementById("heroTotal").textContent = visibleGuide(INDIA_CHANNELS, "in").length.toLocaleString();
   document.getElementById("heroCats").textContent = INDIA_CATS.filter(c => c.id !== "all").length;
 
   document.querySelector(".content").scrollTop = 0;
   selCat("all");
-  if (!isSportzx) showToast(reg === "in" ? "🇮🇳 Switched to India Channels" : "🌍 Switched to Global Channels");
+  if (!isSportzx && !manualCheck) {
+    summary.textContent = (reg === "in" ? "India TV" : "Global") + " · " + allChs().length + " listed channels";
+  }
 }
 
 // ── SIDEBAR & HORIZONTAL CATEGORY BAR ──
 function renderSidebar() {
-  const base = getRegionBaseChannels();
+  renderReviewBar();
+  const base = displayChannels();
   const cats = getRegionCats();
   let h = '<div class="sb-title">Categories</div>';
   let pillH = '';
 
   cats.forEach(c => {
-    const cnt = c.id === "all" ? allChs().length
-      : c.id === "imported" ? importedChannels.filter(ch => !ch.region || ch.region === currentRegion).length
+    const cnt = c.id === "all" ? base.length
+      : c.id === "imported" ? base.filter(ch => ch.imported).length
       : base.filter(ch => ch.cat === c.id).length;
     if (cnt === 0 && c.id !== "all" && c.id !== "imported") return;
 
@@ -919,21 +1164,22 @@ function renderSidebar() {
   document.getElementById("echoCatBar").innerHTML = pillH;
 
   // Update header badges
-  if (typeof INDIA_CHANNELS !== "undefined") document.getElementById("badgeIndia").textContent = INDIA_CHANNELS.length;
-  if (typeof GLOBAL_CHANNELS !== "undefined") document.getElementById("badgeGlobal").textContent = GLOBAL_CHANNELS.length;
-  const grandTotal = sportzx.in.length + sportzx.global.length + (typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS.length : 0) + (typeof GLOBAL_CHANNELS !== "undefined" ? GLOBAL_CHANNELS.length : 0);
-  document.getElementById("statsBadge").textContent = `${grandTotal.toLocaleString()} listed`;
+  const count = (region, channels) => manualCheck ? reviewCatalog(region).length : visibleGuide(channels, region).length;
+  document.getElementById("badgeIndia").textContent = count("in", INDIA_CHANNELS);
+  document.getElementById("badgeGlobal").textContent = count("global", GLOBAL_CHANNELS);
+  document.getElementById("statsBadge").textContent = base.length.toLocaleString() + (manualCheck ? " streams" : " listed");
 }
 
 // ── FILTER ──
 function getFiltered() {
   const q = document.getElementById("searchBox").value.toLowerCase().trim();
-  const list = allChs();
+  const list = displayChannels();
 
   return list.filter(ch => {
     const catOk = currentCat === "all" || ch.cat === currentCat || (currentCat === "imported" && ch.imported);
     const qOk = !q
       || ch.name.toLowerCase().includes(q)
+      || (ch.review && [ch.captureName, ch.host, ch.url].some(text => text?.toLowerCase().includes(q)))
       || (ch.lang || "").toLowerCase().includes(q)
       || (ch.country || "").toLowerCase().includes(q)
       || (ch.group || "").toLowerCase().includes(q);
@@ -942,6 +1188,10 @@ function getFiltered() {
 }
 
 // ── RENDER GRID ──
+function escapeText(value) {
+  return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
 function renderGrid(filtered) {
   currentFiltered = filtered;
   const total = filtered.length;
@@ -956,7 +1206,9 @@ function renderGrid(filtered) {
   if (!page.length) {
     const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
     let crossHint = "";
-    if (q && currentRegion === "sportzx") {
+    if (manualCheck) {
+      crossHint = '<button class="pa-btn primary" style="flex:none;padding:8px 16px" onclick="setReviewView(\'all\')">Show all checks</button>';
+    } else if (q && currentRegion === "sportzx") {
       const other = sportzxRegion === "in" ? "global" : "in";
       const hits = sportzx[other].filter(c => c.name.toLowerCase().includes(q)).length;
       if (hits) crossHint = `<button class="pa-btn primary" style="flex:none;padding:8px 16px;margin-top:6px" onclick="selectSportzx('${other}')">View ${hits} in ${other === "in" ? "India" : "International"}</button>`;
@@ -980,17 +1232,20 @@ function renderGrid(filtered) {
     const isActive = currentChannel && currentChannel.id === ch.id;
     const tagCls = TAG_CLASS[ch.cat] || "tg";
     const catLabel = (cats.find(c => c.id === ch.cat) || {label: ch.cat}).label;
-    const metaText = [ch.country, ch.lang, ch.group].filter(Boolean).join(" • ");
+    const metaText = ch.review ? (ch.captured ? "SportzX" : "Guide") + " · " + ch.host :
+      [ch.country, ch.lang, ch.group].filter(Boolean).join(" • ");
+    const mark = ch.review || streamStatus(ch.url) === "working" ?
+      `<span class="review-tag mark-${streamStatus(ch.url)}">${streamLabel(ch.url)}</span>` : "";
     const servers = ch.servers?.length > 1 ? `<span class="server-count">${ch.servers.length} servers</span>` : "";
     const logoHtml = ch.logo
-      ? `<img src="${ch.logo}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback-e" style="display:none">${ch.emoji || '📺'}</span>`
+      ? `<img src="${escapeText(ch.logo)}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback-e" style="display:none">${ch.emoji || '📺'}</span>`
       : `<span class="fallback-e">${ch.emoji || '📺'}</span>`;
-    return `<div class="ch-card ${isActive ? 'active' : ''}" onclick="onCardClick(${ch.id})" title="${ch.name}">
-      <div class="card-logo">${logoHtml}${servers}${ch.sportzxSource ? '<span class="source-tag">SportzX</span>' : ''}${ch.openSourceName ? `<span class="source-tag">${ch.openSourceName}</span>` : ''}<div class="dot ${isActive ? 'live' : ''}" id="dot-${ch.id}"></div></div>
+    return `<div class="ch-card ${isActive ? 'active' : ''}" onclick="onCardClick(${ch.id})" title="${escapeText(ch.name)}">
+      <div class="card-logo">${logoHtml}${servers}${ch.sportzxSource ? '<span class="source-tag">SportzX</span>' : ''}${ch.openSourceName ? `<span class="source-tag">${ch.openSourceName}</span>` : ''}<div class="dot ${isActive && currentChannel.playing ? 'live' : ''}" id="dot-${ch.id}"></div></div>
       <div class="card-info">
-        <div class="card-name">${ch.name}</div>
-        <div class="card-lang">${metaText || ''}</div>
-        <span class="ctag ${tagCls}">${catLabel}</span>
+        <div class="card-name">${escapeText(ch.name)}</div>
+        <div class="card-lang">${escapeText(metaText)}</div>
+        <span class="ctag ${tagCls}">${escapeText(catLabel)}</span>${mark}
       </div></div>`;
   }).join("");
 
@@ -1159,6 +1414,7 @@ function changeServer(index) {
 }
 
 function syncServer(ch, index, isTheater) {
+  renderMarks(ch, isTheater);
   const select = document.getElementById(isTheater ? "echoServer" : "pServer");
   select.hidden = !ch.servers;
   select.replaceChildren();
@@ -1212,7 +1468,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     const index = order[candidateIdx];
     const source = sources[index];
     const rawUrl = source.url;
-    currentChannel = { ...ch, ...source, serverIndex: index };
+    currentChannel = { ...ch, ...source, serverIndex: index, playing:false };
     syncServer(currentChannel, index, isTheater);
     usedProxy = usedProxy || isProxyUrl(rawUrl) || shouldProxyInitially(source, rawUrl);
     if (usedProxy && !SPORTZX_PROXY.current() && !isProxyUrl(rawUrl)) {
@@ -1239,13 +1495,14 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
       return;
     }
 
-    const inst = new Hls({ ...HLS_CONFIG, enableWorker: false });
+    const inst = new Hls({ ...HLS_CONFIG, enableWorker: false,
+      ...(ch.review ? {manifestLoadingTimeOut:8000, manifestLoadingMaxRetry:0, levelLoadingMaxRetry:1} : {}) });
     setActiveInstance(inst);
     inst.loadSource(playUrl);
     inst.attachMedia(vid);
 
     inst.on(Hls.Events.MANIFEST_PARSED, () => {
-      onParsed();
+      if (vid.dataset.streamRequestId === requestId && inst === (isTheater ? echoHls : hls)) onParsed();
     });
 
     inst.on(Hls.Events.ERROR, (e, d) => {
@@ -1277,7 +1534,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
           loadCurrent();
           return;
         }
-        if (netRetries < 2 && code !== 403 && code !== 401 && code !== 404) {
+        if (!ch.review && netRetries < 2 && code !== 403 && code !== 401 && code !== 404) {
           netRetries++;
           console.log(`Auto-recovering fragment network error (${d.details})... attempt ${netRetries}/2`);
           inst.startLoad();
@@ -1314,6 +1571,11 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
   };
 
   const requestId = vid.dataset.streamRequestId = String(Number(vid.dataset.streamRequestId || 0) + 1);
+  vid.onplaying = () => {
+    if (vid.dataset.streamRequestId !== requestId || currentChannel?.id !== ch.id) return;
+    currentChannel.playing = true;
+    setDot(ch.id, "live");
+  };
   SPORTZX_PROXY.detect();
   loadCurrent();
 }
@@ -1345,7 +1607,6 @@ function playCh(id, serverIndex = 0) {
     onParsed: () => {
       ov.style.display = "none";
       vid.play().catch(() => {});
-      setDot(id, "live");
       requestWake();
     },
     onFatalUI: (title, desc, url) => {
@@ -1394,7 +1655,6 @@ function playChInTheater(id, serverIndex = 0) {
     isTheater: true,
     onParsed: () => {
       vid.play().catch(handleAutoplayFailure);
-      setDot(id, "live");
       requestWake();
     },
     onFatalUI: (title, desc) => {
@@ -1417,6 +1677,8 @@ function closeTheaterMode() {
   theater.classList.remove("active");
   isTheaterActive = false;
   const vid = document.getElementById("echoVid");
+  vid.dataset.streamRequestId = "";
+  vid.onplaying = null;
   vid.onerror = null;
   vid.pause();
   vid.removeAttribute("src");
@@ -1531,6 +1793,8 @@ function closePlayer() {
   document.getElementById("playerPanel").classList.add("hidden");
   if (hls) { hls.destroy(); hls = null; }
   const vid = document.getElementById("vid");
+  vid.dataset.streamRequestId = "";
+  vid.onplaying = null;
   vid.onerror = null;
   vid.pause();
   vid.removeAttribute("src");
@@ -1641,6 +1905,7 @@ async function importM3U(sourceKey = "") {
     }
     if (!added.length) throw new Error("No new HLS candidates; " + skipped + " duplicates or unsupported URLs skipped");
     importedChannels = [...importedChannels, ...added];
+    reviewCatalogs.clear();
     try { localStorage.setItem("importedChannels", JSON.stringify(importedChannels)); }
     catch { status.textContent = "Browser storage is full; imported channels are available until this page closes."; }
     closeModal();
@@ -1698,7 +1963,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (isTheaterActive) closeTheaterMode(); else closePlayer();
   }
-  if (!e.target.matches("input,textarea,select")) {
+  if (!e.target.matches("input,textarea,select,button")) {
     if (e.key === "ArrowLeft" && currentChannel) prevCh();
     if (e.key === "ArrowRight" && currentChannel) nextCh();
     if (e.key === " " && currentChannel) { e.preventDefault(); togglePlayPause(); }

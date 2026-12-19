@@ -18,7 +18,7 @@ const BLOCKED_FORWARD_HEADERS = new Set([
 const JIO_UA = 'plaYtv/7.1.8 (Linux;Android 13) ExoPlayerLib/1.3.1';
 const DEFAULT_BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const MAX_PLAYLIST_BYTES = 2 * 1024 * 1024;
-const URI_TAG_RE = /^#EXT-X-(?:KEY|MAP|MEDIA|I-FRAME-STREAM-INF|SESSION-KEY|SESSION-DATA)\b/i;
+const URI_TAG_RE = /^#EXT-X-(?:KEY|MAP|MEDIA|I-FRAME-STREAM-INF|SESSION-KEY|SESSION-DATA|PART|PRELOAD-HINT|RENDITION-REPORT):/i;
 
 function jsonError(payload, status, corsHeaders) {
   return new Response(JSON.stringify(payload), {
@@ -344,7 +344,9 @@ export async function handleProxyRequest(request) {
   try {
     upstream = await fetch(targetUrl, fwdInit);
   } catch (e) {
-    return jsonError({ error: 'Upstream fetch failed', detail: e.message }, 502, corsHeaders);
+    const code = e.cause?.code;
+    const detail = /^[A-Z0-9_]+$/.test(code || '') ? code : e.message;
+    return jsonError({ error: 'Upstream fetch failed', detail }, 502, corsHeaders);
   }
 
   const finalUrl = upstream.url || targetUrl;
@@ -364,25 +366,26 @@ export async function handleProxyRequest(request) {
     });
   }
 
-  const isMediaSegment =
-    upstreamType.includes('video/') ||
-    upstreamType.includes('audio/') ||
-    upstreamType.includes('mp2t') ||
-    finalPath.endsWith('.ts') ||
-    finalPath.endsWith('.m4s') ||
-    finalPath.endsWith('.mp4') ||
-    finalPath.endsWith('.aac');
-
+  // Some CDNs serve playlists as audio/x-mpegurl. Classify those before audio
+  // so their relative playlists, maps and segments stay on the proxy route.
   const isExplicitPlaylist =
     upstream.ok &&
     !isKey &&
-    !isMediaSegment &&
     (upstreamType.includes('mpegurl') ||
       upstreamType.includes('m3u') ||
       finalPath.endsWith('.m3u8') ||
       finalPath.endsWith('.m3u') ||
-      cleanPath.endsWith('.m3u8') ||
-      cleanPath.endsWith('.m3u'));
+      (!/^(?:audio|video)\//.test(upstreamType) && /\.m3u8?$/.test(cleanPath)));
+  const isMediaSegment = !isExplicitPlaylist && (
+    upstreamType.startsWith('video/') || upstreamType.startsWith('audio/') ||
+    upstreamType.includes('mp2t') || /\.(ts|m4s|mp4|aac)$/.test(finalPath)
+  );
+  if (!isExplicitPlaylist) {
+    for (const name of ['Content-Range', 'Accept-Ranges']) {
+      const value = upstream.headers.get(name);
+      if (value) respHeaders.set(name, value);
+    }
+  }
 
   // Key responses are small (<= 4KB); buffer to inspect 16-byte key size and set binary content-type
   if (isKey && upstream.ok && contentLength <= 65536) {

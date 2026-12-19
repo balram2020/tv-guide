@@ -16,11 +16,27 @@ Generated artifacts in `tv-guide/`:
 
 ## Playback diagnosis (December 2026)
 
-The unchecked export contains `9,295` distinct URLs, with `414` tagged India. The earlier capture passed a media check for `1,811` URLs (`115` India). It also recorded `548` HTTP 403 responses and `727` HTTP 404 responses. Its `3,352` "encrypted" results mean the old capture did not verify keys; they are not proof that every one of those streams is unplayable. The browser verifier now tests reachable AES-128 keys as well as segments.
+The unchecked export contains `9,295` distinct URLs, with `414` tagged India. The earlier capture passed a media check for `1,811` URLs (`115` India). It also recorded `548` HTTP 403 responses and `727` HTTP 404 responses. The old capture flagged `3,352` URLs as encrypted. The current verifier reports encrypted segments separately because it cannot infer playback from encrypted bytes. The player can still try those streams.
 
 The neighboring `iptv/streams/in.m3u` contains `1,894` URL entries. Only `118` are identical to URLs in this raw export; `102` of those had passed the earlier capture. These are historical observations, not a current availability guarantee.
 
-The browser requires a reachable CORS/HLS proxy for sources with custom headers, HTTP URLs, or servers that block cross-origin access. The guide and both SportzX pages now test their proxy before using it. If no proxy passes, the verification page preserves saved results and reports a proxy error. HTTP 403 from an upstream source can still mean an expired token, login requirement, or geographic restriction; changing the URL alone cannot establish access.
+Of the 414 Indian URLs, 254 can be tried directly over HTTPS. Another 160 use HTTP or custom headers and need the proxy. Browsers may also need the proxy when an HTTPS source blocks cross-origin access. If the proxy is unavailable, verification continues with direct HTTPS sources and retains previous results for skipped checks.
+
+### Indian link recovery
+
+| Earlier result | Captured URLs |
+| --- | ---: |
+| Media passed | 115 |
+| Connection timed out | 107 |
+| HTTP 404 | 82 |
+| HTTP 403 | 21 |
+| Other errors or inconclusive | 89 |
+
+One host accounted for 67 connection timeouts. All 17 Star Sports and 10 Sony Sports or Sony Ten URLs lacked a historical media pass. The guide has a separate Sony Sports Ten 3 Hindi candidate. Star Sports Khel and Star Sports 2 Telugu are separate channels and cannot stand in for Star Sports 1.
+
+The player groups matching channel names, keeping languages and regional editions separate. With the current guide data, 225 Indian rows have another source. Of the 299 rows without an earlier pass, 185 have a backup, including 147 with an alternative in the guide. Those counts describe coverage. Confirm availability with **Verify these links** and **Verify matching URLs**. The **Original returned media** and **Backup returned media** filters distinguish the captured URL from a replacement.
+
+**Play** can start with a recently checked backup, an earlier media pass or an HTTPS guide source when the captured URL failed. **Original** tries only the selected URL. **Copy** and the M3U download always refer to captured URLs. An alternative can vary in resolution. The SportzX player loads the local hls.js 1.5.17 build in `vendor/` with its Apache 2.0 license in `vendor/hls.LICENSE.txt`.
 
 Live checks from this workspace could not be completed because its network could not resolve either configured Cloudflare proxy hostname. Use `sportzx-check.html` in a networked browser for fresh results, and distinguish those results from the historical capture column.
 
@@ -34,7 +50,7 @@ The source collector read `15,087` M3U entries. It excluded `4,532` protected, p
 
 ### Local playback route
 
-On macOS, run `tools/start-tv-guide.command` from Finder, or run `node tools/local-server.mjs` inside `tv-guide/` and open `http://127.0.0.1:8765/index.html`. This serves the HTML and the existing HLS proxy on your own computer, so the browser does not depend on a Cloudflare proxy deployment. It still needs your network to reach each upstream stream. The local server binds to `127.0.0.1` only.
+On macOS, double-click `tools/start-sportzx.command` in Finder. It starts the Node.js server on the loopback interface and opens [Indian SportzX links](http://127.0.0.1:8765/sportzx-links.html?region=in). Keep its Terminal window open. To start it manually from the project directory, run `node tools/local-server.mjs`. The [verification tab](http://127.0.0.1:8765/sportzx-check.html?region=in) uses the same origin and shares results with the player. Browsers may isolate storage between pages opened directly from disk.
 
 ### Additional open source India playlists
 
@@ -50,4 +66,10 @@ The TV Guide import dialog can fetch these lists again when you use it. Imports 
 
 Sony Max from Gnaidu's current active playlist was added to the India guide. Sony KAL Hindi was already present through the SportzX capture, which passed an earlier media check for its URL. Neither URL has been confirmed live from this workspace. The existing StarPlus and Zee News URLs already occur in the current Gnaidu list, so duplicating those guide cards would not improve playback.
 
-The guide contains stream entries only. Official website redirect cards were removed. The captured sources did not produce a media-passing HLS URL for Star Gold, Zee TV, or Sony SAB, so those channels are absent from the playable list.
+The guide contains stream entries only. Earlier SportzX failures and later additions from India playlists are tracked separately. A named guide entry, including Zee TV HD, does not establish current playback.
+
+## Cricket sources
+
+Added **Cricket Gold** under India → Sports using the Samsung TV Plus India channel URL documented in an open M3U mirror. Cricket Australia describes Cricket Gold as its 24/7 cricket FAST channel and lists Samsung TV Plus availability in India. This is a cricket highlights and archive channel, not a promise of live match rights. The URL has not been tested from this workspace.
+
+The GitHub search also surfaced T Sports playlists. That repository says its playlist updater obtains cookies and tokens from the T Sports app and notes Bangladesh geo-restriction. I did not import those authenticated links into this guide. The other cricket M3U results contained mixed, mislabeled channels or opaque relays and were not treated as dependable source evidence.

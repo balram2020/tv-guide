@@ -4,39 +4,302 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SportzX verification · TV Guide</title>
 <script src="sportzx_raw_data.js"></script>
+<script src="channels_data.js"></script>
+<script src="sportzx_data.js"></script>
 <script src="sportzx_proxy.js"></script>
+<script src="sportzx_sources.js"></script>
 <style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b0d16;color:#f4f5f8}*{box-sizing:border-box}body{margin:0}a{color:#ffad78}header{padding:22px max(20px,calc((100vw - 1200px)/2));background:#191a2b;border-bottom:1px solid #34384d}h1{font-size:1.7rem;margin:9px 0}p{line-height:1.5;color:#c9ccda}main{max-width:1240px;margin:auto;padding:20px}button,input,select{font:inherit;background:#1e2435;color:#fff;border:1px solid #465069;border-radius:9px;padding:9px 12px;min-height:42px}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ff9252;outline-offset:2px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1;min-width:210px}.stat{padding:14px;border:1px solid #34384d;background:#171b29;border-radius:12px;margin:14px 0}.list{display:grid;gap:8px}.row{display:grid;grid-template-columns:minmax(160px,210px) minmax(0,1fr) minmax(135px,190px);gap:12px;align-items:center;padding:12px 14px;border:1px solid #32394c;background:#171b29;border-radius:10px}.name{font-weight:700}.meta{font-size:.8rem;color:#b6bdcd;margin-top:3px}.url{overflow-wrap:anywhere;font-size:.8rem;font-family:ui-monospace,monospace}.result{font-weight:700;font-size:.85rem}.working{color:#67df9a}.blocked,.missing,.encrypted{color:#ffb976}.failed{color:#ff8290}.pending{color:#aeb6c8}.pager{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px}.pager span{font-size:.85rem;color:#ccd0dd}@media(max-width:750px){.row{grid-template-columns:1fr}.toolbar{align-items:stretch}}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b0d16;color:#f4f5f8}*{box-sizing:border-box}body{margin:0}a{color:#ffad78}header{padding:22px max(20px,calc((100vw - 1200px)/2));background:#191a2b;border-bottom:1px solid #34384d}h1{font-size:1.7rem;margin:9px 0}p{line-height:1.5;color:#c9ccda}main{max-width:1240px;margin:auto;padding:20px}button,input,select{font:inherit;background:#1e2435;color:#fff;border:1px solid #465069;border-radius:9px;padding:9px 12px;min-height:42px}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ff9252;outline-offset:2px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1;min-width:210px}.stat{padding:14px;border:1px solid #34384d;background:#171b29;border-radius:12px;margin:14px 0}.list{display:grid;gap:8px}.row{display:grid;grid-template-columns:minmax(160px,210px) minmax(0,1fr) minmax(135px,190px);gap:12px;align-items:center;padding:12px 14px;border:1px solid #32394c;background:#171b29;border-radius:10px}.name{font-weight:700}.meta{font-size:.8rem;color:#b6bdcd;margin-top:3px}.url{overflow-wrap:anywhere;font-size:.8rem;font-family:ui-monospace,monospace}.result{overflow-wrap:anywhere;font-weight:700;font-size:.85rem}.working{color:#67df9a}.blocked,.missing,.encrypted{color:#ffb976}.failed{color:#ff8290}.pending{color:#aeb6c8}.pager{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px}.pager span{font-size:.85rem;color:#ccd0dd}@media(max-width:750px){.row{grid-template-columns:1fr}.toolbar{align-items:stretch}}
 </style>
 </head>
 <body>
-<header><a href="sportzx-links.html">← Back to stream links</a><h1>SportzX verification</h1><p>Checks every saved URL from this browser. “Working” means an HLS playlist and one media segment were reachable; it does not guarantee uninterrupted playback. Keep this tab open while checking. Saved browser results may be from an earlier session; use Recheck all for a fresh scan.</p></header>
+<header><a href="sportzx-links.html">← Back to stream links</a><h1>SportzX verification</h1><p>Checks a playlist and a media segment for each original link, then tries matching backups if needed. A returned segment doesn’t guarantee sustained playback. Open a channel or backup to try it in the player.</p></header>
 <main>
   <div class="toolbar"><button id="filtered">Verify matching URLs</button><button id="start">Verify remaining URLs</button><button id="recheck">Recheck all</button><button id="stop" disabled>Stop</button><button id="export">Export results JSON</button></div>
   <div class="stat" id="progress" aria-live="polite"></div>
   <div class="stat" id="proxyStatus" aria-live="polite">Proxy not checked yet.</div>
-  <div class="toolbar"><input id="search" type="search" placeholder="Search channel or URL" aria-label="Search results"><select id="region" aria-label="Region"><option value="all">All regions</option><option value="in">India</option><option value="global">Other / unclassified</option></select><select id="status" aria-label="Fresh result"><option value="all">All fresh results</option><option value="working">Working</option><option value="blocked">Forbidden / unauthorized</option><option value="missing">Not found</option><option value="encrypted">Encrypted</option><option value="failed">Other errors</option><option value="pending">Not checked</option></select><select id="capture" aria-label="Earlier capture"><option value="all">All earlier results</option><option value="passed">Passed earlier</option><option value="403">403 earlier</option><option value="404">404 earlier</option><option value="encrypted">Encrypted earlier</option><option value="other">Other earlier errors</option></select></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="Search channel or URL" aria-label="Search results"><select id="region" aria-label="Region"><option value="all">All regions</option><option value="in">India</option><option value="global">Other / unclassified</option></select><select id="category" aria-label="Category"><option value="all">All categories</option></select><select id="availability" aria-label="Backup availability"><option value="all">All sources</option></select><select id="status" aria-label="Fresh result"><option value="all">All fresh results</option><option value="working">Original returned media</option><option value="backup">Backup returned media</option><option value="blocked">Forbidden / unauthorized</option><option value="missing">Not found</option><option value="encrypted">Encrypted</option><option value="failed">Other errors</option><option value="pending">Not checked</option></select><select id="capture" aria-label="Earlier capture"><option value="all">All earlier results</option><option value="passed">Passed earlier</option><option value="403">403 earlier</option><option value="404">404 earlier</option><option value="encrypted">Encrypted earlier</option><option value="other">Other earlier errors</option></select></div>
   <div class="list" id="list"></div><nav class="pager" aria-label="Result pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav>
 </main>
 <script>
-const rows=typeof SPORTZX_RAW_LINKS==='undefined'?[]:SPORTZX_RAW_LINKS;
-const storageKey='sportzx_check_v2_'+rows.length+'_'+(rows[0]?.url||'')+'_'+(rows.at(-1)?.url||'');
-let results={};try{results=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{}
-let running=false,cursor=0,queue=[],page=1,controllers=new Set(),lastMessage='Ready to verify.';
-const $=id=>document.getElementById(id),pageSize=100;
-function proxyBase(){return SPORTZX_PROXY.current()}
-function proxyUrl(url,h){const params=new URLSearchParams({url});if(h.ua)params.set('ua',h.ua);if(h.referer)params.set('ref',h.referer);return proxyBase()+'?'+params}
-function issue(error){const msg=String(error.message||error);if(/HTTP (401|403)/.test(msg))return{status:'blocked',detail:msg};if(/HTTP (404|410)/.test(msg))return{status:'missing',detail:msg};if(/timeout|abort/i.test(msg))return{status:'failed',detail:'Timeout'};return{status:'failed',detail:msg.slice(0,130)}}
-async function request(url,binary=false){const ctrl=new AbortController();controllers.add(ctrl);const timer=setTimeout(()=>ctrl.abort(),10000);try{const response=await fetch(url,{signal:ctrl.signal,cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);if(binary==='key'){const bytes=await response.arrayBuffer();if(bytes.byteLength!==16)throw Error('Invalid AES-128 key ('+bytes.byteLength+' bytes)');return bytes.byteLength}if(binary){const reader=response.body?.getReader();if(!reader)throw Error('Empty media response');const part=await reader.read();await reader.cancel().catch(()=>{});const bytes=part.value;if(part.done||!bytes?.length)throw Error('Empty media segment');const box=bytes.length>=8?String.fromCharCode(...bytes.slice(4,8)):'';const media=bytes[0]===0x47||['ftyp','styp','moof','sidx'].includes(box)||(bytes[0]===0x49&&bytes[1]===0x44&&bytes[2]===0x33)||(bytes[0]===0xff&&(bytes[1]&0xf0)===0xf0);if(!media)throw Error('Segment response is not recognizable media');return bytes.length}return{body:await response.text(),finalUrl:response.url||url}}finally{clearTimeout(timer);controllers.delete(ctrl)}}
-function firstMedia(text,base){const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!text.trimStart().startsWith('#EXTM3U'))throw Error('Not an HLS playlist');for(let i=0;i<lines.length-1;i++)if(lines[i].startsWith('#EXT-X-STREAM-INF')&&!lines[i+1].startsWith('#'))return{next:new URL(lines[i+1],base).href};if(!lines.some(x=>x.startsWith('#EXT-X-TARGETDURATION')))throw Error('No live media playlist');let key=null,segment=null;for(const line of lines){if(line.startsWith('#EXT-X-KEY:')){const method=/METHOD=([^,]+)/i.exec(line)?.[1]||'';if(method==='NONE'){key=null;continue}const uri=/URI="([^"]+)"/i.exec(line)?.[1];if(method!=='AES-128'||!uri||/^(?:skd|data):/i.test(uri))throw Error('ENCRYPTED');key=new URL(uri,base).href}else if(!line.startsWith('#'))segment={url:new URL(line,base).href,key}}if(!segment)throw Error('No media segments');return{segment:segment.url,key:segment.key}}
-async function probeWithMode(row,h,proxied){let url=proxied?proxyUrl(row.url,h):row.url;for(let depth=0;depth<4;depth++){const {body,finalUrl}=await request(url);const parsed=firstMedia(body,finalUrl);if(parsed.segment){if(parsed.key)await request(parsed.key,'key');await request(parsed.segment,true);return{status:'working',detail:(parsed.key?'AES-128 key and ':'')+(proxied?'media segment via proxy':'media segment direct')}}url=parsed.next}throw Error('Too many nested playlists')}
-async function verify(row){let last=null;for(const h of row.headers?.length?row.headers:[{ua:'',referer:''}]){const direct=row.url.startsWith('https:')&&!h.ua&&!h.referer;for(const proxied of direct?[false,true]:[true]){if(proxied&&!proxyBase())continue;try{return await probeWithMode(row,h,proxied)}catch(error){if(!running)return{status:'pending',detail:'Stopped'};if(String(error.message)==='ENCRYPTED')return{status:'encrypted',detail:'Unsupported encryption method or key URI'};last=issue(error)}}}return last||{status:'failed',detail:'No reachable proxy for this source'}}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(results))}catch{lastMessage='Browser storage is full; export results JSON before closing.'}}
-function summary(){const counts={working:0,blocked:0,missing:0,encrypted:0,failed:0,pending:0};for(let i=0;i<rows.length;i++)counts[results[i]?.status||'pending']++;return counts}
-function render(){const counts=summary();const earlier={passed:0,forbidden:0,missing:0,encrypted:0};for(const row of rows){if(row.captureRank===3)earlier.passed++;if(row.captureError==='http_403')earlier.forbidden++;if(row.captureError==='http_404')earlier.missing++;if(row.captureError==='encrypted')earlier.encrypted++}$('progress').textContent=`${lastMessage} · ${rows.length-counts.pending}/${rows.length} checked now · ${counts.working} working · ${counts.blocked} forbidden/unauthorized · ${counts.missing} missing · ${counts.encrypted} encrypted · ${counts.failed} other errors. Earlier capture: ${earlier.passed} media passed, ${earlier.forbidden} HTTP 403, ${earlier.missing} HTTP 404, ${earlier.encrypted} encrypted (historical only).`;const q=$('search').value.toLowerCase().trim(),r=$('region').value,s=$('status').value,c=$('capture').value;const matches=rows.map((row,i)=>({row,i})).filter(({row,i})=>(r==='all'||row.region===r)&&(s==='all'||(results[i]?.status||'pending')===s)&&(c==='all'||(c==='passed'&&row.captureRank===3)||(c==='403'&&row.captureError==='http_403')||(c==='404'&&row.captureError==='http_404')||(c==='encrypted'&&row.captureError==='encrypted')||(c==='other'&&row.captureRank!==3&&!['http_403','http_404','encrypted'].includes(row.captureError)))&&(!q||row.name.toLowerCase().includes(q)||row.url.toLowerCase().includes(q)));const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.min(page,pages);$('page').textContent=`${matches.length} results · page ${page}/${pages}`;$('prev').disabled=page<=1;$('next').disabled=page>=pages;const list=$('list');list.replaceChildren();for(const{row,i}of matches.slice((page-1)*pageSize,page*pageSize)){const article=document.createElement('article');article.className='row';const name=document.createElement('div');const title=document.createElement('div');title.className='name';title.textContent=row.name;const meta=document.createElement('div');meta.className='meta';meta.textContent=`${row.region==='in'?'India':'Other'} · source ${row.source} · earlier: ${row.captureRank===3?'media passed':row.captureError||'not confirmed'}`;name.append(title,meta);const url=document.createElement('div');url.className='url';url.textContent=row.url;const status=document.createElement('div');status.className='result '+(results[i]?.status||'pending');status.textContent=results[i]?`${results[i].status}: ${results[i].detail}`:'Not checked now';article.append(name,url,status);list.append(article)}}
-async function start(reset=false,filtered=false){if(running)return;SPORTZX_PROXY.reset();await SPORTZX_PROXY.detect();$('proxyStatus').textContent=SPORTZX_PROXY.status();if(!SPORTZX_PROXY.current()){lastMessage='Verification paused: no reachable proxy. Existing results have not been changed.';render();return}if(reset){results={};save()}const q=$('search').value.toLowerCase().trim(),r=$('region').value,s=$('status').value,c=$('capture').value;queue=rows.map((row,i)=>({row,i})).filter(({row,i})=>filtered?(r==='all'||row.region===r)&&(s==='all'||(results[i]?.status||'pending')===s)&&(c==='all'||(c==='passed'&&row.captureRank===3)||(c==='403'&&row.captureError==='http_403')||(c==='404'&&row.captureError==='http_404')||(c==='encrypted'&&row.captureError==='encrypted')||(c==='other'&&row.captureRank!==3&&!['http_403','http_404','encrypted'].includes(row.captureError)))&&(!q||row.name.toLowerCase().includes(q)||row.url.toLowerCase().includes(q)):(reset||!results[i])).map(({i})=>i);if(!queue.length){lastMessage='No URLs match this check.';render();return}cursor=0;running=true;lastMessage='Checking '+queue.length+' streams…';$('start').disabled=$('recheck').disabled=$('filtered').disabled=true;$('stop').disabled=false;render();async function worker(){while(running){const position=cursor++;if(position>=queue.length)break;const i=queue[position];const result=await verify(rows[i]);if(!running)break;results[i]={...result,checkedAt:new Date().toISOString()};if(cursor%10===0)save();if(cursor%5===0)render()}}await Promise.all(Array.from({length:4},worker));running=false;controllers.forEach(c=>c.abort());controllers.clear();save();lastMessage=cursor>=queue.length?'Verification complete.':'Verification stopped; progress saved.';$('start').disabled=$('recheck').disabled=$('filtered').disabled=false;$('stop').disabled=true;render()}
-SPORTZX_PROXY.detect().then(()=>{$('proxyStatus').textContent=SPORTZX_PROXY.status()});
-$('filtered').addEventListener('click',()=>start(false,true));$('start').addEventListener('click',()=>start());$('recheck').addEventListener('click',()=>start(true));$('stop').addEventListener('click',()=>{running=false;controllers.forEach(c=>c.abort())});$('export').addEventListener('click',()=>{const data=JSON.stringify({generatedAt:new Date().toISOString(),source:'SportzX raw capture',results},null,2);const blob=new Blob([data],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='sportzx-verification-results.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)});for(const id of ['search','region','status','capture'])$(id).addEventListener(id==='search'?'input':'change',()=>{page=1;render()});$('prev').addEventListener('click',()=>{page--;render()});$('next').addEventListener('click',()=>{page++;render()});render();
+const {rows, storageKey, backups, description, routes, saved} = SPORTZX_SOURCES;
+const results = saved();
+const controllers = new Set(), checks = new Map();
+const $ = id => document.getElementById(id), pageSize = 100;
+let page = 1, running = false, lastMessage = 'Ready to verify.';
+const params = new URLSearchParams(location.search);
+SPORTZX_SOURCES.addFilters($('category'), $('availability'));
+for (const id of ['region', 'category', 'availability', 'capture']) {
+  $(id).value = params.get(id) || 'all';
+  if (!$(id).value) $(id).value = 'all';
+}
+$('search').value = params.get('q') || '';
+
+function issue(error) {
+  const message = String(error.message || error).slice(0, 140);
+  if (/HTTP (401|403)/.test(message)) return {status:'blocked', detail:message};
+  if (/HTTP (404|410)/.test(message)) return {status:'missing', detail:message};
+  if (/encrypted/i.test(message)) return {status:'encrypted', detail:message};
+  if (/timeout|abort/i.test(message)) return {status:'failed', detail:'Timeout'};
+  if (/failed to fetch|load failed|networkerror/i.test(message)) return {status:'failed', detail:'Network or browser access error'};
+  return {status:'failed', detail:message};
+}
+
+async function request(url, media = false) {
+  const ctrl = new AbortController();
+  controllers.add(ctrl);
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const response = await fetch(url, {signal:ctrl.signal, cache:'no-store', credentials:'omit'});
+    if (!response.ok) {
+      const detail = response.status === 502 ? (await response.json().catch(() => ({})))?.detail : '';
+      throw Error('HTTP ' + response.status + (detail ? ' · ' + detail : ''));
+    }
+    if (!media) return {body:await response.text(), finalUrl:response.url || url};
+    const reader = response.body?.getReader();
+    if (!reader) throw Error('Empty segment');
+    const bytes = new Uint8Array(512);
+    let length = 0;
+    try {
+      while (length < bytes.length) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        const chunk = value.subarray(0, bytes.length - length);
+        bytes.set(chunk, length);
+        length += chunk.length;
+      }
+    } finally { await reader.cancel().catch(() => {}); }
+    const box = String.fromCharCode(...bytes.slice(4,8));
+    const ts = length >= 377 && bytes[0] === 0x47 && bytes[188] === 0x47 && bytes[376] === 0x47;
+    const mp4 = ['ftyp','styp','moof','sidx'].includes(box);
+    const audio = (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) ||
+      (bytes[0] === 0xff && (bytes[1] & 0xf0) === 0xf0);
+    if (length < 16 || !(ts || mp4 || audio)) throw Error('Unrecognized media segment');
+  } finally {
+    clearTimeout(timer);
+    controllers.delete(ctrl);
+  }
+}
+
+async function probe(url, depth = 0) {
+  if (!running) throw Error('Stopped');
+  if (depth >= 4) throw Error('Too many nested playlists');
+  const {body, finalUrl} = await request(url);
+  const lines = body.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (lines[0] !== '#EXTM3U') throw Error('Not an HLS playlist');
+  const variants = [];
+  let isVariant = false, encrypted = false;
+  const segments = [];
+  for (const line of lines) {
+    if (line.startsWith('#EXT-X-STREAM-INF:')) isVariant = true;
+    if (line.startsWith('#EXT-X-KEY:')) encrypted = !/METHOD=NONE(?:,|$)/i.test(line);
+    if (line.startsWith('#')) continue;
+    const child = new URL(line, finalUrl);
+    if (!['http:', 'https:'].includes(child.protocol)) continue;
+    if (isVariant) variants.push(child.href);
+    else segments.push({url:child.href, encrypted});
+    isVariant = false;
+  }
+  if (variants.length) {
+    let last;
+    for (const child of variants.slice(0, 3)) {
+      try { return await probe(child, depth + 1); }
+      catch (error) { last = error; if (!running) throw error; }
+    }
+    throw last;
+  }
+  if (!lines.some(x => x.startsWith('#EXT-X-TARGETDURATION:'))) throw Error('No media playlist');
+  if (lines.includes('#EXT-X-ENDLIST')) throw Error('Broadcast ended');
+  if (!segments.length) throw Error('No media segments');
+  // A recently closed segment is less likely to be ahead of a live CDN edge.
+  const segment = segments.at(-2) || segments[0];
+  if (segment.encrypted) throw Error('Encrypted · use the player to check playback');
+  if (!running) throw Error('Stopped');
+  await request(segment.url, true);
+}
+
+async function verifySource(source) {
+  let last;
+  for await (const route of routes(source)) {
+    if (!running) break;
+    try {
+      await probe(route.url);
+      return {status:'working', detail:'Media segment · ' + route.mode};
+    } catch (error) {
+      last = issue(error);
+      if (['blocked','missing','encrypted'].includes(last.status)) break;
+    }
+  }
+  return last || {status:'pending', detail:'Proxy unavailable'};
+}
+
+function check(source) {
+  if (!checks.has(source.url)) checks.set(source.url, verifySource(source));
+  return checks.get(source.url);
+}
+async function verify(row) {
+  const original = await check(row);
+  if (original.status !== 'working') {
+    for (const alternative of backups(row)) {
+      if (!running) break;
+      const result = await check(alternative);
+      if (result.status === 'working') {
+        return {...original, backup:alternative.url, backupDetail:description(alternative) + ' · ' + result.detail};
+      }
+    }
+  }
+  return original;
+}
+
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(results)); }
+  catch { lastMessage = 'Storage full. Export results before closing.'; }
+}
+function matches() {
+  const q = $('search').value.toLowerCase().trim();
+  const r = $('region').value, s = $('status').value, c = $('capture').value, group = $('category').value;
+  return rows.map((row,i) => ({row,i})).filter(({row,i}) =>
+    (r === 'all' || row.region === r) && SPORTZX_SOURCES.matchesFilters(row, group, $('availability').value) &&
+    (s === 'all' || (s === 'backup' ? results[i]?.backup : (results[i]?.status || 'pending') === s)) &&
+    (c === 'all' || (c === 'passed' && row.captureRank === 3) ||
+     (c === '403' && row.captureError === 'http_403') || (c === '404' && row.captureError === 'http_404') ||
+     (c === 'encrypted' && row.captureError === 'encrypted') ||
+     (c === 'other' && row.captureRank !== 3 && !['http_403','http_404','encrypted'].includes(row.captureError))) &&
+    (!q || row.name.toLowerCase().includes(q) || row.url.toLowerCase().includes(q)));
+}
+
+function render() {
+  const filtered = matches();
+  const counts = {working:0, blocked:0, missing:0, encrypted:0, failed:0, pending:0};
+  let recovered = 0, historical = 0;
+  for (const {i, row} of filtered) {
+    counts[results[i]?.status || 'pending']++;
+    if (results[i]?.backup) recovered++;
+    if (row.captureRank === 3) historical++;
+  }
+  $('progress').textContent = lastMessage + ' Matching originals · ' + counts.working + ' returned media · ' +
+    counts.blocked + ' blocked · ' + counts.missing + ' missing · ' + counts.encrypted + ' encrypted · ' +
+    counts.failed + ' other errors · ' + counts.pending + ' unchecked. Backups returned media for ' + recovered +
+    ' rows. Earlier capture · ' + historical + ' passed.';
+  $('proxyStatus').textContent = SPORTZX_PROXY.status();
+  const pages = Math.max(1, Math.ceil(filtered.length/pageSize));
+  page = Math.min(page, pages);
+  $('page').textContent = filtered.length + ' results · page ' + page + '/' + pages;
+  $('prev').disabled = page <= 1;
+  $('next').disabled = page >= pages;
+  const list = $('list');
+  list.replaceChildren();
+  for (const {row,i} of filtered.slice((page-1)*pageSize, page*pageSize)) {
+    const article = document.createElement('article');
+    article.className = 'row';
+    const name = document.createElement('div');
+    const title = document.createElement('a');
+    title.className = 'name';
+    title.href = 'sportzx-links.html?row=' + i;
+    title.target = '_blank';
+    title.rel = 'noopener';
+    title.textContent = row.name;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = (row.region === 'in' ? 'India' : 'Other') + ' · source ' + row.source +
+      ' · earlier ' + (row.captureRank === 3 ? 'media passed' : row.captureError || 'not confirmed');
+    name.append(title, meta);
+    const url = document.createElement('div');
+    url.className = 'url';
+    url.textContent = row.url;
+    const result = results[i];
+    const status = document.createElement('div');
+    status.className = 'result ' + (result?.status || 'pending');
+    status.textContent = result ? result.detail : 'Not checked';
+    if (result?.backup) {
+      const link = document.createElement('a');
+      link.className = 'working';
+      link.style.display = 'block';
+      link.textContent = 'Backup · ' + result.backupDetail;
+      link.href = title.href + '&backup=' + backups(row).findIndex(s => s.url === result.backup);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      status.append(link);
+    }
+    if (result?.checkedAt) {
+      const date = document.createElement('div');
+      date.className = 'meta';
+      date.textContent = new Date(result.checkedAt).toLocaleString();
+      status.append(date);
+    }
+    article.append(name, url, status);
+    list.append(article);
+  }
+}
+
+async function start(reset = false, filtered = false) {
+  if (running || !$('stop').disabled) return;
+  const queue = filtered ? matches() : rows.map((row,i) => ({row,i})).filter(({i}) =>
+    reset || !results[i] || results[i].status === 'pending');
+  if (!queue.length) { lastMessage = 'No matching URLs to check.'; render(); return; }
+  checks.clear();
+  let cursor = 0, completed = 0, untested = 0;
+  running = true;
+  $('start').disabled = $('recheck').disabled = $('filtered').disabled = true;
+  $('stop').disabled = false;
+  lastMessage = 'Checking ' + queue.length + ' URLs…';
+  SPORTZX_PROXY.reset();
+  SPORTZX_PROXY.detect().then(render);
+  render();
+  async function worker() {
+    while (running && cursor < queue.length) {
+      const {row,i} = queue[cursor++];
+      const result = await verify(row);
+      if (!running) return;
+      // A missing route is not a failed stream. Keep any previous check in that case.
+      if (result.status === 'pending' && !result.backup) untested++;
+      else results[i] = {...result, checkedAt:new Date().toISOString()};
+      completed++;
+      lastMessage = 'Processed ' + completed + '/' + queue.length + '.';
+      if (completed % 20 === 0) save();
+      if (completed % 5 === 0) render();
+    }
+  }
+  try {
+    await Promise.all(Array.from({length:4}, worker));
+    lastMessage = (running ? 'Finished' : 'Stopped') + ' · ' + completed + '/' + queue.length +
+      ' processed. ' + untested + ' skipped without a proxy.';
+  } catch (error) {
+    lastMessage = 'Check interrupted · ' + error.message;
+  } finally {
+    running = false;
+    controllers.forEach(c => c.abort());
+    checks.clear();
+    $('start').disabled = $('recheck').disabled = $('filtered').disabled = false;
+    $('stop').disabled = true;
+    save();
+    render();
+  }
+}
+SPORTZX_PROXY.detect().then(render);
+$('filtered').addEventListener('click', () => start(false,true));
+$('start').addEventListener('click', () => start());
+$('recheck').addEventListener('click', () => start(true));
+$('stop').addEventListener('click', () => {
+  running = false;
+  controllers.forEach(c => c.abort());
+  lastMessage = 'Stopping…';
+  render();
+});
+$('export').addEventListener('click', () => {
+  const data = JSON.stringify({generatedAt:new Date().toISOString(), source:'SportzX raw capture', results}, null, 2);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+  link.download = 'sportzx-verification-results.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+});
+for (const id of ['search','region','category','availability','status','capture']) {
+  $(id).addEventListener(id === 'search' ? 'input' : 'change', () => { page = 1; render(); });
+}
+$('prev').addEventListener('click', () => { page--; render(); });
+$('next').addEventListener('click', () => { page++; render(); });
+render();
 </script>
 </body>
 </html>

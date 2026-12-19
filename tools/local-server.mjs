@@ -13,7 +13,9 @@ const { handleProxyRequest } = await import('data:text/javascript;base64,' + Buf
 const port = Number(process.env.TV_GUIDE_PORT || 8765);
 const host = '127.0.0.1';
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.m3u': 'audio/x-mpegurl; charset=utf-8', '.m3u8': 'application/vnd.apple.mpegurl; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/markdown; charset=utf-8' };
-const publicFiles = new Set(['index.html', 'channels_data.js', 'sportzx_data.js', 'sportzx_raw_data.js', 'sportzx_proxy.js', 'sportzx-links.html', 'sportzx-check.html']);
+const publicFiles = new Set(['index.html', 'channels_data.js', 'sportzx_data.js', 'sportzx_raw_data.js',
+  'sportzx_proxy.js', 'sportzx_sources.js', 'sportzx-links.html', 'sportzx-check.html',
+  'vendor/hls.min.js', 'vendor/hls.LICENSE.txt']);
 
 const server = createServer(async (incoming, outgoing) => {
   try {
