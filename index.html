@@ -620,7 +620,7 @@ body.echo-mode .player-panel{display:none !important}
           <option value="broken">Not working</option>
         </select>
         <button id="reviewExport" onclick="exportWorking()">Download working M3U</button>
-        <small id="reviewHint">Pick a stream, then mark it in the player. Each card tests one URL. Your choices are saved in this browser.</small>
+        <small id="reviewHint">Open a stream and mark it in the player. Choose Unchecked to advance after each rating. Your choices are saved in this browser.</small>
       </div>
     </section>
     <div class="india-hero" id="indiaHero">
@@ -633,7 +633,7 @@ body.echo-mode .player-panel{display:none !important}
       <button id="sxWorld" onclick="selectSportzx('global')">International</button>
       <a href="sportzx-links.html">Browse all stream URLs</a>
       <a href="sportzx-check.html" target="_blank" rel="noopener">Verify streams</a>
-      <a id="sxDownload" download>Download M3U</a>
+      <a id="sxDownload" download>Earlier SportzX M3U</a>
     </div>
     <div class="section-header">
       <div class="sec-title">
@@ -936,7 +936,7 @@ function reviewCatalog(region) {
     try { host = new URL(source.url).host; } catch { return; }
     const group = ch.group || "General";
     urls.set(source.url, {
-      id:firstId + urls.size, name:ch.name, group, cat:ch.cat || reviewCategory(group),
+      id:firstId + urls.size, name:ch.name, group, cat:ch.cat === "religious" ? "devotional" : ch.cat || reviewCategory(group),
       logo:ch.logo || "", lang:ch.lang || "", emoji:ch.emoji || "📺", region,
       url:source.url, ua:source.ua || "", referer:source.referer || "", proxy:source.proxy,
       review:true, host, captured:raw, inGuide:!raw, captureRank:ch.captureRank,
@@ -989,7 +989,7 @@ function getRegionBaseChannels() {
 function renderReviewBar() {
   const source = document.getElementById("reviewSource");
   const status = document.getElementById("reviewStatus").value;
-  const rows = manualCheck ? reviewRows() : reviewCatalog(reviewRegion()).filter(ch => currentRegion !== "sportzx" || ch.captured);
+  const rows = reviewRows();
   const count = {working:0, broken:0, unchecked:0};
   for (const ch of rows) count[streamStatus(ch.url)]++;
   document.getElementById("reviewFilters").hidden = !manualCheck;
@@ -1373,7 +1373,7 @@ const PROXY_REQUIRED_HOSTS = [
 function shouldProxyInitially(ch, rawUrl) {
   if (!rawUrl || isProxyUrl(rawUrl)) return false;
   if (ch?.proxy) return true;
-  if (window.location.protocol === 'https:' && /^http:\/\//i.test(rawUrl)) return true;
+  if ((ch?.review || window.location.protocol === 'https:') && /^http:\/\//i.test(rawUrl)) return true;
   if (cleanUaString(ch?.ua) || ch?.referer) return true;
   try {
     const host = new URL(rawUrl).hostname.toLowerCase();
@@ -1788,7 +1788,11 @@ function copyLanUrl() {
   navigator.clipboard.writeText("http://192.168.0.104:8900").then(() => showToast("✅ Echo Show URL Copied!"));
 }
 
-function setDot(id, s) { const d = document.getElementById(`dot-${id}`); if (d) d.className = `dot ${s}`; }
+function setDot(id, s) {
+  if (currentChannel?.id === id) currentChannel.playing = s === "live";
+  const d = document.getElementById(`dot-${id}`);
+  if (d) d.className = `dot ${s}`;
+}
 function closePlayer() {
   document.getElementById("playerPanel").classList.add("hidden");
   if (hls) { hls.destroy(); hls = null; }
