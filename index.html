@@ -126,6 +126,9 @@ aside{width:210px;background:var(--bg2);border-right:1px solid var(--border);
 
 /* ── CONTENT ── */
 .content{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.content{background:radial-gradient(circle at 85% 0%,rgba(124,58,237,.12),transparent 32%),linear-gradient(180deg,#0d0d16 0%,var(--bg) 26%)}
+.india-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;margin:-2px 0 16px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:linear-gradient(120deg,rgba(255,107,53,.18),rgba(124,58,237,.16) 55%,rgba(20,184,166,.1));box-shadow:0 14px 40px rgba(0,0,0,.22)}
+.india-hero h1{font-size:clamp(1.25rem,2.5vw,1.8rem);letter-spacing:-.03em}.india-hero p{color:var(--text2);font-size:.82rem;margin-top:5px}.hero-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.hero-pill{padding:8px 11px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);font-size:.72rem;color:#ddd}.hero-pill strong{display:block;color:#fff;font-size:1rem}
 .section-header{display:flex;align-items:center;justify-content:space-between;
   margin-bottom:12px;flex-wrap:wrap;gap:8px}
 .sec-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:7px}
@@ -145,6 +148,7 @@ aside{width:210px;background:var(--bg2);border-right:1px solid var(--border);
   overflow:hidden;cursor:pointer;transition:all .17s;position:relative;user-select:none}
 .ch-card:hover, .ch-card:active{border-color:var(--accent);transform:translateY(-2px);
   box-shadow:0 6px 22px rgba(255,107,53,.18)}
+.ch-card{box-shadow:0 8px 20px rgba(0,0,0,.16)}
 .ch-card.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,107,53,.3)}
 .card-logo{height:88px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,#1a1a2e,#16213e);overflow:hidden;position:relative}
@@ -570,6 +574,10 @@ body.echo-mode .player-panel{display:none !important}
   <aside id="sidebar"></aside>
 
   <div class="content">
+    <div class="india-hero" id="indiaHero">
+      <div><h1>🇮🇳 India Live TV</h1><p>News, entertainment, sports and regional channels in one place.</p></div>
+      <div class="hero-pills"><div class="hero-pill"><strong id="heroTotal">—</strong> verified</div><div class="hero-pill"><strong id="heroCats">—</strong> categories</div></div>
+    </div>
     <div class="sportzx-filter" id="sportzxFilter" role="group" aria-label="SportzX channels" hidden>
       <button id="sxIndia" onclick="selectSportzx('in')">India</button>
       <button id="sxWorld" onclick="selectSportzx('global')">International</button>
@@ -763,6 +771,26 @@ let currentRegion = localStorage.getItem("currentRegion") || "in";
 if (!["in", "global", "sportzx"].includes(currentRegion)) currentRegion = "in";
 let sportzxRegion = localStorage.getItem("sportzxRegion") === "global" ? "global" : "in";
 const sportzx = typeof SPORTZX_CHANNELS === "undefined" ? { in: [], global: [] } : SPORTZX_CHANNELS;
+// SportzX has a newer India catalogue and multiple stream fallbacks. Enrich the
+// main India experience with entries missing from the legacy catalogue.
+if (typeof INDIA_CHANNELS !== "undefined" && sportzx.in?.length) {
+  const seen = new Map(INDIA_CHANNELS.map(c => [String(c.name).trim().toLowerCase(), c]));
+  for (const sx of sportzx.in) {
+    const key = String(sx.name || "").trim().toLowerCase();
+    if (!key || !sx.servers?.length) continue;
+    const urls = sx.servers.map(s => typeof s === "string" ? s : s.url).filter(Boolean);
+    if (!urls.length) continue;
+    const existing = seen.get(key);
+    if (existing) {
+      existing.mirrors = [...new Set([...(existing.mirrors || []), ...urls.filter(u => u !== existing.url)])];
+      if (!existing.logo && sx.logo) existing.logo = sx.logo;
+    } else {
+      const added = { ...sx, id: 700000 + INDIA_CHANNELS.length, region: "in", url: urls[0], mirrors: urls.slice(1), ua: "" };
+      delete added.servers;
+      INDIA_CHANNELS.push(added); seen.set(key, added);
+    }
+  }
+}
 let currentCat = "all";
 let currentPage = 1;
 let currentChannel = null;
@@ -818,6 +846,7 @@ function switchRegion(reg) {
 
   const isSportzx = reg === "sportzx";
   document.getElementById("tabSportzx").classList.toggle("active", isSportzx);
+  document.getElementById("indiaHero").style.display = reg === "in" ? "flex" : "none";
   document.getElementById("sportzxFilter").hidden = !isSportzx;
   document.getElementById("badgeSportzx").textContent = sportzx.in.length + sportzx.global.length;
   const summary = document.getElementById("regionSummary");
@@ -835,6 +864,8 @@ function switchRegion(reg) {
       ? `Active: India TV (${INDIA_CHANNELS.length} verified streams)`
       : `Active: Global Channels (${GLOBAL_CHANNELS.length} verified streams)`;
   }
+  document.getElementById("heroTotal").textContent = typeof INDIA_CHANNELS !== "undefined" ? INDIA_CHANNELS.length.toLocaleString() : "—";
+  document.getElementById("heroCats").textContent = INDIA_CATS.filter(c => c.id !== "all").length;
 
   document.querySelector(".content").scrollTop = 0;
   selCat("all");
