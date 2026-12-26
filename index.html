@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
 <title>📺 Universal TV Guide — India & Global Live Streams</title>
 <script src="vendor/hls.min.js"></script>
-<script src="channels_data.js?v=4"></script>
+<script src="channels_data.js?v=7"></script>
 <script src="sportzx_data.js"></script>
 <script src="sportzx_raw_data.js"></script>
 <script src="sportzx_proxy.js"></script>
@@ -1181,6 +1181,8 @@ function getFiltered() {
       || ch.name.toLowerCase().includes(q)
       || (ch.review && [ch.captureName, ch.host, ch.url].some(text => text?.toLowerCase().includes(q)))
       || (ch.lang || "").toLowerCase().includes(q)
+      || (ch.via || "").toLowerCase().includes(q)
+      || (ch.openSourceName || "").toLowerCase().includes(q)
       || (ch.country || "").toLowerCase().includes(q)
       || (ch.group || "").toLowerCase().includes(q);
     return catOk && qOk;
