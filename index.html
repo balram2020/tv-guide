@@ -224,23 +224,19 @@ video{width:100%;height:100%;display:block;object-fit:contain}
 .echo-bottom-bar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.echo-quick-nav{
-  display:flex;align-items:center;gap:10px;
-}
 .echo-pill-btn{
   background:rgba(30,30,45,0.85);border:1px solid var(--border);color:#fff;
   padding:10px 18px;border-radius:24px;font-size:.85rem;font-weight:700;
   cursor:pointer;backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;
 }
 .echo-pill-btn:active{background:var(--accent)}
-.echo-unmute-btn{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;
-  padding:14px 28px;border-radius:30px;font-size:1.1rem;font-weight:800;
-  cursor:pointer;box-shadow:0 8px 32px rgba(239,68,68,0.6);z-index:20;
-  display:none;animation:pulse 1.8s infinite;
+.echo-prompt{
+  position:absolute;top:50%;transform:translateY(-50%);align-self:center;padding:12px 22px;min-height:48px;
+  background:var(--accent);color:#21130d;font-size:17px;font-weight:650;border-radius:28px
 }
-
+.echo-prompt:not([hidden]) + .echo-center-action{visibility:hidden}
+.echo-center-action{margin:auto 0}
+.echo-controls-overlay{gap:12px}
 /* MODALS */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10000;
   display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
@@ -294,15 +290,9 @@ video{width:100%;height:100%;display:block;object-fit:contain}
 .echo-ch-title,.echo-ch-cat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .echo-close-btn{flex-shrink:0;background:var(--bg3)}
 .echo-btn-circle.main-play{color:#21130d}
-.echo-unmute-btn{background:var(--accent);color:#21130d;box-shadow:none}
-.echo-quick-nav{display:none}
 .echo-bottom-bar{justify-content:center}
 .echo-code-box{gap:10px;color:var(--text)}
 #guideUrl{overflow-wrap:anywhere}
-body.echo-mode aside{display:none}
-body.echo-mode .echo-cat-bar{display:flex}
-body.echo-mode .echo-cat-pill{min-height:44px}
-body.echo-mode .player-panel{display:none}
 .modal{max-height:90dvh;overflow:auto;padding:24px;border-radius:18px}
 .modal h2{font-size:22px;letter-spacing:-.5px}
 .modal p{line-height:1.6}
@@ -408,6 +398,73 @@ body.echo-mode .player-panel{display:none}
   .lock-art{height:80px}
   .landscape{height:460%;top:-190%}
 }
+/* Echo Show 8 is a per-browser choice. Keep the standard layout on other devices. */
+.tools .menu{width:235px}
+#echoModeBtn::after{
+  content:"";margin-left:auto;width:34px;height:20px;border-radius:12px;
+  background:radial-gradient(circle at 10px 50%,white 6px,transparent 7px),#535864
+}
+#echoModeBtn[aria-pressed=true]::after{
+  background:radial-gradient(circle at 24px 50%,#231611 6px,transparent 7px),var(--accent)
+}
+body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
+.echo-mode .echo-cat-bar{display:flex;gap:10px;padding:10px 18px}
+.echo-mode .echo-cat-pill{min-height:48px;font-size:16px;padding:10px 18px;border-radius:24px}
+.echo-mode header .tool-menu summary{color:var(--accent);background:var(--tint);border-color:#754c40}
+.echo-mode .menu button,.echo-mode .menu a,.echo-mode .m-btn,.echo-mode .server-select{
+  min-height:48px;font-size:16px
+}
+.echo-mode .echo-pill-btn,.echo-mode .echo-close-btn{min-height:54px;min-width:54px;font-size:17px}
+.echo-mode .echo-close-btn{font-size:23px}
+.echo-mode .echo-ch-title{font-size:21px}
+.echo-mode .echo-center-action{gap:32px}
+.echo-mode .echo-btn-circle{width:74px;height:74px}
+.echo-mode .main-play{width:88px;height:88px}
+.echo-mode .key-btn,.echo-mode .unlock-btn,.echo-mode .totp-input{height:50px}
+.echo-mode .lock-form{padding-block:24px}
+.echo-mode .toast{font-size:16px}
+.echo-mode button,.echo-mode summary{touch-action:manipulation}
+@media(min-width:740px){
+  .echo-mode header{display:flex;min-height:68px;gap:18px;padding:0 18px}
+  .echo-mode .regions{gap:20px}
+  .echo-mode .region-tab{height:100%;font-size:17px;min-width:55px;justify-content:center}
+  .echo-mode .search,.echo-mode .action,.echo-mode .tool-menu summary{height:48px;font-size:16px}
+  .echo-mode #searchBox,.echo-mode h1 .ch-label{font-size:16px}
+  .echo-mode .action.square{width:48px}
+  .echo-mode .tools{gap:8px}
+  .echo-mode .switcher{height:50px}
+  .echo-mode .switcher button{width:50px;height:44px}
+  .echo-mode .pg-btn{height:48px;width:48px}
+  .echo-mode .pg-info{font-size:16px}
+  .echo-mode .content{padding:8px 18px 24px}
+  .echo-mode .section-header{margin-bottom:14px}
+  .echo-mode .grid:not(.list){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .echo-mode .grid.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .echo-mode .grid:not(.list) .card-logo{height:clamp(90px,16vh,140px)}
+  .echo-mode .list .card-logo{height:66px;width:96px}
+  .echo-mode .grid:not(.list) .card-info{padding:12px 16px}
+  .echo-mode .card-name{font-size:18px}
+  .echo-mode .card-meta{font-size:14px}
+  .echo-mode .play{height:38px;width:38px}
+  .echo-mode .icon{width:22px;height:22px}
+  .echo-mode .play .icon{width:18px;height:18px}
+}
+@media(min-width:740px) and (max-width:1030px){
+  .echo-mode header{gap:12px;padding:0 14px}
+  .echo-mode .wordmark,.echo-mode .tools .primary{font-size:0;gap:0}
+  .echo-mode .tools .primary{width:48px;padding:0}
+  .echo-mode .regions{gap:14px}
+  .echo-mode .grid:not(.list){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:740px) and (max-height:570px){
+  .echo-mode .lock-overlay{padding:8px}
+  .echo-mode .lock-form{padding:12px 26px}
+  .echo-mode .key-btn,.echo-mode .unlock-btn,.echo-mode .totp-input{height:44px}
+  .echo-mode .lock-title{font-size:22px;margin-bottom:8px}
+  .echo-mode .keypad,.echo-mode .pin-heading{margin-bottom:8px}
+  .echo-mode .unlock-btn{margin-top:10px}
+}
+
 </style>
 </head>
 <body>
@@ -514,7 +571,7 @@ body.echo-mode .player-panel{display:none}
     <details class="tool-menu">
       <summary class="action square" title="Display settings" aria-label="Display settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 18h11m4 0h3M8 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM16 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4Z"/></svg></summary>
       <div class="menu">
-        <button id="echoModeBtn" aria-pressed="false" onclick="toggleEchoMode()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v14H3zM9 21h6"/></svg>Echo Show mode</button>
+        <button id="echoModeBtn" aria-pressed="false" onclick="toggleEchoMode()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v14H3zM9 21h6"/></svg>Echo Show 8</button>
         <button onclick="openEchoGuide()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-9v.3"/></svg>Echo Show setup</button>
       </div>
     </details>
@@ -601,8 +658,6 @@ body.echo-mode .player-panel{display:none}
 <div class="echo-theater" id="echoTheater">
   <video id="echoVid" playsinline></video>
 
-  <button class="echo-unmute-btn" id="echoUnmuteBtn" onclick="unmuteEchoAudio()">🔊 Tap to Unmute</button>
-
   <div class="echo-controls-overlay" id="echoControls">
     <div class="echo-top-bar">
       <div class="echo-channel-badge">
@@ -613,23 +668,20 @@ body.echo-mode .player-panel{display:none}
         </div>
       </div>
       <select class="server-select" id="echoServer" aria-label="Playback server" onchange="changeServer(this.selectedIndex)" hidden></select>
-      <button class="echo-close-btn" onclick="closeTheaterMode()" title="Exit TV Mode">✕</button>
+      <button class="echo-close-btn" onclick="closeTheaterMode()" aria-label="Close player" title="Close player">✕</button>
     </div>
 
+    <button type="button" id="echoPrompt" class="echo-prompt" hidden></button>
     <div class="echo-center-action">
-      <button class="echo-btn-circle" onclick="prevCh()" title="Previous Channel">⏮</button>
+      <button class="echo-btn-circle" onclick="prevCh()" aria-label="Previous channel" title="Previous channel">⏮</button>
       <button class="echo-btn-circle main-play" id="echoPlayPauseBtn" onclick="togglePlayPause()">⏸</button>
-      <button class="echo-btn-circle" onclick="nextCh()" title="Next Channel">⏭</button>
+      <button class="echo-btn-circle" onclick="nextCh()" aria-label="Next channel" title="Next channel">⏭</button>
     </div>
 
     <div class="echo-bottom-bar">
-      <div class="echo-quick-nav">
-        <button class="echo-pill-btn" onclick="prevCh()">Previous Channel</button>
-        <button class="echo-pill-btn" onclick="nextCh()">Next Channel ▶</button>
-      </div>
       <div style="display:flex;gap:10px;align-items:center">
-        <button class="echo-pill-btn" id="theaterMuteBtn" onclick="toggleMute()">🔊 Sound</button>
-        <button class="echo-pill-btn" onclick="toggleTrueFullscreen()">⛶ Fullscreen</button>
+        <button class="echo-pill-btn" id="theaterMuteBtn" onclick="toggleMute()">Mute</button>
+        <button class="echo-pill-btn" id="echoFullscreen" onclick="toggleTrueFullscreen()">Fullscreen</button>
       </div>
     </div>
   </div>
@@ -638,13 +690,13 @@ body.echo-mode .player-panel{display:none}
 <!-- ECHO SHOW SETUP GUIDE MODAL -->
 <div class="modal-bg hidden" id="echoGuideModal" role="dialog" aria-modal="true" aria-label="Echo Show setup" onclick="closeEchoGuide(event)">
   <div class="modal">
-    <h2>Echo Show setup</h2>
-    <p>Open the Silk browser on your Echo Show and enter this address.</p>
+    <h2>Set up Echo Show 8</h2>
+    <p>Say “Alexa, open Silk” on your Echo Show 8, then open this link.</p>
     <div class="echo-code-box">
       <span id="guideUrl"></span>
       <button class="m-btn" onclick="copyLanUrl()">Copy</button>
     </div>
-    <p style="margin-top:16px">Choose Echo Show mode in display settings to use larger controls and full-screen playback.</p>
+    <p style="margin-top:16px">This link turns on larger touch controls and theater playback. To switch back, turn off <strong>Echo Show 8</strong> in Display settings.</p>
     <div class="m-actions">
       <button class="m-btn primary" onclick="closeEchoGuideDirect()">Done</button>
     </div>
@@ -758,6 +810,7 @@ let importIdBase = importedChannels.reduce((max, ch) => Math.max(max, (Number(ch
 let isEchoMode = false;
 let isTheaterActive = false;
 let overlayTimer = null;
+let streamRequestCounter = 0;
 let wakeLock = null;
 
 function selectSportzx(region) {
@@ -1211,7 +1264,10 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
       return;
     }
 
-    const inst = new Hls({ ...HLS_CONFIG, enableWorker:false });
+    const displayOptions = isEchoMode && isTheater
+      ? { capLevelToPlayerSize:true, backBufferLength:10, maxBufferLength:15, maxMaxBufferLength:30 }
+      : {};
+    const inst = new Hls({ ...HLS_CONFIG, ...displayOptions, enableWorker:false });
     setActiveInstance(inst);
     inst.loadSource(playUrl);
     inst.attachMedia(vid);
@@ -1285,7 +1341,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     });
   };
 
-  const requestId = vid.dataset.streamRequestId = String(Number(vid.dataset.streamRequestId || 0) + 1);
+  const requestId = vid.dataset.streamRequestId = String(++streamRequestCounter);
   vid.onplaying = () => {
     if (vid.dataset.streamRequestId !== requestId || currentChannel?.id !== ch.id) return;
     currentChannel.playing = true;
@@ -1344,7 +1400,7 @@ function playChInTheater(id, serverIndex = 0) {
 
   document.getElementById("echoTitle").textContent = ch.name;
   const cats = getRegionCats();
-  document.getElementById("echoMeta").textContent = `${[ch.country, ch.lang].filter(Boolean).join(" • ")} · ${(cats.find(c => c.id === ch.cat) || {}).label || ch.cat}`;
+  document.getElementById("echoMeta").textContent = [ch.country, ch.lang, cats.find(c => c.id === ch.cat)?.label || ch.cat].filter(Boolean).join(" · ");
   const elogo = document.getElementById("echoLogo");
   if (ch.logo) { elogo.src = ch.logo; elogo.style.display = "block"; } else elogo.style.display = "none";
 
@@ -1353,15 +1409,9 @@ function playChInTheater(id, serverIndex = 0) {
   vid.onerror = null;
   vid.removeAttribute("src");
 
-  showTheaterOverlay();
-  resetOverlayTimer();
-
-  const handleAutoplayFailure = () => {
-    vid.muted = true;
-    vid.play().then(() => {
-      document.getElementById("echoUnmuteBtn").style.display = "block";
-    }).catch(e => console.log("Play failed", e));
-  };
+  showTheaterPrompt("", null);
+  syncTheaterControls();
+  document.getElementById("echoFullscreen").hidden = !(theater.requestFullscreen || theater.webkitRequestFullscreen);
 
   attachHlsStream({
     ch,
@@ -1369,11 +1419,12 @@ function playChInTheater(id, serverIndex = 0) {
     vid,
     isTheater: true,
     onParsed: () => {
-      vid.play().catch(handleAutoplayFailure);
+      startTheaterVideo(vid);
       requestWake();
     },
     onFatalUI: (title, desc) => {
-      showToast(`${title}: ${desc}`);
+      showTheaterPrompt("Retry stream", retry);
+      showToast(title + " · " + desc);
     }
   });
 
@@ -1389,6 +1440,10 @@ function openTheaterMode() {
 
 function closeTheaterMode() {
   const theater = document.getElementById("echoTheater");
+  clearTimeout(overlayTimer);
+  if (document.fullscreenElement === theater || document.webkitFullscreenElement === theater) {
+    toggleTrueFullscreen();
+  }
   theater.classList.remove("active");
   isTheaterActive = false;
   const vid = document.getElementById("echoVid");
@@ -1398,47 +1453,82 @@ function closeTheaterMode() {
   vid.pause();
   vid.removeAttribute("src");
   if (echoHls) { echoHls.destroy(); echoHls = null; }
-  document.getElementById("echoUnmuteBtn").style.display = "none";
+  vid.load();
+  showTheaterPrompt("", null);
   currentChannel = null;
   renderGrid(currentFiltered);
   releaseWake();
 }
 
-function unmuteEchoAudio() {
+function showTheaterPrompt(message, action) {
+  const prompt = document.getElementById("echoPrompt");
+  prompt.hidden = !message;
+  prompt.textContent = message;
+  prompt.onclick = action;
+  resetOverlayTimer();
+}
+
+async function startTheaterVideo(vid) {
+  const request = vid.dataset.streamRequestId;
+  const current = () => isTheaterActive && vid.dataset.streamRequestId === request;
+  try {
+    await vid.play();
+  } catch (error) {
+    if (!current() || error.name === "AbortError") return;
+    if (error.name === "NotAllowedError" && !vid.muted) {
+      vid.muted = true;
+      try {
+        await vid.play();
+        if (current()) showTheaterPrompt("Tap for sound", toggleMute);
+        return;
+      } catch {
+        if (!current()) return;
+        vid.muted = false;
+      }
+    }
+    if (current()) showTheaterPrompt("Tap to play", togglePlayPause);
+  }
+}
+
+function syncTheaterControls() {
+  if (!isTheaterActive) return;
   const vid = document.getElementById("echoVid");
-  vid.muted = false;
-  document.getElementById("echoUnmuteBtn").style.display = "none";
-  showToast("🔊 Audio Unmuted");
+  const play = document.getElementById("echoPlayPauseBtn");
+  play.textContent = vid.paused ? "▶" : "⏸";
+  play.setAttribute("aria-label", vid.paused ? "Play" : "Pause");
+  document.getElementById("theaterMuteBtn").textContent = vid.muted ? "Unmute" : "Mute";
+  resetOverlayTimer();
+}
+for (const event of ["playing", "pause", "volumechange"]) {
+  document.getElementById("echoVid").addEventListener(event, syncTheaterControls);
 }
 
 function toggleMute() {
-  const vid = isTheaterActive ? document.getElementById("echoVid") : document.getElementById("vid");
+  const vid = document.getElementById(isTheaterActive ? "echoVid" : "vid");
   vid.muted = !vid.muted;
-  document.getElementById("theaterMuteBtn").textContent = vid.muted ? "🔇 Muted" : "🔊 Sound";
-  showToast(vid.muted ? "Muted" : "Unmuted");
-  resetOverlayTimer();
+  if (isTheaterActive && !vid.paused) showTheaterPrompt("", null);
 }
 
 function togglePlayPause() {
-  const vid = isTheaterActive ? document.getElementById("echoVid") : document.getElementById("vid");
-  const btn = document.getElementById("echoPlayPauseBtn");
+  const vid = document.getElementById(isTheaterActive ? "echoVid" : "vid");
   if (vid.paused) {
-    vid.play();
-    btn.textContent = "⏸";
-  } else {
-    vid.pause();
-    btn.textContent = "▶";
-  }
-  resetOverlayTimer();
+    if (isTheaterActive) {
+      showTheaterPrompt("", null);
+      startTheaterVideo(vid);
+    } else vid.play().catch(() => showToast("Use the video controls to play"));
+  } else vid.pause();
 }
 
-function toggleTrueFullscreen() {
-  const theater = document.getElementById("echoTheater");
-  if (!document.fullscreenElement) {
-    if (theater.requestFullscreen) theater.requestFullscreen();
-    else if (theater.webkitRequestFullscreen) theater.webkitRequestFullscreen();
-  } else {
-    if (document.exitFullscreen) document.exitFullscreen();
+async function toggleTrueFullscreen() {
+  const target = document.getElementById(isTheaterActive ? "echoTheater" : "vid");
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      await (target.requestFullscreen || target.webkitRequestFullscreen).call(target);
+    }
+  } catch {
+    showToast("Fullscreen is unavailable in this browser");
   }
   resetOverlayTimer();
 }
@@ -1447,32 +1537,46 @@ function showTheaterOverlay() {
   document.getElementById("echoControls").classList.remove("autohide");
 }
 function hideTheaterOverlay() {
-  if (isTheaterActive) document.getElementById("echoControls").classList.add("autohide");
+  if (isTheaterActive && !document.getElementById("echoVid").paused && document.getElementById("echoPrompt").hidden) {
+    document.getElementById("echoControls").classList.add("autohide");
+  }
 }
 function resetOverlayTimer() {
-  showTheaterOverlay();
   clearTimeout(overlayTimer);
-  overlayTimer = setTimeout(hideTheaterOverlay, 3800);
+  if (!isTheaterActive) return;
+  showTheaterOverlay();
+  overlayTimer = setTimeout(hideTheaterOverlay, isEchoMode ? 5200 : 3800);
 }
 
-document.getElementById("echoTheater").addEventListener("pointerdown", e => {
-  if (e.target.closest("button,select") || e.target.closest(".echo-channel-badge")) return;
-  const ctrls = document.getElementById("echoControls");
-  if (ctrls.classList.contains("autohide")) {
-    showTheaterOverlay();
-    resetOverlayTimer();
-  } else {
-    hideTheaterOverlay();
-  }
+document.getElementById("echoTheater").addEventListener("click", e => {
+  if (e.target.closest("button,select,.echo-channel-badge")) return;
+  if (document.getElementById("echoControls").classList.contains("autohide")) resetOverlayTimer();
+  else hideTheaterOverlay();
 });
 
+// An explicit setup link takes priority over the saved preference on this device.
+const echoPreference = "tv-guide.echo-show-8";
+function setEchoMode(enabled) {
+  isEchoMode = enabled;
+  document.body.classList.toggle("echo-mode", enabled);
+  document.getElementById("echoModeBtn").setAttribute("aria-pressed", String(enabled));
+  try { localStorage.setItem(echoPreference, enabled ? "on" : "off"); } catch {}
+}
 function toggleEchoMode() {
-  isEchoMode = !isEchoMode;
-  document.body.classList.toggle("echo-mode", isEchoMode);
-  document.getElementById("echoModeBtn").setAttribute("aria-pressed", String(isEchoMode));
-  showToast(isEchoMode ? "Echo Show mode enabled" : "Echo Show mode off");
-  renderSidebar();
-  renderGrid(getFiltered());
+  setEchoMode(!isEchoMode);
+  const url = new URL(location.href);
+  if (url.searchParams.has("echo")) {
+    url.searchParams.delete("echo");
+    history.replaceState(history.state, "", url);
+  }
+  showToast(isEchoMode ? "Echo Show 8 mode on" : "Echo Show 8 mode off");
+  if (isEchoMode && currentChannel && !isTheaterActive) openTheaterMode();
+}
+function restoreDisplayMode() {
+  const requested = new URLSearchParams(location.search).get("echo");
+  let saved = false;
+  try { saved = localStorage.getItem(echoPreference) === "on"; } catch {}
+  setEchoMode(requested === "1" || (requested !== "0" && saved));
 }
 
 async function requestWake() {
@@ -1488,14 +1592,16 @@ function releaseWake() {
 }
 
 function openEchoGuide() {
-  document.getElementById("guideUrl").textContent = location.protocol === "file:"
-    ? "https://tv-guide-2rm.pages.dev/" : location.origin + location.pathname;
+  const base = location.protocol === "file:" ? "https://tv-guide-2rm.pages.dev/" : location.origin + location.pathname;
+  document.getElementById("guideUrl").textContent = base + "?echo=1";
   document.getElementById("echoGuideModal").classList.remove("hidden");
 }
 function closeEchoGuide(e) { if (e.target === document.getElementById("echoGuideModal")) closeEchoGuideDirect(); }
 function closeEchoGuideDirect() { document.getElementById("echoGuideModal").classList.add("hidden"); }
 function copyLanUrl() {
-  navigator.clipboard.writeText(document.getElementById("guideUrl").textContent).then(() => showToast("Address copied"));
+  const link = document.getElementById("guideUrl").textContent;
+  if (!navigator.clipboard) return showToast("Select the address to copy it");
+  navigator.clipboard.writeText(link).then(() => showToast("Address copied")).catch(() => showToast("Select the address to copy it"));
 }
 
 function setDot(id, s) {
@@ -1696,12 +1802,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-// Auto-detect Silk browser or Amazon device and activate Echo Mode automatically
-if (/Silk|AFT|Kindle|Echo/i.test(navigator.userAgent) || (window.innerWidth <= 1280 && window.innerHeight <= 800 && 'ontouchstart' in window)) {
-  toggleEchoMode();
-}
-
-// ── INIT ──
+restoreDisplayMode();
 
 // ── TWO-FACTOR AUTHENTICATION (2FA) LOGIC ──
 const AUTH_2FA_PARAMS = {
