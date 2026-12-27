@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Universal TV Guide | India &amp; Global Live TV</title>
-<script src="vendor/hls.min.js"></script>
-<script src="channels_data.js?v=8"></script>
-<script src="sportzx_proxy.js"></script>
+<script src="vendor/hls.min.js?v=1.6.19"></script>
+<script src="channels_data.js?v=9"></script>
+<script src="sportzx_proxy.js?v=2"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -908,7 +908,7 @@ function renderSidebar() {
 }
 
 function matchesChannel(ch, q) {
-  return !q || [ch.name,ch.lang,ch.via,ch.openSourceName,ch.country,ch.group]
+  return !q || [ch.name,ch.lang,ch.via,ch.openSourceName,ch.country,ch.group,...(ch.aliases || [])]
     .some(value => value && String(value).toLowerCase().includes(q));
 }
 function getFiltered() {
@@ -1107,13 +1107,13 @@ function shouldProxyInitially(ch, rawUrl) {
   return false;
 }
 
-function buildPlaybackUrl(ch, rawUrl, forceProxy = false) {
+function buildPlaybackUrl(ch, rawUrl, forceProxy = false, proxyBase = null) {
   if (!rawUrl || isProxyUrl(rawUrl)) return rawUrl;
   if (forceProxy || shouldProxyInitially(ch, rawUrl)) {
     const params = new URLSearchParams({ url: rawUrl });
     if (ch?.ua) params.set("ua", cleanUaString(ch.ua));
     if (ch?.referer) params.set("ref", ch.referer);
-    return streamProxyBase() + "?" + params;
+    return (proxyBase || streamProxyBase()) + "?" + params;
   }
   return rawUrl;
 }
@@ -1159,6 +1159,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
   const order = sources.map((_, i) => (serverIndex + i) % sources.length);
   let candidateIdx = 0;
   let usedProxy = false;
+  let playbackProxy = null;
   let netRetries = 0;
   let mediaRetries = 0;
 
@@ -1189,8 +1190,8 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     const rawUrl = source.url;
     currentChannel = { ...ch, ...source, serverIndex: index, playing:false };
     syncServer(currentChannel, index, isTheater);
-    usedProxy = usedProxy || isProxyUrl(rawUrl) || shouldProxyInitially(source, rawUrl);
-    if (usedProxy && !SPORTZX_PROXY.current() && !isProxyUrl(rawUrl)) {
+    usedProxy = !!playbackProxy || usedProxy || isProxyUrl(rawUrl) || shouldProxyInitially(source, rawUrl);
+    if (usedProxy && !playbackProxy && !SPORTZX_PROXY.current() && !isProxyUrl(rawUrl)) {
       SPORTZX_PROXY.detect().then(base => {
         if (vid.dataset.streamRequestId !== requestId) return;
         if (base) { loadCurrent(); return; }
@@ -1200,7 +1201,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
       });
       return;
     }
-    const playUrl = buildPlaybackUrl(source, rawUrl, usedProxy);
+    const playUrl = buildPlaybackUrl(source, rawUrl, usedProxy, playbackProxy);
     vid.onerror = null;
     if (!window.Hls?.isSupported()) {
       if (vid.canPlayType("application/vnd.apple.mpegurl")) {
@@ -1228,7 +1229,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
 
     inst.on(Hls.Events.ERROR, (e, d) => {
       if (inst !== (isTheater ? echoHls : hls)) return;
-      console.warn((isTheater ? "Theater" : "Desktop") + " HLS Error:", d.type, d.details, d);
+      console.warn((isTheater ? "Theater" : "Desktop") + " HLS Error:", d.type, d.details);
       if (!d.fatal) return;
 
       if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
@@ -1251,7 +1252,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         const code = (d.response && d.response.code) || (d.context && d.context.xhr && d.context.xhr.status) || 0;
         if (!usedProxy) {
           usedProxy = true;
-          console.log(`Direct stream failed (${code || d.details}), retrying via proxy:`, rawUrl);
+          console.log(`Direct stream failed (${code || d.details}), retrying via proxy`);
           loadCurrent();
           return;
         }
@@ -1297,8 +1298,24 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     currentChannel.playing = true;
     setDot(ch.id, "live");
   };
-  SPORTZX_PROXY.detect();
-  loadCurrent();
+  // The Pages proxy rejects IP-literal origins. Keep this route local to the
+  // selected channel so a later selection still uses the regular proxy.
+  if (ch.localProxy) {
+    SPORTZX_PROXY.localPlayback().then(base => {
+      if (vid.dataset.streamRequestId !== requestId || currentChannel?.id !== ch.id) return;
+      if (!base) {
+        onFatalUI("Local TV Guide needed",
+          "On your Mac, open tools/start-tv-guide.command and play this channel in the local guide.", ch.url);
+        setDot(ch.id, "error");
+        return;
+      }
+      playbackProxy = base;
+      loadCurrent();
+    });
+  } else {
+    SPORTZX_PROXY.detect();
+    loadCurrent();
+  }
 }
 
 // ── DESKTOP PLAYER ──

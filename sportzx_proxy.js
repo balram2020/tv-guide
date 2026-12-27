@@ -19,7 +19,7 @@ const SPORTZX_PROXY = (() => {
     return [...new Set(choices.map(value => value.endsWith('/') ? value : value + '/'))];
   }
 
-  async function healthy(base) {
+  async function healthy(base, allowLegacy = true) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), base === local ? 1200 : 3200);
     try {
@@ -27,7 +27,7 @@ const SPORTZX_PROXY = (() => {
       const response = await fetch(base + '?health=1', options);
       if (response.ok && (await response.text()).trim() === 'TV_GUIDE_PROXY_OK') return true;
       // Older deployments only implement the URL endpoint.
-      if (response.status === 400 || response.status === 404) {
+      if (allowLegacy && (response.status === 400 || response.status === 404)) {
         const legacy = await fetch(base + '?url=https%3A%2F%2Fexample.com%2F', options);
         return legacy.ok && (await legacy.text()).includes('Example Domain');
       }
@@ -35,6 +35,22 @@ const SPORTZX_PROXY = (() => {
       // Network, CORS or timeout. Direct HTTPS playback is still possible.
     } finally { clearTimeout(timer); }
     return false;
+  }
+
+  // Only probe the helper after the user selects a local-only feed. Require
+  // its health marker before handing a stream to a loopback server.
+  async function localPlayback() {
+    const choices = new Set();
+    if (onLoopback) choices.add(location.origin + '/proxy/');
+    try {
+      const custom = localStorage.getItem('jio_proxy_url');
+      if (custom && /^https?:\/\//i.test(custom)) choices.add(custom.endsWith('/') ? custom : custom + '/');
+    } catch {}
+    choices.add(local);
+    for (const base of choices) {
+      if (await healthy(base, false)) return base;
+    }
+    return null;
   }
 
   async function detect() {
@@ -57,5 +73,5 @@ const SPORTZX_PROXY = (() => {
     try { return await pending; } finally { pending = null; }
   }
   function reset() { retryAfter = 0; selected = null; message = 'Checking playback routes…'; }
-  return { detect, reset, current: () => selected, status: () => message };
+  return { detect, localPlayback, reset, current: () => selected, status: () => message };
 })();

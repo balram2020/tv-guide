@@ -82,3 +82,38 @@ test('restoring a saved archive source does not recreate a channel card', () => 
   }
   assert.equal(context.INDIA_CHANNELS[0].servers, undefined);
 });
+
+test('India sports uses one searchable Sony 3 card and a local route for Khel', () => {
+  const match = html.slice(html.indexOf('function matchesChannel('), html.indexOf('function getFiltered('));
+  const matchesChannel = runInNewContext(match + '\nmatchesChannel');
+  const sports = india.filter(c => c.cat === 'sports');
+  for (const query of ['sony sports 3', 'sony sports ten 3', 'sony ten 3']) {
+    assert.deepEqual(Array.from(sports.filter(c => matchesChannel(c, query)), c => c.id), [665]);
+  }
+  assert.ok(sports.find(c => c.name === 'Star Sports Khel')?.localProxy);
+});
+
+test('the local playback route requires a guide health response and stays channel-specific', async () => {
+  const script = load('sportzx_proxy.js');
+  const calls = [];
+  let ready = false;
+  const proxy = runInNewContext(script + '\nSPORTZX_PROXY', {
+    location: new URL('https://guide.example/'),
+    localStorage: {getItem: () => null},
+    AbortController, setTimeout, clearTimeout,
+    fetch: async (url, options) => {
+      calls.push(url);
+      assert.equal(options.credentials, 'omit');
+      const ok = ready || url.startsWith('https://guide.example/');
+      return {ok, status:ok ? 200 : 404, text:async () => 'TV_GUIDE_PROXY_OK'};
+    }
+  });
+  assert.equal(await proxy.detect(), 'https://guide.example/proxy/');
+  assert.equal(calls.length, 1);
+  assert.equal(await proxy.localPlayback(), null);
+  assert.equal(calls.length, 2);
+  ready = true;
+  assert.equal(await proxy.localPlayback(), 'http://127.0.0.1:8765/proxy/');
+  assert.equal(proxy.current(), 'https://guide.example/proxy/');
+  assert.ok(calls.every(u => u.endsWith('?health=1')));
+});

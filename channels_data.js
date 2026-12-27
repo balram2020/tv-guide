@@ -901,6 +901,18 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
+    "id": 88,
+    "name": "Bhagyam TV",
+    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/aanadhamtvtamil.png",
+    "cat": "devotional",
+    "lang": "",
+    "group": "Religious",
+    "emoji": "🙏",
+    "region": "in",
+    "url": "https://ott.bhagyam.net/hls/bhagyamweb/index-1409148900-now.m3u8",
+    "ua": ""
+  },
+  {
     "id": 5,
     "name": "7X Music",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/7X_Music.png",
@@ -6798,6 +6810,23 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
+    "id": 665,
+    "name": "Sony Sports Ten 3 Hindi HD",
+    "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0025TCMR.png?lock=720x540",
+    "cat": "sports",
+    "lang": "Hindi",
+    "group": "Sports",
+    "emoji": "⚽",
+    "region": "in",
+    "url": "http://cdn.pishow.tv/live/338/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "aliases": [
+      "Sony Sports 3 HD",
+      "Sony Ten 3",
+      "Sony Sports Ten 3 HD"
+    ]
+  },
+  {
     "id": 657,
     "name": "Soham TV",
     "logo": "https://i.imgur.com/cpedJ0L.png",
@@ -8870,6 +8899,19 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
+    "id": 700009,
+    "name": "Anmol TV",
+    "logo": "",
+    "cat": "entertainment",
+    "lang": "",
+    "group": "Entertainment",
+    "emoji": "🎭",
+    "region": "in",
+    "url": "http://103.175.73.12:8080/live/256/256_0.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+    "proxy": true
+  },
+  {
     "id": 700010,
     "name": "Aradana TV",
     "logo": "https://dtil.tmsimg.com/assets/s142649_ld_h9_aa.png?lock=720x540",
@@ -9262,6 +9304,18 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
+    "id": 700074,
+    "name": "STV Haryana News",
+    "logo": "https://i.imgur.com/TJRZo9e.png",
+    "cat": "news",
+    "lang": "",
+    "group": "News",
+    "emoji": "📰",
+    "region": "in",
+    "url": "http://103.175.73.12:8080/live/607/607_0.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+  },
+  {
     "id": 700075,
     "name": "Thanthi One",
     "logo": "https://dtil.tmsimg.com/assets/s158791_ld_h15_aa.png?lock=720x540",
@@ -9416,6 +9470,18 @@ const INDIA_CHANNELS = [
     "ua": "",
     "emoji": "🎬",
     "region": "in"
+  },
+  {
+    "id": 700097,
+    "name": "Citi Channel Online",
+    "logo": "https://tataprime.wordpress.com/wp-content/uploads/2024/04/20240404_2325294121001855085015262.png?utm_source=chatgpt.com",
+    "cat": "entertainment",
+    "lang": "",
+    "group": "Entertainment",
+    "emoji": "🎬",
+    "region": "in",
+    "url": "http://cloud.logichost.in:1935/live/citi/playlist.m3u8",
+    "ua": ""
   },
   {
     "id": 700098,
@@ -9793,7 +9859,11 @@ const INDIA_CHANNELS = [
     "url": "http://103.175.73.12:8080/live/151/151_0.m3u8",
     "ua": "",
     "emoji": "🏏",
-    "region": "in"
+    "region": "in",
+    "localProxy": true,
+    "aliases": [
+      "Star Sports Khel Hindi"
+    ]
   },
   {
     "id": 700137,
@@ -9942,6 +10012,34 @@ const INDIA_CHANNELS = [
     "openSourceName": "VZY",
     "via": "OpenStream",
     "tvgId": "SaiLeela.in@SD"
+  },
+  {
+    "name": "Anmol Cinema",
+    "logo": "https://dtil.tmsimg.com/assets/GNLZZGG00260YG8.png?lock=720x540",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 200011,
+    "url": "http://103.175.73.12:8080/live/271/271_0.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+    "proxy": true,
+    "region": "in"
+  },
+  {
+    "name": "Anmol Cinema 2",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_ANMOL_CINEMA_2/images/LOGO_HD/LOGO_HD_image.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 200012,
+    "url": "http://103.175.73.12:8080/live/257/257_0.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+    "proxy": true,
+    "region": "in"
   },
   {
     "name": "Aryan TV National",
@@ -13788,20 +13886,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30086,
-    "name": "Asianet Middle East",
-    "logo": "https://i.imgur.com/du9iZ0s.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "https://fta.ektv.in/live/697/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 31490,
     "name": "DC Council Hearing Room 120",
     "logo": "https://i.imgur.com/8fljC7g.png",
@@ -14055,20 +14139,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://reflect-communitytv.cablecast.tv/live-4/live/stream-2/live.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31210,
-    "name": "ATL 26",
-    "logo": "https://i.imgur.com/s4fqNMt.png",
-    "group": "Legislative",
-    "lang": "",
-    "country": "US",
-    "url": "https://securestream11.champds.com/LIVE/AtlantaGALIVE/AtlantaGALIVE.m3u8",
     "ua": "",
     "src": "us",
     "cat": "news",
@@ -23262,20 +23332,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31641,
-    "name": "Gillette Public Access Television Channel 189",
-    "logo": "https://yt3.googleusercontent.com/ytc/AGIKgqMoPQ32FU8R2lR71LXhYrC3tCHfjJEXcm6E9PEO=s176-c-k-c0x00ffffff-no-rj",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://securestream11.champds.com/LIVE/GilletteWYLIVE3/GilletteWYLIVE3.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
-  },
-  {
     "id": 30251,
     "name": "Disney Channel Latin America",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg",
@@ -28176,22 +28232,6 @@ const GLOBAL_CHANNELS = [
     "proxy": true
   },
   {
-    "id": 35575,
-    "name": "Caras TV",
-    "logo": "https://i.imgur.com/7dl4yQY.jpeg",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "country": "AR",
-    "url": "https://unlimited1-us.dps.live/carastv/carastv.smil/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "CarasTV.ar@SD"
-  },
-  {
     "id": 35593,
     "name": "Cartoonito Latin America Mexico",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png",
@@ -28465,22 +28505,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "CharapaTV.pe@SD"
-  },
-  {
-    "id": 35784,
-    "name": "Chiloe Red 25",
-    "logo": "https://i.imgur.com/3tqrImm.png",
-    "cat": "education",
-    "lang": "",
-    "group": "Culture",
-    "country": "CL",
-    "url": "https://v2.tustreaming.cl/chiloered/index.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "ChiloeRed25.cl@SD"
   },
   {
     "id": 35796,
@@ -29586,22 +29610,6 @@ const GLOBAL_CHANNELS = [
     "tvgId": "FILMBOXPlusOne.pl@Romania"
   },
   {
-    "id": 36803,
-    "name": "Finans Turk TV",
-    "logo": "https://i.ibb.co/wBwmB1T/iY0osc7.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "country": "TR",
-    "url": "https://yayin30.haber100.com/live/finansturk/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "FinansTurkTV.tr@SD"
-  },
-  {
     "id": 36808,
     "name": "Firstlight",
     "logo": "https://i.imgur.com/gtDROeT.png",
@@ -30588,22 +30596,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "ImpactTVManele.ro@SD"
-  },
-  {
-    "id": 37458,
-    "name": "Imperial TV",
-    "logo": "https://i.ibb.co/8XHSVWY/IMG-20210613-153444.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "BO",
-    "url": "https://tv.centaurychile.com/imperial/streams/EnCyCiwNLsqEQ2kv2852222720686498.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "ImperialTV.bo@SD"
   },
   {
     "id": 37482,
@@ -36028,22 +36020,6 @@ const GLOBAL_CHANNELS = [
     "tvgId": "SuaraSurabayaVisualRadio.id@Surabaya"
   },
   {
-    "id": 41145,
-    "name": "Sucremanta TV",
-    "logo": "https://i.imgur.com/noN0Yhe.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "BO",
-    "url": "https://183.giatvcdn.com/ssh101/ssh101/ok2026/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "SucremantaTV.bo@SD"
-  },
-  {
     "id": 41146,
     "name": "Sud1ere",
     "logo": "https://i.imgur.com/kBlGH1K.png",
@@ -37292,23 +37268,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "TVAlmassora.es@SD"
-  },
-  {
-    "id": 41999,
-    "name": "TV Brasil Oeste",
-    "logo": "https://i.imgur.com/noqGfuy.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "BR",
-    "url": "https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "TVBrasilOeste.br@SD",
-    "proxy": true
   },
   {
     "id": 42008,
@@ -52256,20 +52215,6 @@ const GLOBAL_CHANNELS = [
     "emoji": "📺",
     "id": 301296,
     "url": "https://livestream.telvue.com/yumaaz2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
-    "ua": "",
-    "region": "global"
-  },
-  {
-    "name": "Yuma77",
-    "logo": "https://i.imgur.com/KBriwwj.png",
-    "cat": "general",
-    "group": "General",
-    "country": "",
-    "lang": "",
-    "emoji": "📺",
-    "id": 301297,
-    "url": "https://securestream10.champds.com/LIVE/YumaCoAZLIVE/YumaCoAZLIVE.m3u8",
-    "proxy": true,
     "ua": "",
     "region": "global"
   },
