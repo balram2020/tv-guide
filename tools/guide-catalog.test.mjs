@@ -83,14 +83,17 @@ test('restoring a saved archive source does not recreate a channel card', () => 
   assert.equal(context.INDIA_CHANNELS[0].servers, undefined);
 });
 
-test('India sports uses one searchable Sony 3 card and a local route for Khel', () => {
+test('India sports uses one searchable Sony 3 card and remote-playable Khel', () => {
   const match = html.slice(html.indexOf('function matchesChannel('), html.indexOf('function getFiltered('));
   const matchesChannel = runInNewContext(match + '\nmatchesChannel');
   const sports = india.filter(c => c.cat === 'sports');
   for (const query of ['sony sports 3', 'sony sports ten 3', 'sony ten 3']) {
     assert.deepEqual(Array.from(sports.filter(c => matchesChannel(c, query)), c => c.id), [665]);
   }
-  assert.ok(sports.find(c => c.name === 'Star Sports Khel')?.localProxy);
+  const khel = sports.find(c => c.name === 'Star Sports Khel');
+  assert.ok(khel);
+  assert.ok(!khel.localProxy);
+  assert.ok(matchesChannel(khel, 'star sports khel hindi'));
 });
 
 test('the local playback route requires a guide health response and stays channel-specific', async () => {

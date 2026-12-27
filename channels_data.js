@@ -9860,7 +9860,6 @@ const INDIA_CHANNELS = [
     "ua": "",
     "emoji": "🏏",
     "region": "in",
-    "localProxy": true,
     "aliases": [
       "Star Sports Khel Hindi"
     ]

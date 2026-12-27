@@ -18,7 +18,26 @@ const BLOCKED_FORWARD_HEADERS = new Set([
 const JIO_UA = 'plaYtv/7.1.8 (Linux;Android 13) ExoPlayerLib/1.3.1';
 const DEFAULT_BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const MAX_PLAYLIST_BYTES = 2 * 1024 * 1024;
+const MAX_HEADER_BYTES = 64 * 1024;
 const URI_TAG_RE = /^#EXT-X-(?:KEY|MAP|MEDIA|I-FRAME-STREAM-INF|SESSION-KEY|SESSION-DATA|PART|PRELOAD-HINT|RENDITION-REPORT):/i;
+let cachedSocketConnect;
+
+async function getCloudflareConnect() {
+  if (cachedSocketConnect !== undefined) return cachedSocketConnect;
+  try {
+    const mod = await import('cloudflare:sockets');
+    cachedSocketConnect = typeof mod?.connect === 'function' ? mod.connect : null;
+  } catch {
+    cachedSocketConnect = null;
+  }
+  return cachedSocketConnect;
+}
+
+function isIpv4Literal(host) {
+  const parts = host.split('.');
+  if (parts.length !== 4) return false;
+  return parts.every(p => /^\d{1,3}$/.test(p) && Number(p) <= 255);
+}
 
 function jsonError(payload, status, corsHeaders) {
   return new Response(JSON.stringify(payload), {
@@ -38,11 +57,14 @@ function isForbiddenHost(rawHost) {
     host === '::' ||
     host === '::1' ||
     host === '169.254.169.254' ||
+    host.startsWith('0.') ||
     host.startsWith('127.') ||
     host.startsWith('10.') ||
     host.startsWith('192.168.') ||
     host.startsWith('169.254.') ||
+    /^100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host) ||
     /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+    /^(?:22[4-9]|2[3-5]\d)\./.test(host) ||
     /^f[cd][0-9a-f]{2}:/i.test(host) ||
     /^fe[89ab][0-9a-f]:/i.test(host) ||
     host.startsWith('::ffff:')
@@ -53,7 +75,225 @@ function isForbiddenHost(rawHost) {
 }
 
 function sanitizeHeaderValue(val) {
-  return (val || '').replace(/[\r\n]+/g, '').trim();
+  return (val || '').replace(/[\r\n\0]+/g, '').trim();
+}
+
+function concatBytes(a, b) {
+  if (!a.byteLength) return b;
+  if (!b.byteLength) return a;
+  const out = new Uint8Array(a.byteLength + b.byteLength);
+  out.set(a, 0);
+  out.set(b, a.byteLength);
+  return out;
+}
+
+function findHeaderEnd(buf) {
+  for (let i = 0; i + 3 < buf.byteLength; i++) {
+    if (buf[i] === 13 && buf[i + 1] === 10 && buf[i + 2] === 13 && buf[i + 3] === 10) {
+      return [i, 4];
+    }
+  }
+  for (let i = 0; i + 1 < buf.byteLength; i++) {
+    if (buf[i] === 10 && buf[i + 1] === 10) return [i, 2];
+  }
+  return null;
+}
+
+function findCrlf(buf, start = 0) {
+  for (let i = start; i + 1 < buf.byteLength; i++) {
+    if (buf[i] === 13 && buf[i + 1] === 10) return i;
+  }
+  return -1;
+}
+
+function parseHttpHead(headText) {
+  const lines = headText.split(/\r?\n/);
+  const statusLine = lines.shift() || '';
+  const match = /^HTTP\/\d(?:\.\d)?\s+(\d{3})(?:\s+(.*))?$/i.exec(statusLine);
+  if (!match) throw new Error('Invalid HTTP status line from origin');
+  const headers = new Headers();
+  for (const line of lines) {
+    const colon = line.indexOf(':');
+    if (colon <= 0) continue;
+    const name = line.slice(0, colon).trim();
+    const value = line.slice(colon + 1).trim();
+    if (/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(name)) {
+      try { headers.append(name, value); } catch {}
+    }
+  }
+  return { status: Number(match[1]), statusText: (match[2] || '').trim(), headers };
+}
+
+function buildSocketBodyStream(reader, initial, { chunked, contentLength, closeSocket }) {
+  let buf = initial;
+  let remaining = contentLength;
+  let chunkNeed = null;
+  let skipChunkCrlf = 0;
+  let finished = false;
+  const finish = () => {
+    finished = true;
+    closeSocket();
+  };
+  return new ReadableStream({
+    async pull(controller) {
+      try {
+        while (!finished) {
+          if (chunked) {
+            if (skipChunkCrlf > 0) {
+              if (buf.byteLength < skipChunkCrlf) {
+                const { done, value } = await reader.read();
+                if (done || !value) { finish(); controller.close(); return; }
+                buf = concatBytes(buf, value);
+                continue;
+              }
+              buf = buf.subarray(skipChunkCrlf);
+              skipChunkCrlf = 0;
+            }
+            if (chunkNeed === null) {
+              const eol = findCrlf(buf);
+              if (eol === -1) {
+                if (buf.byteLength > 4096) throw new Error('Malformed HTTP chunk header');
+                const { done, value } = await reader.read();
+                if (done || !value) { finish(); controller.close(); return; }
+                buf = concatBytes(buf, value);
+                continue;
+              }
+              const sizeStr = new TextDecoder().decode(buf.subarray(0, eol)).split(';')[0].trim();
+              const parsed = parseInt(sizeStr, 16);
+              if (!Number.isFinite(parsed) || parsed < 0) throw new Error('Invalid chunk size');
+              buf = buf.subarray(eol + 2);
+              if (parsed === 0) { finish(); controller.close(); return; }
+              chunkNeed = parsed;
+            }
+            if (buf.byteLength > 0) {
+              const take = Math.min(chunkNeed, buf.byteLength);
+              controller.enqueue(buf.slice(0, take));
+              buf = buf.subarray(take);
+              chunkNeed -= take;
+              if (chunkNeed === 0) {
+                chunkNeed = null;
+                skipChunkCrlf = 2;
+              }
+              return;
+            }
+          } else {
+            if (remaining === 0) { finish(); controller.close(); return; }
+            if (buf.byteLength > 0) {
+              const take = remaining === null ? buf.byteLength : Math.min(remaining, buf.byteLength);
+              controller.enqueue(buf.slice(0, take));
+              buf = buf.subarray(take);
+              if (remaining !== null) {
+                remaining -= take;
+                if (remaining === 0) { finish(); controller.close(); return; }
+              }
+              return;
+            }
+          }
+          const { done, value } = await reader.read();
+          if (done || !value) { finish(); controller.close(); return; }
+          buf = concatBytes(buf, value);
+        }
+      } catch (err) {
+        finish();
+        controller.error(err);
+      }
+    },
+    cancel(reason) {
+      finished = true;
+      closeSocket();
+      return reader.cancel(reason).catch(() => {});
+    },
+  });
+}
+
+export async function fetchHttpOverSocket(targetUrl, { method = 'GET', headers = new Headers() } = {}, connectFn, redirectsLeft = 4) {
+  let currentUrl = targetUrl;
+  for (let hop = 0; hop <= redirectsLeft; hop++) {
+    const parsed = new URL(currentUrl);
+    if (parsed.protocol !== 'http:' || !isIpv4Literal(parsed.hostname)) {
+      return { upstream: await fetch(currentUrl, { method, headers, redirect: 'follow' }), finalUrl: currentUrl };
+    }
+    const hostLower = parsed.hostname.toLowerCase();
+    if (isForbiddenHost(hostLower)) {
+      throw new Error(`Forbidden target host: ${hostLower}`);
+    }
+    const port = parsed.port ? Number(parsed.port) : 80;
+    if (!Number.isInteger(port) || port < 1 || port > 65535 || port === 25) {
+      throw new Error(`Disallowed target port: ${port}`);
+    }
+
+    const socket = connectFn({ hostname: parsed.hostname, port });
+    const closeSocket = () => { try { Promise.resolve(socket.close()).catch(() => {}); } catch {} };
+    const writer = socket.writable.getWriter();
+    const reqMethod = method.toUpperCase() === 'HEAD' ? 'HEAD' : 'GET';
+    const pathAndQuery = (parsed.pathname || '/') + parsed.search;
+    const reqLines = [
+      `${reqMethod} ${pathAndQuery} HTTP/1.1`,
+      `Host: ${parsed.host}`,
+      'Connection: close',
+      'Accept-Encoding: identity',
+    ];
+    for (const [k, v] of headers.entries()) {
+      const lower = k.toLowerCase();
+      if (['host', 'connection', 'accept-encoding', 'content-length'].includes(lower)) continue;
+      if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(k)) continue;
+      reqLines.push(`${k}: ${sanitizeHeaderValue(v)}`);
+    }
+    reqLines.push('', '');
+    await writer.write(new TextEncoder().encode(reqLines.join('\r\n')));
+    try { writer.releaseLock(); } catch {}
+
+    const reader = socket.readable.getReader();
+    let buf = new Uint8Array(0);
+    let headerEnd = null;
+    while (!headerEnd) {
+      const { done, value } = await reader.read();
+      if (value) buf = concatBytes(buf, value);
+      headerEnd = findHeaderEnd(buf);
+      if (!headerEnd && buf.byteLength > MAX_HEADER_BYTES) {
+        closeSocket();
+        throw new Error('Upstream response headers too large');
+      }
+      if (!headerEnd && done) {
+        closeSocket();
+        throw new Error('Upstream closed before sending HTTP headers');
+      }
+    }
+
+    const [sepIdx, sepLen] = headerEnd;
+    const headText = new TextDecoder().decode(buf.subarray(0, sepIdx));
+    const initialBody = buf.subarray(sepIdx + sepLen);
+    const { status, statusText, headers: respHeaders } = parseHttpHead(headText);
+
+    if ([301, 302, 303, 307, 308].includes(status) && respHeaders.get('location') && hop < redirectsLeft) {
+      const nextUrl = new URL(respHeaders.get('location'), currentUrl).href;
+      closeSocket();
+      await reader.cancel().catch(() => {});
+      const nextParsed = new URL(nextUrl);
+      if (nextParsed.protocol !== 'http:' && nextParsed.protocol !== 'https:') {
+        throw new Error('Unsupported redirect protocol');
+      }
+      if (isForbiddenHost(nextParsed.hostname.toLowerCase())) {
+        throw new Error(`Forbidden redirect host: ${nextParsed.hostname}`);
+      }
+      currentUrl = nextUrl;
+      continue;
+    }
+
+    if (reqMethod === 'HEAD' || status === 204 || status === 304) {
+      closeSocket();
+      await reader.cancel().catch(() => {});
+      return { upstream: new Response(null, { status, statusText, headers: respHeaders }), finalUrl: currentUrl };
+    }
+
+    const te = (respHeaders.get('transfer-encoding') || '').toLowerCase();
+    const chunked = te.includes('chunked');
+    const clRaw = respHeaders.get('content-length');
+    const contentLength = !chunked && clRaw !== null && /^\d+$/.test(clRaw.trim()) ? Number(clRaw.trim()) : null;
+    const bodyStream = buildSocketBodyStream(reader, initialBody, { chunked, contentLength, closeSocket });
+    return { upstream: new Response(bodyStream, { status, statusText, headers: respHeaders }), finalUrl: currentUrl };
+  }
+  throw new Error('Too many redirects');
 }
 
 function extractTargetUrl(url) {
@@ -174,6 +414,9 @@ export async function handleProxyRequest(request) {
     'Access-Control-Expose-Headers': '*',
     'Access-Control-Max-Age': '86400',
   };
+  if (request.headers.get('Access-Control-Request-Private-Network') === 'true') {
+    corsHeaders['Access-Control-Allow-Private-Network'] = 'true';
+  }
 
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
@@ -341,15 +584,28 @@ export async function handleProxyRequest(request) {
   };
 
   let upstream;
+  let finalUrl = targetUrl;
   try {
-    upstream = await fetch(targetUrl, fwdInit);
+    // Cloudflare Workers fetch() rejects HTTP IP literals (error 1003); use
+    // cloudflare:sockets for public non-Cloudflare IPv4 HTTP endpoints when present.
+    const socketConnect =
+      parsedTarget.protocol === 'http:' &&
+      isIpv4Literal(targetHost) &&
+      (request.method === 'GET' || request.method === 'HEAD')
+        ? await getCloudflareConnect()
+        : null;
+    if (socketConnect) {
+      ({ upstream, finalUrl } = await fetchHttpOverSocket(targetUrl, fwdInit, socketConnect));
+    } else {
+      upstream = await fetch(targetUrl, fwdInit);
+      finalUrl = upstream.url || targetUrl;
+    }
   } catch (e) {
     const code = e.cause?.code;
     const detail = /^[A-Z0-9_]+$/.test(code || '') ? code : e.message;
     return jsonError({ error: 'Upstream fetch failed', detail }, 502, corsHeaders);
   }
 
-  const finalUrl = upstream.url || targetUrl;
   const finalPath = finalUrl.split('?')[0].toLowerCase();
   const upstreamType = (upstream.headers.get('content-type') || '').toLowerCase();
   const contentLength = Number(upstream.headers.get('content-length') || 0);
