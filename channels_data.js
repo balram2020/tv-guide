@@ -66,7 +66,7 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://cdn.pishow.tv/ott/live/1257/master.m3u8",
+    "url": "https://mumbai-edge.smartplaytv.in/7SMusic/index.m3u8",
     "ua": "",
     "emoji": "🎵",
     "region": "in"
@@ -93,7 +93,8 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/471/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 20,
@@ -180,28 +181,22 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 6,
-    "name": "9 Plus News",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/9plusnews.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://stream.ottlive.co.in/9plusnews/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
     "id": 38,
     "name": "ABP News",
     "logo": "https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540",
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8"
+      },
+      {
+        "url": "https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-472500/abpnews/master.m3u8"
+      }
+    ]
   },
   {
     "id": 32,
@@ -246,10 +241,16 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/218f9e64bdce42369500e93cff50572f/index.m3u8",
-    "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/218f9e64bdce42369500e93cff50572f/index.m3u8"
+      },
+      {
+        "url": "https://mumt05.tangotv.in/87NeALx2AASTHABHAJAN/index.m3u8"
+      }
+    ]
   },
   {
     "id": 27,
@@ -318,7 +319,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/647/master.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/1007/master.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -330,10 +331,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://stream.ottlive.co.in/anb/index.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://stream.ottlive.co.in/anb/index.m3u8"
+      },
+      {
+        "url": "https://server.livelegitpro.in:9899/anbnews/anbnews/index.m3u8"
+      }
+    ]
   },
   {
     "id": 44,
@@ -342,7 +349,7 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://fta.ektv.in/live/54/54_0.m3u8",
+    "url": "https://samitaorigin.tangotv.in/ALLTIMEMOVIES/SAMITAORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎥",
     "region": "in"
@@ -378,7 +385,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/641/master.m3u8",
+    "url": "https://mumt04.tangotv.in/m18aqlK4ABPSANJHA/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -429,30 +436,6 @@ const INDIA_CHANNELS = [
     "url": "https://live.legitpro.co.in/anandtv/index.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 12,
-    "name": "22Scope News",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/22Scope_News.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://thelegitpro.in/HDlive/22scope/index.fmp4.m3u8",
-    "ua": "",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 1,
-    "name": "4 SiDES TV",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/4sites.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://stream.ottlive.co.in/4sidestv/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
     "region": "in"
   },
   {
@@ -582,7 +565,7 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://amg00877-b4unew-amg00877c4-xiaomi-in-5473.playouts.now.amagi.tv/playlist.m3u8",
+    "url": "https://streams.tangotv.in/B4UKADAK/ORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎥",
     "region": "in"
@@ -606,7 +589,7 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://amg00877-b4unew-amg00877c2-xiaomi-in-5489.playouts.now.amagi.tv/playlist.m3u8",
+    "url": "https://streams.tangotv.in/B4UMOVIES/ORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎥",
     "region": "in"
@@ -618,10 +601,16 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://amg01281-9xmediapvtltd-9xtashan-samsungin-xz1sd.amagi.tv/playlist/amg01281-9xmediapvtltd-9xtashan-samsungin/playlist.m3u8",
-    "ua": "",
     "emoji": "🎵",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://amg01281-9xmediapvtltd-9xtashan-samsungin-xz1sd.amagi.tv/playlist/amg01281-9xmediapvtltd-9xtashan-samsungin/playlist.m3u8"
+      },
+      {
+        "url": "https://fta.ektv.in/live/157/master.m3u8"
+      }
+    ]
   },
   {
     "id": 50,
@@ -642,10 +631,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8"
+      },
+      {
+        "url": "https://8yzmq2gbdvax-hls-live.wmncdn.net/bansalnewstv1/live1.stream/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 54,
@@ -708,18 +703,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 52,
-    "name": "Anandpur Live",
-    "logo": "https://papaji.freetvindia.com/media/Anandpur_Live.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://mumt05.tangotv.in/87NeALx2ANANDPURLIVE/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
     "id": 96,
     "name": "Bharat Express",
     "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BHARAT_EXPRESS/images/LOGO_HD/image.png",
@@ -774,7 +757,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-791258/master.m3u8",
+    "url": "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/playlist.m3u8",
     "ua": "",
     "emoji": "📰",
     "region": "in"
@@ -798,7 +781,7 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://cc-t2mudtkmuz4wb.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t2mudtkmuz4wb/B4U_Bhojpuri/master.m3u8",
+    "url": "https://b4u-bhojpuri.cdn.runn.tv/master.m3u8",
     "ua": "",
     "emoji": "🎥",
     "region": "in"
@@ -810,10 +793,16 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8",
-    "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8"
+      },
+      {
+        "url": "https://vg-pitaaratvlive.akamaized.net/v1/vglive-sk-906482/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 105,
@@ -909,18 +898,6 @@ const INDIA_CHANNELS = [
     "url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 88,
-    "name": "Bhagyam TV",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/aanadhamtvtamil.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://ott.bhagyam.net/hls/bhagyamweb/index-1409148900-now.m3u8",
-    "ua": "",
-    "emoji": "🙏",
     "region": "in"
   },
   {
@@ -1062,7 +1039,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://mumt03.tangotv.in/Dsly5z3HBHARATSAMACHAR/index.m3u8",
+    "url": "https://idvd.multitvsolution.com/idvo/bharatsamachar.m3u8",
     "ua": "",
     "emoji": "📰",
     "region": "in"
@@ -1122,10 +1099,11 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8",
+    "url": "https://mumt03.tangotv.in/Dsly5z3H9XJALWA/index.m3u8",
     "ua": "",
     "emoji": "🎵",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 74,
@@ -1149,18 +1127,6 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/1453/master.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 95,
-    "name": "Bharat AtoZ",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Bharat_AtoZ.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://live.ekamraott.com/4tv/bharata2z/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
     "region": "in"
   },
   {
@@ -1230,10 +1196,16 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://cdn.pishow.tv/ott/live/32/master.m3u8",
-    "ua": "",
     "emoji": "📺",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://cdn.pishow.tv/ott/live/32/master.m3u8"
+      },
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/308556d9fd1246adb479ef012a39bbfe/index.m3u8"
+      }
+    ]
   },
   {
     "id": 151,
@@ -1374,10 +1346,16 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://cdn.pishow.tv/ott/live/1617/master.m3u8",
-    "ua": "",
     "emoji": "📺",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://cdn.pishow.tv/ott/live/1617/master.m3u8"
+      },
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e8c3741f8c154d3185831f4e31777fb2/index.m3u8"
+      }
+    ]
   },
   {
     "id": 115,
@@ -1398,7 +1376,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://cdn.pishow.tv/ott/live/16/master.m3u8",
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/8a59a828e80c49d0958925950cec0204/index.m3u8",
     "ua": "",
     "emoji": "📺",
     "region": "in"
@@ -1428,25 +1406,13 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 24,
-    "name": "Aastha",
-    "logo": "https://i.imgur.com/IqgrV92.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://aasthaott.akamaized.net/110923/smil:aasthatv.smil/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
     "id": 78,
     "name": "B4U Bhojpuri",
     "logo": "https://i.imgur.com/NwOQUDp.png",
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://cdnb4u.wiseplayout.com/B4U_Bhojpuri/master.m3u8",
+    "url": "https://streams.tangotv.in/B4UBHOJPURI/ORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎥",
     "region": "in"
@@ -1506,7 +1472,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/368/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/558fdb9aebb54bb5bbbf0ced03686148/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -1530,7 +1496,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/580/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/950fc69666474351bde0a32b9600c804/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -1554,7 +1520,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/367/master.m3u8",
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e5b9db1cc184406bb97159da2f120f91/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -1566,7 +1532,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/575/master.m3u8",
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/afd2e335b0ba40eb9bdf1096118c6ede/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -1602,7 +1568,7 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/680/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/c313674ffced4c9a90f1bba436df2b9b/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎬",
     "region": "in"
@@ -1650,10 +1616,16 @@ const INDIA_CHANNELS = [
     "cat": "sports",
     "lang": "",
     "group": "Sports",
-    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8",
-    "ua": "",
     "emoji": "⚽",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8"
+      },
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index_3.m3u8"
+      }
+    ]
   },
   {
     "id": 173,
@@ -1662,7 +1634,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "Culture;News",
-    "url": "https://fta.ektv.in/live/381/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/eea48c6b61074052a2fa8532ff795ff1/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -1710,10 +1682,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://mumbai-edge.smartplaytv.in/DDNews/index.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://mumbai-edge.smartplaytv.in/DDNews/index.m3u8"
+      },
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/0811cd8c37ca4c409d5385a6cd2fa18b/index.m3u8"
+      }
+    ]
   },
   {
     "id": 152,
@@ -1794,7 +1772,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/187/master.m3u8",
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/66dcc3ebe182447ba42837e746cf0c7c/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -1866,7 +1844,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/679/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/abf46b14847e45499f4a47f3a9afe93d/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -1902,7 +1880,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/678/master.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/21/master.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -1938,7 +1916,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/592/master.m3u8",
+    "url": "https://samitaorigin.tangotv.in/DNN/SAMITAORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -2034,7 +2012,7 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://fta.ektv.in/live/467/master.m3u8",
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3EPICBHOJPURI/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎥",
     "region": "in"
@@ -2250,10 +2228,16 @@ const INDIA_CHANNELS = [
     "cat": "lifestyle",
     "lang": "",
     "group": "Cooking;Lifestyle",
-    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/ffc601b3dc8d41c5b09115702538d75a/index.m3u8",
-    "ua": "",
     "emoji": "🌿",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/ffc601b3dc8d41c5b09115702538d75a/index.m3u8"
+      },
+      {
+        "url": "https://mumt03.tangotv.in/Dsly5z3HFOODFOOD/index.m3u8"
+      }
+    ]
   },
   {
     "id": 206,
@@ -2274,22 +2258,16 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://stream.ottlive.co.in/fatehtv/index.m3u8",
-    "ua": "",
     "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 139,
-    "name": "Colors Rishtey",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_RISHTEY/images/LOGO_HD/LOGO_HD_image.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "url": "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://stream.ottlive.co.in/fatehtv/index.m3u8"
+      },
+      {
+        "url": "https://ott.livelegitpro.in/fatehtv/fatehtv/index.m3u8"
+      }
+    ]
   },
   {
     "id": 238,
@@ -2298,7 +2276,7 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/188/master.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/10002/master.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎬",
     "region": "in"
@@ -2346,7 +2324,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/596/master.m3u8",
+    "url": "https://xlbor37ydvaj-hls-live.wmncdn.net/firstindianewstv1/live.stream/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -2382,7 +2360,7 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://cc-p1izg43bk7sj5.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-p1izg43bk7sj5/DIYC/PMSL/IN10/Nazara_IN_B/Nazara_IN_B.m3u8",
+    "url": "https://dt4psgz92awc5.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/naazara_tv/master.m3u8",
     "ua": "",
     "emoji": "🎬",
     "region": "in"
@@ -2397,18 +2375,6 @@ const INDIA_CHANNELS = [
     "url": "https://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/etnow/etnow_master.m3u8",
     "ua": "",
     "emoji": "💼",
-    "region": "in"
-  },
-  {
-    "id": 221,
-    "name": "Epic TV Digital",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_EPIC/images/LOGO_HD/image.png",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://cc-czbq30x55knit.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-czbq30x55knit/DIYC/PMSL/IN10/Epic_TV_IN_B/Epic_TV_IN_B.m3u8",
-    "ua": "",
-    "emoji": "🎬",
     "region": "in"
   },
   {
@@ -2442,7 +2408,7 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://amg00877-b4unew-amg00877c3-xiaomi-in-5474.playouts.now.amagi.tv/720p/index.m3u8",
+    "url": "https://streams.tangotv.in/B4UMUSIC/ORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎵",
     "region": "in"
@@ -2454,7 +2420,7 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://fta.ektv.in/live/584/master.m3u8",
+    "url": "https://samitaorigin.tangotv.in/GOLDMINESACTION/SAMITAORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎥",
     "region": "in"
@@ -2466,7 +2432,7 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://mcncdndigital.com/worldpunjabitv/index.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/987/master.m3u8",
     "ua": "",
     "emoji": "🎵",
     "region": "in"
@@ -2502,7 +2468,7 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://mcncdndigital.com/balleballetv/index.m3u8",
+    "url": "https://mcncdndigital.com/BalleBalleTV/livestream/playlist.m3u8",
     "ua": "",
     "emoji": "🎵",
     "region": "in"
@@ -2562,7 +2528,7 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://fta.ektv.in/live/704/master.m3u8",
+    "url": "https://mumt07.tangotv.in/zHjX9OFlGOODNESSTV/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🙏",
     "region": "in"
@@ -2862,22 +2828,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://ott.livelegitpro.in:9899/hnnnews/hnnnews/index.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 113,
-    "name": "CCV",
-    "logo": "https://i.imgur.com/4ss0KfA.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "url": "https://5a1178b42cc03.streamlock.net/8212/8212/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://ott.livelegitpro.in:9899/hnnnews/hnnnews/index.m3u8"
+      },
+      {
+        "url": "https://ott.livelegitpro.in:9899/hnnnews/hnnnews/tracks-v1/index.fmp4.m3u8"
+      }
+    ]
   },
   {
     "id": 264,
@@ -3150,7 +3110,7 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/700/master.m3u8",
+    "url": "https://samitaorigin.tangotv.in/JAIHIND/SAMITAORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎬",
     "region": "in"
@@ -3162,10 +3122,11 @@ const INDIA_CHANNELS = [
     "cat": "lifestyle",
     "lang": "",
     "group": "Lifestyle",
-    "url": "https://mumt01.tangotv.in/O5aw8Zn3FASHIONTV/index.m3u8",
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba93/tracks-v1a1/mono.m3u8",
     "ua": "",
     "emoji": "🌿",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 333,
@@ -3198,10 +3159,16 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://plus.gigabitcdn.net/live-stream/apna-punjab-H3sE/playlist.m3u8",
-    "ua": "",
     "emoji": "🎬",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://plus.gigabitcdn.net/live-stream/apna-punjab-H3sE/playlist.m3u8"
+      },
+      {
+        "url": "https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8"
+      }
+    ]
   },
   {
     "id": 285,
@@ -3222,10 +3189,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://vg-indiatv-waves.vgcdn.net/vglive-sk-394591/playlist.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://vg-indiatv-waves.vgcdn.net/vglive-sk-394591/playlist.m3u8"
+      },
+      {
+        "url": "https://pl-indiatvnews.akamaized.net/out/v1/db79179b608641ceaa5a4d0dd0dca8da/index.m3u8"
+      }
+    ]
   },
   {
     "id": 345,
@@ -3366,10 +3339,16 @@ const INDIA_CHANNELS = [
     "cat": "lifestyle",
     "lang": "",
     "group": "Lifestyle",
-    "url": "https://amg00861-terninternation-lifestyle-samsungau-kdlyy.amagi.tv/playlist/amg00861-terninternation-lifestyle-samsungau/playlist.m3u8",
-    "ua": "",
     "emoji": "🌿",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://amg00861-terninternation-lifestyle-samsungau-kdlyy.amagi.tv/playlist/amg00861-terninternation-lifestyle-samsungau/playlist.m3u8"
+      },
+      {
+        "url": "https://lifestyle-rakuten.amagi.tv/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 336,
@@ -3378,7 +3357,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/100/100_0.m3u8",
+    "url": "https://mumt07.tangotv.in/zHjX9OFlKNEWSINDIA/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -3468,18 +3447,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 346,
-    "name": "Kalika TV",
-    "logo": "https://i.imgur.com/XWXFoJA.png",
-    "cat": "music",
-    "lang": "",
-    "group": "Music",
-    "url": "http://server.applelive.in/kalikatv/kalikatv.m3u8",
-    "ua": "",
-    "emoji": "🎵",
-    "region": "in"
-  },
-  {
     "id": 358,
     "name": "Khabar Fast",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Khabar_Fast.png",
@@ -3540,18 +3507,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 353,
-    "name": "KBC News",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/kbcnews.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://stream.ottlive.co.in/kbcnews/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
     "id": 372,
     "name": "Madha TV",
     "logo": "https://dtil.tmsimg.com/assets/s143287_ld_h15_aa.png?lock=720x540",
@@ -3561,18 +3516,6 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/1265/master.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 324,
-    "name": "Jalsha Movies",
-    "logo": "https://i.imgur.com/25eWjX2.png",
-    "cat": "movies",
-    "lang": "",
-    "group": "Movies",
-    "url": "https://box.bbaria.net:8083/Jalsha_Movie/tracks-v1a1/mono.m3u8",
-    "ua": "",
-    "emoji": "🎥",
     "region": "in"
   },
   {
@@ -3609,18 +3552,6 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/1521/master.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 366,
-    "name": "Laxmi TV Gujarati",
-    "logo": "https://i.imgur.com/8wLfkl9.jpg",
-    "cat": "movies",
-    "lang": "",
-    "group": "Movies",
-    "url": "http://27.124.71.27/Sun_Bangla/index.m3u8",
-    "ua": "",
-    "emoji": "🎥",
     "region": "in"
   },
   {
@@ -3717,7 +3648,8 @@ const INDIA_CHANNELS = [
     "url": "https://mumbai-edge.smartplaytv.in/MahaNews/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 341,
@@ -3765,7 +3697,8 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.ottlive.co.in/kolkatatv/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 356,
@@ -3894,7 +3827,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/690/master.m3u8",
+    "url": "https://amg17783-amg17783c1-amgplt0173.playout.now3.amagi.tv/playlist/amg17783-amg17783c1-amgplt0173/playlist.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -3906,8 +3839,8 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://livestream.jswk.online/ind24/live/index.m3u8",
-    "ua": "",
+    "url": "https://fta.ektv.in/live/98/98_0.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
   },
@@ -4017,7 +3950,8 @@ const INDIA_CHANNELS = [
     "url": "https://highmedia.livebox.co.in/HIGHNEWShls/LIVE.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 382,
@@ -4086,7 +4020,7 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/245/master.m3u8",
+    "url": "https://mmtv-vglivessai.akamaized.net/v1/master/673630b269b766886555eebfddd4f27f3de3ab50/f8a0827f-030f-4a0d-b7e5-338996c09a5b/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎬",
     "region": "in"
@@ -4296,18 +4230,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 426,
-    "name": "Namma Bangalore",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Namma_Bangalore.png",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://stream.ottlive.co.in/nammatv/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
     "id": 203,
     "name": "Divya Bhajan",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/DivyaBhajan.png",
@@ -4326,7 +4248,7 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://fta.ektv.in/live/158/master.m3u8",
+    "url": "https://streams.tangotv.in/MUSICINDIA/ORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎵",
     "region": "in"
@@ -4389,7 +4311,8 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/1498/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 417,
@@ -4410,10 +4333,11 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://ktismaservers.in:3412/live/joytvlive.m3u8",
+    "url": "https://mumbai-edge.smartplaytv.in/JoyTV/index.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 415,
@@ -4458,10 +4382,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8"
+      },
+      {
+        "url": "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/index.m3u8"
+      }
+    ]
   },
   {
     "id": 448,
@@ -4494,10 +4424,11 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/681/master.m3u8",
+    "url": "https://mumt05.tangotv.in/87NeALx2NENEWS/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 450,
@@ -4530,7 +4461,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/102/102_0.m3u8",
+    "url": "https://d1msejlow1t3l4.cloudfront.net/fta/news1india/playlist.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
     "region": "in"
@@ -4578,7 +4509,7 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://mumt01.tangotv.in/O5aw8Zn3NANAKSARLIVE/index.m3u8",
+    "url": "https://samitaorigin.tangotv.in/NANAKSARLIVE/SAMITAORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🙏",
     "region": "in"
@@ -4626,11 +4557,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8",
-    "mirrors": ["https://ndtvindiaelemarchana.akamaized.net/hls/live/2003679/ndtvindia/master.m3u8"],
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8"
+      },
+      {
+        "url": "https://ndtvindiaelemarchana.akamaized.net/hls/live/2003679/ndtvindia/master.m3u8"
+      }
+    ]
   },
   {
     "id": 455,
@@ -4795,10 +4731,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/playlist/amg01448-samsungin-news18bangla-samsungin/playlist.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/playlist/amg01448-samsungin-news18bangla-samsungin/playlist.m3u8"
+      },
+      {
+        "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Bangla_NW18_MOB/output01/index.m3u8"
+      }
+    ]
   },
   {
     "id": 464,
@@ -4807,10 +4749,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://stream.ottlive.co.in/news24/index.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://stream.ottlive.co.in/news24/index.m3u8"
+      },
+      {
+        "url": "https://drk6xq0vhn.gpcdn.net/hls/channel_24_720/index.m3u8"
+      }
+    ]
   },
   {
     "id": 487,
@@ -4903,10 +4851,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8"
+      },
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6cd2f649739a45ca9de1daf81cc7d0f2/index.m3u8"
+      }
+    ]
   },
   {
     "id": 433,
@@ -4964,18 +4918,6 @@ const INDIA_CHANNELS = [
     "lang": "",
     "group": "News",
     "url": "https://mumt01.tangotv.in/O5aw8Zn3NEWSLIVE24X7/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 469,
-    "name": "News Hour",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/channel/b83af98cdfd7d995b46178788a835bff.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://mumt07.tangotv.in/zHjX9OFlNEWSHOUR/index.m3u8",
     "ua": "",
     "emoji": "📰",
     "region": "in"
@@ -5059,7 +5001,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://mumbai-edge.smartplaytv.in/NTVTelugu/index.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/383/master.m3u8",
     "ua": "",
     "emoji": "📰",
     "region": "in"
@@ -5113,18 +5055,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 513,
-    "name": "Parvasi TV",
-    "logo": "https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/channel/logos/ajzsbi.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:pravasi.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
-    "ua": "",
-    "emoji": "📺",
-    "region": "in"
-  },
-  {
     "id": 480,
     "name": "News State Maharashtra Goa",
     "logo": "https://i.imgur.com/Wl8WMq1.jpg",
@@ -5170,7 +5100,8 @@ const INDIA_CHANNELS = [
     "url": "https://asia.mslivestream.net/mslive/bfba54c5c96a6359e2da0ca35f4998af.sdp/playlist.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 498,
@@ -5275,7 +5206,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://live.newsnation81.com/newsnation81/newsnation81/index.m3u8",
+    "url": "https://newsnation18.akamaized.net/newsnation18/master.m3u8",
     "ua": "",
     "emoji": "📰",
     "region": "in"
@@ -5301,18 +5232,6 @@ const INDIA_CHANNELS = [
     "group": "Religious",
     "url": "https://fta.ektv.in/live/167/master.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 362,
-    "name": "Knock Bhakti",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/KnockBhakti.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://knocktv2.wiseplayout.com/Knock_Bhakti_EST/master.m3u8",
-    "ua": "",
     "emoji": "🙏",
     "region": "in"
   },
@@ -5347,10 +5266,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://cdn.pishow.tv/ott/live/247/master.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://cdn.pishow.tv/ott/live/247/master.m3u8"
+      },
+      {
+        "url": "https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 504,
@@ -5371,7 +5296,7 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://fta.ektv.in/live/170/master.m3u8",
+    "url": "https://samitaorigin.tangotv.in/PEACEOFMIND/SAMITAORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🙏",
     "region": "in"
@@ -5401,18 +5326,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 467,
-    "name": "News Capital Market",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/NewsCapitalMarket.png",
-    "cat": "business",
-    "lang": "",
-    "group": "Business",
-    "url": "https://newscapital.com/hls/stream.m3u8?token=Nc360PermanentSecureKey987",
-    "ua": "",
-    "emoji": "💼",
-    "region": "in"
-  },
-  {
     "id": 537,
     "name": "Pratidin Time",
     "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PRATIDIN_TIME/images/LOGO_HD/image.png",
@@ -5422,7 +5335,8 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/1437/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 523,
@@ -5671,7 +5585,7 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://fta.ektv.in/live/240/master.m3u8",
+    "url": "https://mumt04.tangotv.in/m18aqlK4PUBLICMUSIC/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎵",
     "region": "in"
@@ -5683,10 +5597,11 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://fta.ektv.in/live/239/master.m3u8",
+    "url": "https://mumt04.tangotv.in/m18aqlK4PUBLICMOVIES/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎥",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 500,
@@ -5698,7 +5613,8 @@ const INDIA_CHANNELS = [
     "url": "https://galaxyott.live/hls/ntv.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 558,
@@ -5866,7 +5782,8 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/1213/master.m3u8",
     "ua": "",
     "emoji": "🎵",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 540,
@@ -5875,7 +5792,7 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://stream.ottlive.co.in/primenews/index.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/1027/master.m3u8",
     "ua": "",
     "emoji": "📰",
     "region": "in"
@@ -5947,10 +5864,17 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "Undefined",
-    "url": "https://fta.ektv.in/live/306/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://fta.ektv.in/live/306/master.m3u8",
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      },
+      {
+        "url": "https://6n3yorwpy9ok-hls-live.5centscdn.com/raftaarmedia/243bd1ce0387f18005abfc43b001646a.sdp/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 541,
@@ -5962,18 +5886,6 @@ const INDIA_CHANNELS = [
     "url": "https://prudentmcdn.rixcast.com/prudentm.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 556,
-    "name": "Punjabi Beats HD",
-    "logo": "https://i.imgur.com/1Za9gNQ.jpg",
-    "cat": "music",
-    "lang": "",
-    "group": "Music",
-    "url": "https://mumt01.tangotv.in/O5aw8Zn3STVHARYANANEWS/index.m3u8",
-    "ua": "",
-    "emoji": "🎵",
     "region": "in"
   },
   {
@@ -6013,18 +5925,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 402,
-    "name": "MediBizTV",
-    "logo": "https://www.medibiztv.com/assets/logo-E76jcvP9.png",
-    "cat": "education",
-    "lang": "",
-    "group": "Education;News;Science",
-    "url": "https://43wrzjnpqoxe-hls-live.wmncdn.net/marinebiztvlive/marinebiztvlive/playlist.m3u8",
-    "ua": "",
-    "emoji": "📚",
-    "region": "in"
-  },
-  {
     "id": 563,
     "name": "Puthuyugam TV",
     "logo": "https://dtil.tmsimg.com/assets/s143693_ld_h15_aa.png?lock=720x540",
@@ -6034,18 +5934,6 @@ const INDIA_CHANNELS = [
     "url": "https://mumt04.tangotv.in/m18aqlK4PUTHUYUGAMTV/index.m3u8",
     "ua": "",
     "emoji": "📺",
-    "region": "in"
-  },
-  {
-    "id": 579,
-    "name": "Raj Pariwar",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Raj_Pariwar.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://livestream.rajtvnet.in/hlslive/Admin/px08241089/live/Raj_Pariwar/master_1.m3u8",
-    "ua": "",
-    "emoji": "📰",
     "region": "in"
   },
   {
@@ -6115,7 +6003,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "Undefined",
-    "url": "https://fta.ektv.in/live/709/master.m3u8",
+    "url": "https://streams.tangotv.in/RENGONI/ORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -6169,18 +6057,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 596,
-    "name": "Saang",
-    "logo": "https://papaji.freetvindia.com/media/Saang_TV.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://samitaorigin.tangotv.in/SAANGTV/SAMITAORIGIN/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
     "id": 538,
     "name": "Pravasi Channel",
     "logo": "https://i.imgur.com/1dHarb7.png",
@@ -6199,7 +6075,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "Undefined",
-    "url": "https://fta.ektv.in/live/650/master.m3u8",
+    "url": "https://streams.tangotv.in/SAAMTV/ORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -6343,10 +6219,11 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/589/master.m3u8",
+    "url": "https://mumt05.tangotv.in/87NeALx2VERTENTSAMACHARPLUS/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 622,
@@ -6391,10 +6268,11 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://fta.ektv.in/live/349/master.m3u8",
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3SANGEETBHOJPURI/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎵",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 625,
@@ -6403,10 +6281,17 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Culture;Religious",
-    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/bc57af15b4df4200af5fa4c1d6ab0a72/index.m3u8",
-    "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/bc57af15b4df4200af5fa4c1d6ab0a72/index.m3u8"
+      },
+      {
+        "url": "https://d26idhjf0y1p2g.cloudfront.net/out/v1/cd66dd25b9774cb29943bab54bbf3e2f/index.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 628,
@@ -6427,10 +6312,16 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "Undefined",
-    "url": "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8",
-    "ua": "",
     "emoji": "📺",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8"
+      },
+      {
+        "url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
+      }
+    ]
   },
   {
     "id": 600,
@@ -6478,18 +6369,6 @@ const INDIA_CHANNELS = [
     "url": "https://d1hyhsds9hb4o2.cloudfront.net/master.m3u8",
     "ua": "",
     "emoji": "📺",
-    "region": "in"
-  },
-  {
-    "id": 626,
-    "name": "Sanskar Web TV",
-    "logo": "https://i.imgur.com/mu2B6hw.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://deatfcv3xdvi3.cloudfront.net/out/v1/7a43dd2f64e34ec28da1b4bd6923251a/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
     "region": "in"
   },
   {
@@ -6577,18 +6456,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 631,
-    "name": "Satsang Web TV",
-    "logo": "https://i.imgur.com/40kNu1w.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://d1ji7e9jbzm5g8.cloudfront.net/out/v1/769f22f64d80442889306b9c4abea63c/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
     "id": 621,
     "name": "Sansad TV 1",
     "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SANSAD_TV_SYMHYP_1_HD/images/LOGO_HD/LOGO_HD_image.png",
@@ -6619,7 +6486,7 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "http://sanatan.valamtv.in/hls/shree/bhattji.m3u8",
+    "url": "https://sanatan.valamtv.in/hls/shree/bhattji.m3u8",
     "ua": "",
     "emoji": "🙏",
     "region": "in"
@@ -6643,10 +6510,16 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://cdn.pishow.tv/ott/live/457/master.m3u8",
-    "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://cdn.pishow.tv/ott/live/457/master.m3u8"
+      },
+      {
+        "url": "https://6284rn2xr7xv-hls-live.wmncdn.net/shubhsandeshtv1/live123.stream/index.m3u8"
+      }
+    ]
   },
   {
     "id": 647,
@@ -6757,30 +6630,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 633,
-    "name": "Shaheedan Shahib",
-    "logo": "https://papaji.freetvindia.com/media/channels/Shaheed_Baba_Deep_Singh.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://mumt03.tangotv.in/Dsly5z3HSHAHEEDBABADEEPSINGH/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 651,
-    "name": "Sindh TV (India)",
-    "logo": "https://papaji.freetvindia.com/media/Sindth_TV.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://samitaorigin.tangotv.in/SINDHTV/SAMITAORIGIN/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
     "id": 483,
     "name": "News State UP & UK",
     "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS_STATE_UP_UK/images/LOGO_HD/image.png",
@@ -6826,18 +6675,6 @@ const INDIA_CHANNELS = [
     "url": "https://samitaorigin.tangotv.in/SONERICINEMA/SAMITAORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎥",
-    "region": "in"
-  },
-  {
-    "id": 655,
-    "name": "SITI 24x7",
-    "logo": "https://yt3.googleusercontent.com/cSsxzVa-2j7DQ7ZLaRSS5oV4RVtkfiwIZoccMKSyitWXf5g1UyYcwavRI2rr-9JaBO52e_6T=s176-c-k-c0x00ffffff-no-rj-mo",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://www.schannels.in/SITI24X7_1/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
     "region": "in"
   },
   {
@@ -6958,18 +6795,6 @@ const INDIA_CHANNELS = [
     "url": "http://cdn12.henico.net:8080/live/sadatv/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 665,
-    "name": "Sony Sports Ten 3 Hindi",
-    "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0025TCMR.png?lock=720x540",
-    "cat": "sports",
-    "lang": "",
-    "group": "Sports",
-    "url": "https://r2.amml.in/sony-ten-3-hd/live.m3u8",
-    "ua": "",
-    "emoji": "⚽",
     "region": "in"
   },
   {
@@ -7294,7 +7119,8 @@ const INDIA_CHANNELS = [
     "url": "https://livestream.unlimitedcdn.com/sanjhatv/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 663,
@@ -7328,7 +7154,7 @@ const INDIA_CHANNELS = [
     "cat": "sports",
     "lang": "English",
     "group": "Cricket",
-    "url": "https://i.mjh.nz/SamsungTVPlus/IN1300001NN.m3u8",
+    "url": "https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/manifest.m3u8",
     "ua": "",
     "emoji": "🏏",
     "region": "in",
@@ -7479,18 +7305,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 696,
-    "name": "Sun Gemini",
-    "logo": "https://sund-images.sunnxt.com/194396/300x300_SunGemini_194396_22c18c1e-7eb9-4855-9c4e-12e109911559.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "url": "http://ptuf.ridsys.in/riptv/live/GEMINI_TV/index.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "in"
-  },
-  {
     "id": 715,
     "name": "Tamilan TV",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Tamilan_Television.png",
@@ -7499,18 +7313,6 @@ const INDIA_CHANNELS = [
     "group": "Undefined",
     "url": "https://mumt04.tangotv.in/m18aqlK4TAMILANTELEVISION/index.m3u8",
     "ua": "",
-    "emoji": "📺",
-    "region": "in"
-  },
-  {
-    "id": 729,
-    "name": "The Q India",
-    "logo": "https://dtil.tmsimg.com/assets/s144002_ld_h15_aa.png?lock=720x540",
-    "cat": "general",
-    "lang": "",
-    "group": "Undefined",
-    "url": "http://103.175.73.12:8080/live/25/25_0.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
   },
@@ -7569,10 +7371,17 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "",
     "group": "Movies",
-    "url": "https://mumbai-edge.smartplaytv.in/TheMovieClub/index.m3u8",
-    "ua": "",
     "emoji": "🎥",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://mumbai-edge.smartplaytv.in/TheMovieClub/index.m3u8"
+      },
+      {
+        "url": "https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-mp2ar4ca425xo.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 730,
@@ -7617,10 +7426,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a5ee7c4e7a2a4b15a22a3bcf523b9776/index.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a5ee7c4e7a2a4b15a22a3bcf523b9776/index.m3u8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/TimesNowNavbharat.m3u8"
+      }
+    ]
   },
   {
     "id": 740,
@@ -7656,7 +7471,8 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.pishow.tv/ott/live/387/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 738,
@@ -7911,18 +7727,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 759,
-    "name": "TV 100 (India)",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/TV_100.png",
-    "cat": "general",
-    "lang": "",
-    "group": "Undefined",
-    "url": "https://fta.ektv.in/live/310/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "emoji": "📺",
-    "region": "in"
-  },
-  {
     "id": 762,
     "name": "U Bangla",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/U_Bangla.png",
@@ -7935,28 +7739,22 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 741,
-    "name": "Travelxp 4K HDR",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png",
-    "cat": "lifestyle",
-    "lang": "",
-    "group": "Travel",
-    "url": "https://deltatesttatasky.akamaized.net/out/i/968284.m3u8",
-    "ua": "",
-    "emoji": "🌿",
-    "region": "in"
-  },
-  {
     "id": 774,
     "name": "Vedic",
     "logo": "https://dtil.tmsimg.com/assets/s144069_ld_h15_aa.png?lock=720x540",
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/5812b1a12b62482f83c38f9c8d34cb5a/index.m3u8",
-    "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/5812b1a12b62482f83c38f9c8d34cb5a/index.m3u8"
+      },
+      {
+        "url": "https://aasthaott.akamaized.net/110923/smil:vedic.smil/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 687,
@@ -7965,10 +7763,21 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8",
-    "ua": "",
     "emoji": "🎵",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8"
+      },
+      {
+        "url": "https://stream.ads.ottera.tv/cl/240211cn4j7g65sur7fq378vpg/1920x1080_5711200_3_f.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://jmp2.uk/stvp-CAAJ3400003T7",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 584,
@@ -8025,7 +7834,7 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/228/master.m3u8",
+    "url": "https://mumt04.tangotv.in/m18aqlK4VASANTHTV/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🎬",
     "region": "in"
@@ -8091,18 +7900,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 776,
-    "name": "Vendhar TV",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Vendhar_TV.png",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/223/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
     "id": 749,
     "name": "TV9 Bangla",
     "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TV9_BANGLA/images/LOGO_HD/image.png",
@@ -8124,7 +7921,8 @@ const INDIA_CHANNELS = [
     "url": "https://mumt03.tangotv.in/Dsly5z3HVALAMDAIRO/index.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 783,
@@ -8187,30 +7985,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 792,
-    "name": "WOW Kidz",
-    "logo": "https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/channel/logos/mjvezt.png",
-    "cat": "kids",
-    "lang": "",
-    "group": "Animation;Kids",
-    "url": "https://yuppparoriglin.akamaized.net/181224/smil:wowkidzhindi.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
-    "ua": "",
-    "emoji": "🧸",
-    "region": "in"
-  },
-  {
-    "id": 793,
-    "name": "WOW Kidz Tamil",
-    "logo": "https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/channel/logos/mjvezt.png",
-    "cat": "kids",
-    "lang": "",
-    "group": "Animation;Kids",
-    "url": "https://yuppparoriglin.akamaized.net/181224/smil:wowkidztam.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
-    "ua": "",
-    "emoji": "🧸",
-    "region": "in"
-  },
-  {
     "id": 787,
     "name": "Vyas Channel",
     "logo": "https://www.yupptv.com/seo_img/UGC_GEC_big.jpg",
@@ -8220,18 +7994,6 @@ const INDIA_CHANNELS = [
     "url": "https://playhls.media.nic.in/hls/live/vyas/vyas.m3u8",
     "ua": "",
     "emoji": "📚",
-    "region": "in"
-  },
-  {
-    "id": 794,
-    "name": "WOW Kidz Telugu",
-    "logo": "https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/channel/logos/mjvezt.png",
-    "cat": "kids",
-    "lang": "",
-    "group": "Animation;Kids",
-    "url": "https://yuppparoriglin.akamaized.net/181224/smil:wowkidztelgu.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
-    "ua": "",
-    "emoji": "🧸",
     "region": "in"
   },
   {
@@ -8280,7 +8042,8 @@ const INDIA_CHANNELS = [
     "url": "https://mumt07.tangotv.in/zHjX9OFlVISSATV/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 815,
@@ -8316,18 +8079,6 @@ const INDIA_CHANNELS = [
     "url": "https://live.cmr24.fm/TVI/HD/chunks.m3u8",
     "ua": "",
     "emoji": "📺",
-    "region": "in"
-  },
-  {
-    "id": 797,
-    "name": "Zainabia Channel",
-    "logo": "",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://zainabia.livebox.co.in/ZainabiaChannelhls/channel.m3u8",
-    "ua": "",
-    "emoji": "🙏",
     "region": "in"
   },
   {
@@ -8505,10 +8256,17 @@ const INDIA_CHANNELS = [
     "cat": "business",
     "lang": "",
     "group": "Business",
-    "url": "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zee_business/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/af1b3fa3-f56d-4741-9c63-78409a798988/main.m3u8",
-    "ua": "",
     "emoji": "💼",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zee_business/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/af1b3fa3-f56d-4741-9c63-78409a798988/main.m3u8"
+      },
+      {
+        "url": "https://dwby15d04agvq.cloudfront.net/index_5.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 827,
@@ -8589,10 +8347,16 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8",
-    "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "servers": [
+      {
+        "url": "https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8"
+      },
+      {
+        "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9hinjzgtpe/liveabr/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 777,
@@ -8715,18 +8479,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 773,
-    "name": "VCV",
-    "logo": "https://i.imgur.com/KbU36xI.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "url": "https://5a1178b42cc03.streamlock.net/8210/8210/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "in"
-  },
-  {
     "id": 761,
     "name": "TV Punjab",
     "logo": "https://en.tvpunjab.com/storage/2022/03/logo-2022.png",
@@ -8736,7 +8488,8 @@ const INDIA_CHANNELS = [
     "url": "https://932y483pdjv8-hls-live.5centscdn.com/stream/deb10bae362f810630ec3abedcae5894.sdp/playlist.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 832,
@@ -8823,18 +8576,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 642,
-    "name": "Shiksha TV",
-    "logo": "https://play-lh.googleusercontent.com/1ibQhkMCsnXaI9LOiZH-Iyw8rM8CMVJEZAlbFphWuZApSPIp-eZsjltDlN6rqJzIonQ",
-    "cat": "education",
-    "lang": "",
-    "group": "Culture;Education",
-    "url": "http://103.89.46.106:8080/hls/shikshatvhd/index.m3u8",
-    "ua": "",
-    "emoji": "📚",
-    "region": "in"
-  },
-  {
     "id": 673,
     "name": "Star Jalsha",
     "logo": "https://i.imgur.com/IlufzR5.png",
@@ -8844,18 +8585,6 @@ const INDIA_CHANNELS = [
     "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 678,
-    "name": "Star Sports 2 Telugu HD",
-    "logo": "https://i.imgur.com/m7DvvqF.png",
-    "cat": "sports",
-    "lang": "",
-    "group": "Sports",
-    "url": "https://real-vk.proxy.nellaiiptv.com/SDMEDIA/index.m3u8",
-    "ua": "",
-    "emoji": "⚽",
     "region": "in"
   },
   {
@@ -8949,12 +8678,15 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://samsung-republictv.amagi.tv/ts-ap-s1-n1/playlist/samsungin-republictv-samsungindia/playlist.m3u8",
-    "ua": "",
     "emoji": "📰",
     "region": "in",
-    "mirrors": [
-      "https://cdn.pishow.tv/ott/live/271/master.m3u8"
+    "servers": [
+      {
+        "url": "https://samsung-republictv.amagi.tv/ts-ap-s1-n1/playlist/samsungin-republictv-samsungindia/playlist.m3u8"
+      },
+      {
+        "url": "https://cdn.pishow.tv/ott/live/271/master.m3u8"
+      }
     ]
   },
   {
@@ -8967,10 +8699,7 @@ const INDIA_CHANNELS = [
     "url": "https://cdn.jsdelivr.net/gh/amazeyourself/adaptive-streams@main/streams/in/YuppTV/ZeeBanglaHD.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in",
-    "mirrors": [
-      "https://tvsen6.aynaott.com/ZeeBangla/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 808,
@@ -8992,18 +8721,6 @@ const INDIA_CHANNELS = [
     "lang": "",
     "group": "Entertainment",
     "url": "https://cdn.jsdelivr.net/gh/amazeyourself/adaptive-streams@main/streams/in/YuppTV/ZeeMarathiHD.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 6000,
-    "name": "Star Jalsha HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starjalsha.smil/chunklist_b1928000.m3u8",
     "ua": "",
     "emoji": "🎬",
     "region": "in"
@@ -9039,31 +8756,7 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "Hindi",
     "group": "Music",
-    "url": "https://fta.ektv.in/live/155/master.m3u8",
-    "ua": "",
-    "emoji": "🎵",
-    "region": "in"
-  },
-  {
-    "id": 6005,
-    "name": "9X Tashan",
-    "logo": "https://i.imgur.com/s6n5Jqm.png",
-    "cat": "music",
-    "lang": "Punjabi",
-    "group": "Music",
-    "url": "https://fta.ektv.in/live/157/master.m3u8",
-    "ua": "",
-    "emoji": "🎵",
-    "region": "in"
-  },
-  {
-    "id": 6006,
-    "name": "9X Jhakaas",
-    "logo": "https://i.imgur.com/kH10E6W.png",
-    "cat": "music",
-    "lang": "Marathi",
-    "group": "Music",
-    "url": "https://fta.ektv.in/live/158/master.m3u8",
+    "url": "https://streams.tangotv.in/9XM/ORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎵",
     "region": "in"
@@ -9093,63 +8786,15 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 6009,
-    "name": "Doraemon",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/01/Doraemon_Merch_EN_Logo.svg",
-    "cat": "kids",
-    "lang": "",
-    "group": "Animation",
-    "url": "https://live20.bozztv.com/giatvplayout7/giatv-209902/tracks-v1a1/mono.ts.m3u8",
-    "ua": "",
-    "emoji": "🎨",
-    "region": "in"
-  },
-  {
-    "id": 6010,
-    "name": "Hyder TV",
-    "logo": "https://i.imgur.com/reHjjRZ.png",
-    "cat": "general",
-    "lang": "",
-    "group": "Culture",
-    "url": "https://cdn.live247stream.com/hyder/tv/playlist.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
     "id": 6011,
     "name": "Peace TV Bangla",
     "logo": "https://i.imgur.com/1ztVXUi.png",
-    "cat": "religious",
+    "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "http://103.135.253.32:8080/Pace-TV-Bangla/index.m3u8",
+    "url": "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/index.m3u8",
     "ua": "",
     "emoji": "🕉️",
-    "region": "in"
-  },
-  {
-    "id": 6012,
-    "name": "Shin-chan",
-    "logo": "https://image.tmdb.org/t/p/original/fIYWvHIeqc1A9D4PyayFkgjRxCh.png",
-    "cat": "kids",
-    "lang": "",
-    "group": "Animation",
-    "url": "https://live20.bozztv.com/giatvplayout7/giatv-210780/index.m3u8",
-    "ua": "",
-    "emoji": "🎨",
-    "region": "in"
-  },
-  {
-    "id": 6013,
-    "name": "Sooriyan TV",
-    "logo": "https://i.ibb.co/LSyydKj/Sooriyan-TV-Tamil.jpg",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live20.bozztv.com/giatv/giatv-Infinittyott/Infinittyott/playlist.m3u8",
-    "ua": "",
-    "emoji": "🎭",
     "region": "in"
   },
   {
@@ -9179,11 +8824,11 @@ const INDIA_CHANNELS = [
   {
     "id": 700004,
     "name": "&TV International",
-    "logo": "",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SYMANDTV/images/LOGO_HD/LOGO_HD_image.png",
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://amg01117-amg01117c1-amgplt0029.playout.now3.amagi.tv/playlist/amg01117-amg01117c1-amgplt0029/playlist.m3u8",
+    "url": "https://3f56f997.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9BbmRUVl9ITFM/playlist.m3u8",
     "ua": "",
     "emoji": "🎭",
     "region": "in"
@@ -9203,7 +8848,7 @@ const INDIA_CHANNELS = [
   {
     "id": 700006,
     "name": "Aastha International",
-    "logo": "",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/86/Aastha_international.png/960px-Aastha_international.png",
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
@@ -9219,33 +8864,9 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "http://103.175.73.12:8080/live/338/master.m3u8",
+    "url": "https://mumt05.tangotv.in/87NeALx2AASTHA/index.m3u8",
     "ua": "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 700008,
-    "name": "AMN TV",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live.onecloudlive.in/amn/amntv/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700009,
-    "name": "Anmol TV",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/256/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "emoji": "🎭",
     "region": "in"
   },
   {
@@ -9255,34 +8876,7 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://mumbai-edge.smartplaytv.in/AradanaTV/index.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in",
-    "mirrors": [
-      "https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
-    ]
-  },
-  {
-    "id": 700011,
-    "name": "Bada Khabar",
-    "logo": "",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://mumbai-edge.smartplaytv.in/BADAKHABAR/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 700012,
-    "name": "Bhakthi Siri",
-    "logo": "",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://mumbai-edge.smartplaytv.in/Bhakthisiri/index.m3u8",
+    "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:aradanatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
     "ua": "",
     "emoji": "🙏",
     "region": "in"
@@ -9300,97 +8894,13 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700014,
-    "name": "Captain",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://fta.ektv.in/live/173/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700015,
-    "name": "Cartoon Network HD+",
-    "logo": "",
-    "cat": "kids",
-    "lang": "",
-    "group": "Kids",
-    "url": "http://103.135.253.32:8080/CN-NETWORK/index.m3u8",
-    "ua": "",
-    "emoji": "🧸",
-    "region": "in"
-  },
-  {
-    "id": 700016,
-    "name": "Colors Bangla Cinema",
-    "logo": "",
-    "cat": "movies",
-    "lang": "",
-    "group": "Movies",
-    "url": "http://103.135.253.32:8080/COLORS-BANGLA-CINEMA/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 700017,
-    "name": "Colors Bangla HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://103.135.253.32:8080/COLORS-BANGLA-HD/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700018,
-    "name": "Colors Cineplex Bollywood",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://163.61.226.31:9981/stream/channelid/1709941389?profile=pass",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700019,
-    "name": "Colors Cineplex Superhits",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://163.61.226.31:9981/stream/channelid/2039746374?profile=pass",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700020,
-    "name": "Colors HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://103.135.253.32:8080/Color-HD/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
     "id": 700021,
     "name": "DD Assam",
     "logo": "https://dtil.tmsimg.com/assets/s142777_ld_h15_aa.png?lock=720x540",
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/672/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/d380bf5c167b4319a46cdd8204bc26b2/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -9402,7 +8912,7 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/671/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
     "region": "in"
@@ -9414,13 +8924,10 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/670/master.m3u8",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8",
     "ua": "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
-    "region": "in",
-    "mirrors": [
-      "https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700024,
@@ -9441,36 +8948,9 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "General",
-    "url": "https://fta.ektv.in/live/661/master.m3u8",
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8",
     "ua": "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📺",
-    "region": "in",
-    "mirrors": [
-      "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8"
-    ]
-  },
-  {
-    "id": 700026,
-    "name": "Deewana HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live20.bozztv.com/giatvplayout7/giatv-209592/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700027,
-    "name": "Discovery Channel HD",
-    "logo": "",
-    "cat": "documentary",
-    "lang": "",
-    "group": "Documentary",
-    "url": "http://103.135.253.32:8080/DISCOVERY/index.m3u8",
-    "ua": "",
-    "emoji": "🎞️",
     "region": "in"
   },
   {
@@ -9480,13 +8960,10 @@ const INDIA_CHANNELS = [
     "cat": "music",
     "lang": "",
     "group": "Music",
-    "url": "http://66.102.126.10:8000/play/a01i/index.m3u8",
+    "url": "https://streams.tangotv.in/EPICMUSIC/ORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎵",
-    "region": "in",
-    "mirrors": [
-      "https://fta.ektv.in/live/469/master.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700029,
@@ -9495,24 +8972,9 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://d1g35elx8qnif3.cloudfront.net/v1/master/9d43eacaed199f8d5883927e7aef514a8a08e108/ETV_AP_H264_cloud_in/index.m3u8",
+    "url": "https://dydgqt7gwzwgp.cloudfront.net/v1/fbb2721f72d04c66a545fee9ca8c728c/airtFED4D.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://dydgqt7gwzwgp.cloudfront.net/v1/fbb2721f72d04c66a545fee9ca8c728c/airtFED4D.m3u8"
-    ]
-  },
-  {
-    "id": 700030,
-    "name": "Eurosport HD",
-    "logo": "",
-    "cat": "sports",
-    "lang": "",
-    "group": "Sports",
-    "url": "https://livetv.shamon-cable.net:8443/Eurosport-HD/index.m3u8",
-    "ua": "",
-    "emoji": "🏏",
     "region": "in"
   },
   {
@@ -9522,13 +8984,10 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://mumbai-edge.smartplaytv.in/HarvestTV/index.m3u8",
+    "url": "https://7mbd4ogkr3gx-hls-live.wmncdn.net/harvesttvlive1/bbb19eae240ec100af921d511efc86a0.sdp/index.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in",
-    "mirrors": [
-      "https://7mbd4ogkr3gx-hls-live.wmncdn.net/harvesttvlive1/bbb19eae240ec100af921d511efc86a0.sdp/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700032,
@@ -9549,13 +9008,10 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://mumbai-edge.smartplaytv.in/Hindudharmam/index.m3u8",
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3HINDUDHARMAM/index.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in",
-    "mirrors": [
-      "https://mumt01.tangotv.in/O5aw8Zn3HINDUDHARMAM/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700034,
@@ -9564,13 +9020,10 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://mumbai-edge.smartplaytv.in/HosannaTV/index.m3u8",
+    "url": "https://ktismaservers.in:3466/live/hosannattvhindhilive.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in",
-    "mirrors": [
-      "https://ktismaservers.in:3466/live/hosannattvhindhilive.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700035,
@@ -9580,18 +9033,6 @@ const INDIA_CHANNELS = [
     "lang": "",
     "group": "Entertainment",
     "url": "https://samitaorigin.tangotv.in/INDIATALKIES/SAMITAORIGIN/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700036,
-    "name": "Jaya Plus",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://mumbai-edge.smartplaytv.in/JayaPLus/index.m3u8",
     "ua": "",
     "emoji": "🎭",
     "region": "in"
@@ -9615,25 +9056,11 @@ const INDIA_CHANNELS = [
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
-    "url": "https://mahimai.iptelevision.live/mahimaitv/video.m3u8",
+    "url": "https://ktismaservers.in:3161/live/mahimaitvlive.m3u8",
     "ua": "",
     "emoji": "🙏",
     "region": "in",
-    "mirrors": [
-      "https://ktismaservers.in:3161/live/mahimaitvlive.m3u8"
-    ]
-  },
-  {
-    "id": 700039,
-    "name": "Movies Now HD",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MOVIES_NOW/images/LOGO_HD/image.png",
-    "cat": "movies",
-    "lang": "",
-    "group": "Movies",
-    "url": "http://27.124.71.27/Movies_Now/index.m3u8",
-    "ua": "",
-    "emoji": "🎥",
-    "region": "in"
+    "proxy": true
   },
   {
     "id": 700040,
@@ -9642,30 +9069,15 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://yupp-music.keralive.workers.dev/out/v1/a797c00cba954265ba781f92a57e2cf5/index.m3u8",
+    "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:mtvindia.smil/playlist.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
     "emoji": "🎬",
-    "region": "in",
-    "mirrors": [
-      "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:mtvindia.smil/playlist.m3u8"
-    ]
-  },
-  {
-    "id": 700041,
-    "name": "MTV HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://maamusic.keralive.workers.dev/out/v1/a797c00cba954265ba781f92a57e2cf5/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "emoji": "🎭",
     "region": "in"
   },
   {
     "id": 700042,
     "name": "Namdhari [Not 24/7]",
-    "logo": "",
+    "logo": "https://i.imgur.com/NalsXTo.png",
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
@@ -9675,31 +9087,16 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700043,
-    "name": "Naxatra News",
-    "logo": "",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://fta.ektv.in/live/668/master.m3u8",
-    "ua": "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
     "id": 700044,
     "name": "News18 Kannada",
     "logo": "https://i.imgur.com/3XVFxdO.png",
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://mumbai-edge.smartplaytv.in/news18kannada/index.m3u8",
+    "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Kannada_NW18_MOB/output01/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://n18syndication.akamaized.net/bpk-tv/News18_Kannada_NW18_MOB/output01/master.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700045,
@@ -9708,13 +9105,10 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://mumbai-edge.smartplaytv.in/news18odiya/index.m3u8",
+    "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Odia_NW18_MOB/output01/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://n18syndication.akamaized.net/bpk-tv/News18_Odia_NW18_MOB/output01/master.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700046,
@@ -9723,13 +9117,10 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://stream.ottlive.co.in/newsindia/index.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/273/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://cdn.pishow.tv/ott/live/273/master.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700047,
@@ -9738,12 +9129,15 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://stream.ottlive.co.in/newslivebangla/index.m3u8",
-    "ua": "",
     "emoji": "📰",
     "region": "in",
-    "mirrors": [
-      "https://cdn.pishow.tv/ott/live/10003/master.m3u8"
+    "servers": [
+      {
+        "url": "https://stream.ottlive.co.in/newslivebangla/index.m3u8"
+      },
+      {
+        "url": "https://cdn.pishow.tv/ott/live/10003/master.m3u8"
+      }
     ]
   },
   {
@@ -9753,36 +9147,9 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://mumbai-edge.smartplaytv.in/NewsX/index.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/1765/master.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://cdn.pishow.tv/ott/live/1765/master.m3u8"
-    ]
-  },
-  {
-    "id": 700049,
-    "name": "Nick Jr.",
-    "logo": "",
-    "cat": "kids",
-    "lang": "",
-    "group": "Kids",
-    "url": "http://103.135.253.32:8080/NICK-Jr/index.m3u8",
-    "ua": "",
-    "emoji": "🧸",
-    "region": "in"
-  },
-  {
-    "id": 700050,
-    "name": "Nickelodeon",
-    "logo": "",
-    "cat": "kids",
-    "lang": "",
-    "group": "Kids",
-    "url": "http://103.135.253.32:8080/NICK/index.m3u8",
-    "ua": "",
-    "emoji": "🧸",
     "region": "in"
   },
   {
@@ -9792,13 +9159,10 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://nktv.smartstream.video/smartstream-us/nktvplus/nktvplus/chunks.m3u8",
+    "url": "https://stream.ottlive.co.in/nktv/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://stream.ottlive.co.in/nktv/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700052,
@@ -9807,24 +9171,9 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://nktv.smartstream.video/smartstream-us/nkbangla/nkbangla/playlist.m3u8",
+    "url": "https://mumt05.tangotv.in/87NeALx2NKTVPLUSBANGLA/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://mumt05.tangotv.in/87NeALx2NKTVPLUSBANGLA/index.m3u8"
-    ]
-  },
-  {
-    "id": 700053,
-    "name": "Pogo",
-    "logo": "",
-    "cat": "kids",
-    "lang": "",
-    "group": "Kids",
-    "url": "http://103.135.253.32:8080/POGO/index.m3u8",
-    "ua": "",
-    "emoji": "🧸",
     "region": "in"
   },
   {
@@ -9846,13 +9195,10 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://fta.ektv.in/live/237/master.m3u8",
+    "url": "https://samitaorigin.tangotv.in/PUBLICFIRST/SAMITAORIGIN/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "http://103.175.73.12:8080/live/237/237_0.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700056,
@@ -9861,54 +9207,15 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://d3kdywbtdfbp9z.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/dff423e0-3c82-46d6-9ecb-3baa96b5694a/b8640d6b-d131-4401-9451-944e1e65fe79/0.m3u8",
+    "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RAJTV/master_1.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in",
-    "mirrors": [
-      "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RAJTV/master_1.m3u8"
-    ]
-  },
-  {
-    "id": 700057,
-    "name": "Samay Kolkata",
-    "logo": "",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://server.livelegitpro.in/samaykolkata/samaykolkata/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 700058,
-    "name": "Sarv Dharam Sangam",
-    "logo": "",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://live.castmaxcloud.com/live/sdsangam2.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 700059,
-    "name": "Shaheedan Live",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://mumt06.tangotv.in/qYyB8fXVSHAHEEDDANLIVE/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
     "region": "in"
   },
   {
     "id": 700060,
     "name": "Shalom Global",
-    "logo": "",
+    "logo": "https://dtil.tmsimg.com/assets/s143774_ld_h15_aa.png?lock=720x540",
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
@@ -9924,36 +9231,9 @@ const INDIA_CHANNELS = [
     "cat": "general",
     "lang": "",
     "group": "Undefined",
-    "url": "https://livetv.timeiptv.in/ShekinahNewsIndia/955ad3298db330b5ee880c2c9e6f23a0.sdp/playlist.m3u8",
+    "url": "https://cdn.pishow.tv/ott/live/447/master.m3u8",
     "ua": "",
     "emoji": "📺",
-    "region": "in",
-    "mirrors": [
-      "https://cdn.pishow.tv/ott/live/447/master.m3u8"
-    ]
-  },
-  {
-    "id": 700062,
-    "name": "Sikh Ratnavali",
-    "logo": "",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "url": "https://livetv.kableone.com/hls/live/2111218/SikhRatnavali/master.m3u8",
-    "ua": "",
-    "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 700063,
-    "name": "Sonic",
-    "logo": "",
-    "cat": "kids",
-    "lang": "",
-    "group": "Kids",
-    "url": "http://103.185.24.134:3001/SONIC/index.m3u8",
-    "ua": "",
-    "emoji": "🧸",
     "region": "in"
   },
   {
@@ -9963,46 +9243,11 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "http://27.124.71.27/Sony_Aath/index.m3u8",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w_720/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 700065,
-    "name": "Sony Pal",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://59.103.38.46:8000/play/a0ac/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700066,
-    "name": "Sony Wah",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://163.61.226.31:9981/stream/channelid/1743466790?profile=pass",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700067,
-    "name": "Sony Yay!",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://r2.amml.in/sony-yay/live.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700068,
@@ -10011,88 +9256,10 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://nktv.smartstream.video/smartstream-us/spondon/spondon/playlist.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in",
-    "mirrors": [
-      "https://indianews-yupptv.vgcdn.net/vglive-sk-926943/index.m3u8"
-    ]
-  },
-  {
-    "id": 700069,
-    "name": "Star Bharat HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://103.135.253.32:8080/STAR-BHARAT/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700070,
-    "name": "Star Utsav",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://163.61.226.31:9981/stream/channelid/894286890?profile=pass",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700071,
-    "name": "Star Utsav Movies",
-    "logo": "",
-    "cat": "movies",
-    "lang": "",
-    "group": "Movies",
-    "url": "http://163.61.226.31:9981/stream/channelid/1225596390?profile=pass",
+    "url": "https://indianews-yupptv.vgcdn.net/vglive-sk-926943/index.m3u8",
     "ua": "",
     "emoji": "🎬",
     "region": "in"
-  },
-  {
-    "id": 700072,
-    "name": "Starnet",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://5a1178b42cc03.streamlock.net/8220/8220/playlist.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700073,
-    "name": "StarPlus HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://66.102.126.10:8000/play/a008/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700074,
-    "name": "STV Haryana News",
-    "logo": "https://i.imgur.com/TJRZo9e.png",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://fta.ektv.in/live/607/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
-    "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "http://103.175.73.12:8080/live/607/607_0.m3u8"
-    ]
   },
   {
     "id": 700075,
@@ -10101,18 +9268,15 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://mumbai-edge.smartplaytv.in/thanthione/index.m3u8",
+    "url": "https://mumt07.tangotv.in/zHjX9OFlTHANTHIONE/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in",
-    "mirrors": [
-      "https://mumt07.tangotv.in/zHjX9OFlTHANTHIONE/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700076,
     "name": "TOI Global",
-    "logo": "",
+    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/npnhm84gz9.png",
     "cat": "news",
     "lang": "",
     "group": "News",
@@ -10128,13 +9292,10 @@ const INDIA_CHANNELS = [
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://mumbai-edge.smartplaytv.in/tv5kannada/index.m3u8",
+    "url": "https://mumt07.tangotv.in/zHjX9OFlTV5KANNADA/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://mumt07.tangotv.in/zHjX9OFlTV5KANNADA/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700078,
@@ -10143,18 +9304,15 @@ const INDIA_CHANNELS = [
     "cat": "entertainment",
     "lang": "",
     "group": "Entertainment",
-    "url": "https://mumbai-edge.smartplaytv.in/VanithaTV/index.m3u8",
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3VANITHA/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in",
-    "mirrors": [
-      "https://mumt01.tangotv.in/O5aw8Zn3VANITHA/index.m3u8"
-    ]
+    "region": "in"
   },
   {
     "id": 700079,
     "name": "VIP News",
-    "logo": "",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_VIP_NEWS/images/LOGO_HD/image.png",
     "cat": "news",
     "lang": "",
     "group": "News",
@@ -10188,105 +9346,15 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700082,
-    "name": "VTU",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://lbgo.bozztv.com/ssh101/ssh101/afghantheatretv/playlist.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700083,
-    "name": "Win TV",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://mumbai-edge.smartplaytv.in/WINTV/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
     "id": 700084,
     "name": "Zee 24 Ghanta",
     "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0022KGXP.png?lock=720x540",
     "cat": "news",
     "lang": "",
     "group": "News",
-    "url": "https://tvsen6.aynaott.com/DpPnXP9r/index.m3u8",
+    "url": "https://d2dsoyvkr33m05.cloudfront.net/index_4.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in",
-    "mirrors": [
-      "https://d2dsoyvkr33m05.cloudfront.net/index_4.m3u8"
-    ]
-  },
-  {
-    "id": 700085,
-    "name": "Zee Bangla Sonar",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://103.135.253.32:8080/ZEE-BANGLA-CINEMA/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700086,
-    "name": "Zee Tamil HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://d2o8pibksxtln6.cloudfront.net/live/media/Zee_Tamil_HD/hls/Zee_Tamil_HD.m3u8",
-    "ua": "",
-    "emoji": "🎭",
-    "region": "in"
-  },
-  {
-    "id": 700087,
-    "name": "Zee Tamil News",
-    "logo": "",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/ZMCL/ZeeTamilNews.m3u8",
-    "ua": "",
-    "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 700088,
-    "name": "Zee Telugu HD",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_TELUGU/images/LOGO_HD/LOGO_HD_image.png",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://listas-m3u8.github.io/iptv/128.19.173.10:8888/ZEETELUGUHD.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in",
-    "mirrors": [
-      "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeTeluguHD.m3u8"
-    ]
-  },
-  {
-    "id": 700089,
-    "name": "Zee TV HD",
-    "logo": "",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://103.135.253.32:8080/ZEE-TV/index.m3u8",
-    "ua": "",
-    "emoji": "🎭",
     "region": "in"
   },
   {
@@ -10314,18 +9382,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700092,
-    "name": "Apna Punjab TV (India)",
-    "logo": "https://www.apnapunjab.tv/images/logo.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "url": "https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "in"
-  },
-  {
     "id": 700093,
     "name": "Big Magic",
     "logo": "https://dtil.tmsimg.com/assets/GNLZZGG002YJ850.png?lock=720x540",
@@ -10350,18 +9406,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700095,
-    "name": "CC NET",
-    "logo": "https://play-lh.googleusercontent.com/q5iULjQ59LU1X_ExM6aKYQk64fouGbzBtdKTgNSgO8sHdGfTcgcbIaunns9pATnwu2ttBpAm-DftDzV6u-ClJg8",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live.skystream.in/live/ccnet7082/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
     "id": 700096,
     "name": "CCTV Kunnamkulam [Not 24/7]",
     "logo": "https://i.ibb.co/ndPywxZ/cctv-logo.jpg",
@@ -10369,18 +9413,6 @@ const INDIA_CHANNELS = [
     "lang": "",
     "group": "Entertainment",
     "url": "https://96vd9q4kyxq7-hls-live.5centscdn.com/livestream/f25aeb3e9210967d546a077de6e105e4.sdp/chunks.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 700097,
-    "name": "Citi Channel Online",
-    "logo": "https://tataprime.wordpress.com/wp-content/uploads/2024/04/20240404_2325294121001855085015262.png?utm_source=chatgpt.com",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "http://cloud.logichost.in:1935/live/citi/playlist.m3u8",
     "ua": "",
     "emoji": "🎬",
     "region": "in"
@@ -10422,18 +9454,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700101,
-    "name": "Disney International HD",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DISNEY_INTERNATIONAL_HD/images/LOGO_HD/image.png",
-    "cat": "kids",
-    "lang": "",
-    "group": "Kids",
-    "url": "http://58.147.140.106:8000/play/a0bi/index.m3u8",
-    "ua": "",
-    "emoji": "🧸",
-    "region": "in"
-  },
-  {
     "id": 700102,
     "name": "Drishya TV",
     "logo": "https://play-lh.googleusercontent.com/P1gCOSlZjwEzxi6wy4zcvqYwBf6SdTXiGhnuIAIW8lNu9Ka-v28vXz2vUFqwFXQH6mCeFkQdphJVjYK0Qj30hQ=w240-h480-rw",
@@ -10458,21 +9478,9 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700104,
-    "name": "Drisya TV",
-    "logo": "https://play-lh.googleusercontent.com/8O2ugQ2n4Y3Mt8j4sfTd52RizgIJwbu7U1mtF3Fk1hDbXc3yIGgvFqriLoO2InOX0ajgwaITdnGJV_w6HRac0Q",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live.skystream.in/live/drishyakarunagapally/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
     "id": 700105,
     "name": "Harvest USA",
-    "logo": "",
+    "logo": "https://www.lyngsat.com/logo/tv/hh/harvest_tv_in_usa.png",
     "cat": "devotional",
     "lang": "",
     "group": "Religious",
@@ -10503,7 +9511,8 @@ const INDIA_CHANNELS = [
     "url": "https://live.skystream.in/live/keralam2742/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700108,
@@ -10515,7 +9524,8 @@ const INDIA_CHANNELS = [
     "url": "https://stream.logichost.in/kannurvision/live/playlist.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700109,
@@ -10542,18 +9552,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700111,
-    "name": "Kerala Today TV",
-    "logo": "https://play-lh.googleusercontent.com/JpdLqTP2IiQDuLkr_jw0QeeDHfHOPd-vk00pnPF06f95Jca01t7v2BbrSENDeNuHktB2t0EbSfk_XyXvvUAumQ",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live.skystream.in/live/krlatoday/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
     "id": 700112,
     "name": "Lokmat Bharat",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/lokmatbharat.png",
@@ -10563,7 +9561,8 @@ const INDIA_CHANNELS = [
     "url": "https://stream.ottlive.co.in/lokmatbharat/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700113,
@@ -10599,18 +9598,6 @@ const INDIA_CHANNELS = [
     "url": "http://cloud.logichost.in:1935/live/mcvlive/playlist.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 700116,
-    "name": "ME24 Tamil",
-    "logo": "https://yt3.googleusercontent.com/S0VbxZv3csKk0_O9fcExcgWKssT1nUlHXT1uiyIuIlCYCu4_1EtJ4kJlgx4Gtwwa5Rbe0f2l=s900-c-k-c0x00ffffff-no-rj",
-    "cat": "news",
-    "lang": "",
-    "group": "News",
-    "url": "https://stream.onecloudlive.in/orange/ME24TAMIL/index.m3u8",
-    "ua": "",
-    "emoji": "📰",
     "region": "in"
   },
   {
@@ -10650,18 +9637,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700120,
-    "name": "N Vision",
-    "logo": "https://livetv.ashokadigital.net/upload/logo/1739890627_WhatsApp_Image_2025-02-18_at_8.25.19_PM__1_-removebg-preview.png",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://ipcloud.live/nvision/nvisionhd/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
     "id": 700121,
     "name": "Nattuvartha",
     "logo": "https://play-lh.googleusercontent.com/JE-7AIjcXGkR-Mx9aeKdqXcwOScBGKSS7HdQmr6lOEpeU7Xle8SwY59Vv0iH4YyhW7CjySJaHJyN1iky2zun",
@@ -10671,7 +9646,8 @@ const INDIA_CHANNELS = [
     "url": "https://live.skystream.in/live/nattuvartha5945/tracks-v1a1/mono.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700122,
@@ -10683,18 +9659,6 @@ const INDIA_CHANNELS = [
     "url": "https://stream.ottlive.co.in/nebharat24/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
-  },
-  {
-    "id": 700123,
-    "name": "Network Payyanur",
-    "logo": "https://play-lh.googleusercontent.com/xIfTwT6zDR2ZIXzHQww22f4pf6uahuDe_f0qexCJfKgvf4QD34g-RPAEPj5BVW6HjCldWcO9d8af93mDZAX0",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live.skystream.in/live/networkpayyanur/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
     "region": "in"
   },
   {
@@ -10743,7 +9707,8 @@ const INDIA_CHANNELS = [
     "url": "https://nijamtv.indiamatrix.in/nijamtv/nijamtv.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700128,
@@ -10767,30 +9732,6 @@ const INDIA_CHANNELS = [
     "url": "https://webcastcdnbkwsu.b-cdn.net/live/godlywood_1/index.m3u8",
     "ua": "",
     "emoji": "🙏",
-    "region": "in"
-  },
-  {
-    "id": 700130,
-    "name": "Periyar Vision",
-    "logo": "https://play-lh.googleusercontent.com/Oh0y8uEVV7LIlMBig3mi5xthzsUeOMWXxkHh6CpNf8uousEVwTCCEgLnNIYPPOd5aWw5f7lAWOqPqP93y2H7",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://stream.onecloudlive.in/periyarvision/periyarvision/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
-    "id": 700131,
-    "name": "Powran Media [Not 24/7]",
-    "logo": "https://i.ibb.co/XrBb1DNZ/1000153157.png",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://stream.onecloudlive.in/powranmedia/livestream/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
     "region": "in"
   },
   {
@@ -10827,7 +9768,8 @@ const INDIA_CHANNELS = [
     "url": "https://live.skystream.in/live/southvsnklm/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700135,
@@ -10878,18 +9820,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700139,
-    "name": "Thanima",
-    "logo": "https://play-lh.googleusercontent.com/cEXeXLHYTRthQoC8y_7SIr5hWU1gVpuRUc139KMbm-HqdllHs1IYig3voRgXrxG5XmELu95FBhLMEqyjNljHgog",
-    "cat": "entertainment",
-    "lang": "",
-    "group": "Entertainment",
-    "url": "https://live.skystream.in/live/thanimatvtvm/index.m3u8",
-    "ua": "",
-    "emoji": "🎬",
-    "region": "in"
-  },
-  {
     "id": 700140,
     "name": "TVN News",
     "logo": "https://www.vivalivetv.com/public/files/shows/0/1/4037-800x450-FFFFFF.jpg",
@@ -10923,7 +9853,8 @@ const INDIA_CHANNELS = [
     "url": "https://stream.ottlive.co.in/vandebharatnews/index.m3u8",
     "ua": "",
     "emoji": "📰",
-    "region": "in"
+    "region": "in",
+    "proxy": true
   },
   {
     "id": 700143,
@@ -10986,18 +9917,6 @@ const INDIA_CHANNELS = [
     "region": "in"
   },
   {
-    "id": 700148,
-    "name": "Zee Action",
-    "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0022K5ZV.png?lock=720x540",
-    "cat": "movies",
-    "lang": "",
-    "group": "Movies",
-    "url": "http://103.175.73.12:8080/live/270/270_0.m3u8",
-    "ua": "",
-    "emoji": "🎥",
-    "region": "in"
-  },
-  {
     "id": 700149,
     "name": "Zee Cinema HD",
     "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_CINEMA/images/LOGO_HD/LOGO_HD_image.png",
@@ -11023,6 +9942,224 @@ const INDIA_CHANNELS = [
     "openSourceName": "VZY",
     "via": "OpenStream",
     "tvgId": "SaiLeela.in@SD"
+  },
+  {
+    "name": "Aryan TV National",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ARYAN_TV_NATIONAL/images/LOGO_HD/image.png",
+    "cat": "general",
+    "group": "General",
+    "country": "IN",
+    "lang": "",
+    "emoji": "📺",
+    "id": 200015,
+    "url": "https://mumt04.tangotv.in/m18aqlK4ARYANTVNATIONAL/index.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "Bollywood Russia",
+    "logo": "https://i.imgur.com/scDKOLS.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 200018,
+    "url": "https://xykt-fix.github.io/cinerama_edge01/hls/BOLLYWOOD_RU/Movie009.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "Cartoon Network",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXo5iU4Vt05FyPIObDOhXO5BnY5ett20cMqg&s",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 200019,
+    "url": "https://vodzong.mjunoon.tv:8087/streamtest/cartoon-network-87/playlist.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "Channel Y",
+    "logo": "https://i.imgur.com/OqSl2Qf.png",
+    "cat": "news",
+    "group": "News",
+    "country": "IN",
+    "lang": "",
+    "emoji": "📰",
+    "id": 200021,
+    "url": "http://cdn19.live247stream.com/channely/tv/playlist.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "D2h Kids",
+    "logo": "https://i.imgur.com/lPa11rU.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 200024,
+    "url": "https://live-evg7.tv360.bitel.com.pe/bitel/pequestv/playlist.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "Enter 10 Bangla",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5Q5sUvkWqFPoTRZl6pQoednylG3Pz92Tjaw&s.png",
+    "cat": "general",
+    "group": "General",
+    "country": "IN",
+    "lang": "",
+    "emoji": "📺",
+    "id": 200034,
+    "url": "https://live-bangla.akamaized.net/liveabr/pub-iobanglakp3sff/live_720p/chunks.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "GurSikh Sabha TV",
+    "logo": "https://i.imgur.com/2EKCtQm.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 200038,
+    "url": "http://cdn12.henico.net:8080/live/gsctv/index.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "India TV Aap Ki Adalat",
+    "logo": "https://play-lh.googleusercontent.com/2IlBX3IQHna8g4g-56vwGWb14K38spcviIh3i7uJCJ32ydfhcKZdOsacgijPkPeerEA",
+    "cat": "news",
+    "group": "News",
+    "country": "IN",
+    "lang": "",
+    "emoji": "📰",
+    "id": 200042,
+    "url": "https://amg01550-amg01550c6-samsung-in-4679.playouts.now.amagi.tv/playlist/amg01550-indiatvfast-indiatvakasamsung-samsungin/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "MBC Bollywood",
+    "logo": "https://i.imgur.com/TTAGFHG.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 200048,
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "Sanskar USA",
+    "logo": "https://i.imgur.com/5WBWruX.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "IN",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 200071,
+    "url": "https://d2netiedy8cz3x.cloudfront.net/out/v1/9bf6fa4ac8d6432cb98da13b121ba3c2/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "Sony KAL Hindi",
+    "logo": "https://i.imgur.com/9Qq8DKh.png",
+    "cat": "general",
+    "group": "General",
+    "country": "IN",
+    "lang": "",
+    "emoji": "📺",
+    "id": 200076,
+    "url": "https://wurlsonypicturestv.global.transmit.live/hls/68deeb1c0238cda82df543dd/v1/spt_sonykal_1/lg_us/latest/main/hls/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "TAG TV",
+    "logo": "https://i.imgur.com/4PA2adF.png",
+    "cat": "general",
+    "group": "General",
+    "country": "IN",
+    "lang": "",
+    "emoji": "📺",
+    "id": 200083,
+    "url": "http://cdn11.live247stream.com/tag/tv/playlist.m3u8",
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "name": "TBN TV",
+    "logo": "https://i.imgur.com/Fhl1dtY.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "IN",
+    "lang": "",
+    "emoji": "📺",
+    "id": 200084,
+    "url": "https://live.suricloud.com/hls/tbntv/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "in"
+  },
+  {
+    "id": 34601,
+    "name": "Angel TV Australia",
+    "logo": "https://i.imgur.com/qKLEGU7.png",
+    "cat": "devotional",
+    "lang": "English",
+    "group": "Religious",
+    "country": "IN",
+    "url": "https://janya-digimix.akamaized.net/vglive-sk-310787/australia/ngrp:angelaustralia_all/playlist.m3u8",
+    "ua": "",
+    "emoji": "📺",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "via": "OpenStream",
+    "tvgId": "AngelTV.in@Australia"
+  },
+  {
+    "id": 34607,
+    "name": "Angel TV Indonesia",
+    "logo": "https://i.imgur.com/qKLEGU7.png",
+    "cat": "devotional",
+    "lang": "English, Indonesian, Tamil",
+    "group": "Religious",
+    "country": "IN",
+    "url": "https://janya-digimix.akamaized.net/vglive-sk-234616/indonesia/ngrp:angelindonesia_all/playlist.m3u8",
+    "ua": "",
+    "emoji": "📺",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "via": "OpenStream",
+    "tvgId": "AngelTV.in@Indonesia"
+  },
+  {
+    "name": "Star Bharat",
+    "logo": "https://i.imgur.com/Q8ajPij.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301000,
+    "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/UtsavBharat.m3u8",
+    "ua": "",
+    "region": "in"
   }
 ];
 
@@ -11063,20 +10200,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "http://15.204.196.147:22880/RECEPCION-GOLDEN_LAT-FHD/video.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "general",
-    "emoji": "🌍",
-    "region": "global"
-  },
-  {
-    "id": 30399,
-    "name": "Golden Edge",
-    "logo": "https://i.imgur.com/SlSbcp3.png",
-    "group": "Undefined",
-    "lang": "",
-    "country": "INT",
-    "url": "http://15.204.196.147:22880/RECEPCION-GOLDEN_EDGE-LATAM-FHD/video.m3u8",
     "ua": "",
     "src": "int",
     "cat": "general",
@@ -11277,21 +10400,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
-  },
-  {
-    "id": 30423,
-    "name": "HBO+ Latin America",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Logohboplus2019.svg/960px-Logohboplus2019.svg.png",
-    "group": "Undefined",
-    "lang": "",
-    "country": "INT",
-    "url": "http://45.134.141.161:2200/ARG/HBO_HD/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "general",
-    "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30119,
@@ -11342,12 +10452,18 @@ const GLOBAL_CHANNELS = [
     "group": "Outdoor",
     "lang": "",
     "country": "INT",
-    "url": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8"
+      },
+      {
+        "url": "https://hnc-free-viewlift.amagi.tv/playlist720_lp.m3u8"
+      }
+    ]
   },
   {
     "id": 30138,
@@ -11468,12 +10584,13 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment;Family",
     "lang": "",
     "country": "INT",
-    "url": "https://estrella-games-oando.amagi.tv/playlist.m3u8",
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellagames-estrellamedia/playlist.m3u8",
     "ua": "",
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30498,
@@ -11515,7 +10632,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30069,
@@ -11525,20 +10643,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "https://janya-digimix.akamaized.net/vglive-sk-703035/indochina/ngrp:angelindochina_all/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "devotional",
-    "emoji": "🙏",
-    "region": "global"
-  },
-  {
-    "id": 30064,
-    "name": "Angel TV Africa",
-    "logo": "https://i.imgur.com/qKLEGU7.png",
-    "group": "Religious",
-    "lang": "",
-    "country": "INT",
-    "url": "https://janya-digimix.akamaized.net/vglive-sk-904559/africa/ngrp:angelafrica_all/playlist.m3u8",
     "ua": "",
     "src": "int",
     "cat": "devotional",
@@ -11599,20 +10703,6 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
-  },
-  {
-    "id": 30036,
-    "name": "Afroturk TV",
-    "logo": "https://i.imgur.com/fWlLvRA.png",
-    "group": "General",
-    "lang": "",
-    "country": "INT",
-    "url": "https://edge.socialsmart.tv/naturaltv/bant1/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "general",
-    "emoji": "🌍",
     "region": "global"
   },
   {
@@ -11826,48 +10916,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30014,
-    "name": "Aastha International",
-    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/86/Aastha_international.png/960px-Aastha_international.png",
-    "group": "Religious",
-    "lang": "",
-    "country": "INT",
-    "url": "https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "devotional",
-    "emoji": "🙏",
-    "region": "global"
-  },
-  {
-    "id": 30168,
-    "name": "Channel One CIS",
-    "logo": "https://i.imgur.com/RUSX0rX.png",
-    "group": "General",
-    "lang": "",
-    "country": "INT",
-    "url": "https://fs.uplink.kz/perviy_kanal_sng/mono.m3u8?token=onlinetv",
-    "ua": "",
-    "src": "int",
-    "cat": "general",
-    "emoji": "🌍",
-    "region": "global"
-  },
-  {
-    "id": 30832,
-    "name": "Shalom Global",
-    "logo": "https://dtil.tmsimg.com/assets/s143774_ld_h15_aa.png?lock=720x540",
-    "group": "Religious",
-    "lang": "",
-    "country": "INT",
-    "url": "https://d28xtgmk9tfk6b.cloudfront.net/master.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "devotional",
-    "emoji": "🙏",
-    "region": "global"
-  },
-  {
     "id": 30155,
     "name": "CCTV-4 America",
     "logo": "https://i.imgur.com/gBbLyqh.png",
@@ -12019,7 +11067,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30540,
@@ -12229,7 +11278,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30503,
@@ -12271,7 +11321,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30509,
@@ -12285,7 +11336,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30986,
@@ -12453,7 +11505,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31322,
@@ -12490,12 +11543,18 @@ const GLOBAL_CHANNELS = [
     "group": "Religious",
     "lang": "",
     "country": "US",
-    "url": "http://138.59.177.78:9999/play/a0a3/index.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "http://138.59.177.78:9999/play/a0a3/index.m3u8"
+      },
+      {
+        "url": "https://3abn.bozztv.com/3abn2/Lat_live/smil:Lat_live.smil/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 31171,
@@ -12537,7 +11596,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30044,
@@ -12551,7 +11611,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31324,
@@ -12635,20 +11696,6 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 30496,
-    "name": "Logos TV Kids",
-    "logo": "https://i.imgur.com/Kr3U3Ub.png",
-    "group": "Kids;Religious",
-    "lang": "",
-    "country": "INT",
-    "url": "https://streamer1.streamhost.org/salive/logoskidsH/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "general",
-    "emoji": "🌍",
     "region": "global"
   },
   {
@@ -12761,7 +11808,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30105,
@@ -12803,7 +11851,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30034,
@@ -12873,7 +11922,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30008,
@@ -12915,7 +11965,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30504,
@@ -12927,20 +11978,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://cdn3.wowza.com/5/RGtVZkFxL3FOQkxX/LWU/ngrp:lwu.stream_all/playlist.m3u8",
     "ua": "",
     "src": "int",
-    "cat": "devotional",
-    "emoji": "🙏",
-    "region": "global"
-  },
-  {
-    "id": 31538,
-    "name": "ESNE TV",
-    "logo": "https://i.imgur.com/bwAuFgx.png",
-    "group": "Religious",
-    "lang": "",
-    "country": "US",
-    "url": "http://168.196.127.137:6001/play/a071/index.m3u8",
-    "ua": "",
-    "src": "us",
     "cat": "devotional",
     "emoji": "🙏",
     "region": "global"
@@ -12971,7 +12008,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30039,
@@ -12999,7 +12037,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31533,
@@ -13009,20 +12048,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://linear-1066.frequency.stream/dist/stirr/1066/hls/master/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "devotional",
-    "emoji": "🙏",
-    "region": "global"
-  },
-  {
-    "id": 31165,
-    "name": "Al-Mahdi TV",
-    "logo": "https://i.imgur.com/S1YM83i.png",
-    "group": "Religious",
-    "lang": "",
-    "country": "US",
-    "url": "https://iptv.almahditv.com/almahditv/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "devotional",
@@ -13139,7 +12164,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30440,
@@ -13195,7 +12221,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30834,
@@ -13232,12 +12259,19 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "INT",
-    "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8"
+      },
+      {
+        "url": "https://live-hls-web-aje-fa.getaj.net/AJE/index.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30835,
@@ -13254,20 +12288,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30114,
-    "name": "BBC News North America",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BBC_NEWS/images/LOGO_HD/image.png",
-    "group": "News",
-    "lang": "",
-    "country": "INT",
-    "url": "http://23.237.104.106:8080/USA_BBC_NEWS/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 30281,
     "name": "DW English",
     "logo": "https://i.imgur.com/8MRNFb9.png",
@@ -13275,20 +12295,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 30132,
-    "name": "Cafe Trade TV",
-    "logo": "https://i.ibb.co/GW4cMfc/cafe-trade-tv.png",
-    "group": "Business",
-    "lang": "",
-    "country": "INT",
-    "url": "https://cafetradehls.wns.live/hls/stream.m3u8",
     "ua": "",
     "src": "int",
     "cat": "news",
@@ -13307,7 +12313,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "general",
     "emoji": "🌍",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30158,
@@ -13316,12 +12323,18 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "INT",
-    "url": "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8"
+      },
+      {
+        "url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8"
+      }
+    ]
   },
   {
     "id": 30827,
@@ -13391,7 +12404,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "devotional",
     "emoji": "🙏",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30079,
@@ -13408,28 +12422,14 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31061,
-    "name": "3ABN English",
-    "logo": "https://i.imgur.com/16DMxP4.png",
-    "group": "Religious",
-    "lang": "",
-    "country": "US",
-    "url": "https://3abn.bozztv.com/3abn2/3abn_live/smil:3abn_live.smil/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "devotional",
-    "emoji": "🙏",
-    "region": "global"
-  },
-  {
     "id": 30202,
     "name": "CNN",
     "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/CNN.png",
     "group": "News",
     "lang": "",
     "country": "INT",
-    "url": "https://tvsen6.aynaott.com/cnn/index.m3u8",
-    "ua": "",
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.75/index.m3u8",
+    "ua": "UA",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
@@ -13548,20 +12548,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30205,
-    "name": "CNN International Latin America",
-    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/CNN-International-Logo.svg/960px-CNN-International-Logo.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "INT",
-    "url": "http://168.228.44.241:9997/play/a073/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 30159,
     "name": "CGTN Arabic",
     "logo": "https://i.imgur.com/AkFFrS7.png",
@@ -13573,7 +12559,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30570,
@@ -13657,7 +12644,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31520,
@@ -13685,7 +12673,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30584,
@@ -13694,12 +12683,22 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "INT",
-    "url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001",
-    "ua": "",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001"
+      },
+      {
+        "url": "https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8"
+      },
+      {
+        "url": "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814557/hls/master.m3u8?ads.xumo_channelId=88814557",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30062,
@@ -13736,12 +12735,13 @@ const GLOBAL_CHANNELS = [
     "group": "Business",
     "lang": "",
     "country": "INT",
-    "url": "https://d8975dc3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9CbG9vbWJlcmdUVlBsdXNfSExT/playlist.m3u8",
+    "url": "https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8",
     "ua": "",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30280,
@@ -13856,20 +12856,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30323,
-    "name": "Euronews Spanish",
-    "logo": "https://i.imgur.com/8t9mdg9.png",
-    "group": "News",
-    "lang": "",
-    "country": "INT",
-    "url": "https://euronews-live-spa-es.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6571/bitok/eyJzdGlkIjoiMDA0YjY0NTMtYjY2MC00ZTZkLTlkNzEtMTk3YTM3ZDZhZWIxIiwibWt0IjoiZXMiLCJjaCI6NjU3MSwicHRmIjoxfQ==/26034/euronews-es.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 30435,
     "name": "HLN",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/HLN_%28TV_network%29_2017_logo.svg/960px-HLN_%28TV_network%29_2017_logo.svg.png",
@@ -13946,12 +12932,19 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "INT",
-    "url": "https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
+      }
+    ]
   },
   {
     "id": 30332,
@@ -14002,26 +12995,19 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "INT",
-    "url": "https://estrella-news-oando.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 30588,
-    "name": "News of the World",
-    "logo": "https://i.imgur.com/MfyRQCs.png",
-    "group": "News",
-    "lang": "",
-    "country": "INT",
-    "url": "https://nowhls.wns.live/hls/stream.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://estrella-news-oando.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellanews-estrellamedia/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30457,
@@ -14030,12 +13016,18 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "INT",
-    "url": "https://iranefardalive.com/stream/live.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://iranefardalive.com/stream/live.m3u8"
+      },
+      {
+        "url": "https://hls.iranfarda.live/hls/stream.m3u8"
+      }
+    ]
   },
   {
     "id": 30298,
@@ -14346,20 +13338,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31133,
-    "name": "ABC News Live 10",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023569/abcnewshudson10/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 30589,
     "name": "News of the World Arabic",
     "logo": "https://i.imgur.com/MfyRQCs.png",
@@ -14528,32 +13506,19 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30196,
-    "name": "CNA International",
-    "logo": "https://i.imgur.com/xWglicB.png",
-    "group": "News",
-    "lang": "",
-    "country": "INT",
-    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=112",
-    "ua": "",
-    "src": "int",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 31280,
     "name": "Bloomberg TV",
     "logo": "https://i.imgur.com/OuogLHx.png",
     "group": "Business",
     "lang": "",
     "country": "US",
-    "url": "http://23.237.104.106:8080/USA_BLOOMBERG/index.m3u8",
+    "url": "http://dai.google.com/linear/hls/event/BVlOmFGaTi6NpchccR14yA/master.m3u8",
     "ua": "",
     "src": "us",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31072,
@@ -14563,76 +13528,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://30a-tv.com/feeds/xodglobal/30atv.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31362,
-    "name": "CBS News New York",
-    "logo": "https://i.imgur.com/bpc4v0u.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-ny.cbsnstream.cbsnews.com/out/v1/ec3897d58a9b45129a77d67aa247d136/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31073,
-    "name": "30A Lionel Nation",
-    "logo": "https://m.media-amazon.com/images/I/71dgsQwVcNL.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://30a-tv.com/ln.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31356,
-    "name": "CBS News Chicago",
-    "logo": "https://i.imgur.com/qGbVQir.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-chi.cbsnstream.cbsnews.com/out/v1/b2fc0d5715d54908adf07f97d2616646/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31129,
-    "name": "ABC News Live 6",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023565/abcnewshudson6/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31355,
-    "name": "CBS News Boston",
-    "logo": "https://i.imgur.com/9un7R3N.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-bos.cbsnstream.cbsnews.com/out/v1/589d66ec6eb8434c96c28de0370d1326/master.m3u8",
     "ua": "",
     "src": "us",
     "cat": "news",
@@ -14651,35 +13546,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31360,
-    "name": "CBS News Miami",
-    "logo": "https://i.imgur.com/DExbVa9.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-mia.cbsnstream.cbsnews.com/out/v1/ac174b7938264d24ae27e56f6584bca0/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31357,
-    "name": "CBS News Colorado",
-    "logo": "https://i.imgur.com/2oyYwBw.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-den.cbsnstream.cbsnews.com/out/v1/2e49baf2906244ecb01b07d9885fbe7a/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31315,
@@ -14724,20 +13592,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31354,
-    "name": "CBS News Bay Area",
-    "logo": "https://static.wikia.nocookie.net/logopedia/images/1/1a/Logo-cbsn-bayarea-1920x1080.jpg/revision/latest/scale-to-width-down/512",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-sf.cbsnstream.cbsnews.com/out/v1/dac63c1abb3f4a2dac9f508f44bb072a/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 31487,
     "name": "Daystar TV",
     "logo": "https://i.imgur.com/uVdKHMG.png",
@@ -14752,20 +13606,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31359,
-    "name": "CBS News Los Angeles",
-    "logo": "https://i.imgur.com/klULxMV.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-la.cbsnstream.cbsnews.com/out/v1/57b6c4534a164accb6b1872b501e0028/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 31232,
     "name": "BATV Government Channel",
     "logo": "https://i.imgur.com/4MdSstx.png",
@@ -14775,62 +13615,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://livestream.telvue.com/billerica3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
     "ua": "",
     "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31361,
-    "name": "CBS News Minnesota",
-    "logo": "https://i.imgur.com/ubxwfMY.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-min.cbsnstream.cbsnews.com/out/v1/76518f06941246ba810c8d175600bf74/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31132,
-    "name": "ABC News Live 9",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023568/abcnewshudson9/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31363,
-    "name": "CBS News Philly",
-    "logo": "https://i.imgur.com/FmtTbNY.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-phi.cbsnstream.cbsnews.com/out/v1/5c9ad3e215984b0e9ad845b335216b72/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 30373,
-    "name": "France 24 English",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
-    "group": "News",
-    "lang": "",
-    "country": "INT",
-    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=96",
-    "ua": "",
-    "src": "int",
     "cat": "news",
     "emoji": "📰",
     "region": "global"
@@ -14850,20 +13634,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31358,
-    "name": "CBS News Detroit",
-    "logo": "https://i.imgur.com/cMels2Y.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-det.cbsnstream.cbsnews.com/out/v1/169f5c001bc74fa7a179b19c20fea069/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 31192,
     "name": "Ameritrade",
     "logo": "https://images-na.ssl-images-amazon.com/images/I/71CZKwin9mL.png",
@@ -14871,90 +13641,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://tdameritrade-vizio.amagi.tv/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31124,
-    "name": "ABC News Live 1",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31130,
-    "name": "ABC News Live 7",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023566/abcnewshudson7/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31128,
-    "name": "ABC News Live 5",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023564/abcnewshudson5/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31131,
-    "name": "ABC News Live 8",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023567/abcnewshudson8/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31127,
-    "name": "ABC News Live 4",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023563/abcnewshudson4/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31125,
-    "name": "ABC News Live 2",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023561/abcnewshudson2/master.m3u8",
     "ua": "",
     "src": "us",
     "cat": "news",
@@ -14990,20 +13676,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31364,
-    "name": "CBS News Pittsburgh",
-    "logo": "https://i.imgur.com/Un9IrUh.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cbsn-pit.cbsnstream.cbsnews.com/out/v1/6966dabf8150405ab26f854e3cd6a2b8/master.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 31297,
     "name": "Business Rockstars",
     "logo": "https://i.imgur.com/vfAMWLJ.png",
@@ -15011,20 +13683,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2220",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31126,
-    "name": "ABC News Live 3",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://abcnews-streams.akamaized.net/hls/live/2023562/abcnewshudson3/master.m3u8",
     "ua": "",
     "src": "us",
     "cat": "news",
@@ -15178,12 +13836,19 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "US",
-    "url": "https://amg01918-cnnus-amg01918c2-vizio-us-9192.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-vizious/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg01918-cnnus-amg01918c2-vizio-us-9192.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-vizious/playlist.m3u8"
+      },
+      {
+        "url": "https://amg01918-cnnus-amg01918c2-lg-us-5721.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-lgus/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31374,
@@ -15197,7 +13862,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31496,
@@ -15207,34 +13873,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://cdn3.wowza.com/5/bGZUOHp2TnhudnM2/denver/G0080_002/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 30100,
-    "name": "AXN Spin",
-    "logo": "https://i.imgur.com/uVFenKm.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "https://cronos.mangora1.cfd/spyn/usergencs85ja0j1rrnd.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 31403,
-    "name": "City TV Channel 3/41",
-    "logo": "https://i.imgur.com/L0vaDea.png",
-    "group": "Legislative",
-    "lang": "",
-    "country": "US",
-    "url": "https://edge-f.swagit.com/live/chinohillsca/live-1-a/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "news",
@@ -15270,20 +13908,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30007,
-    "name": "13eme Rue",
-    "logo": "https://i.imgur.com/k0DCMTL.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "http://192.99.186.30/stream/251/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 31277,
     "name": "Blaze Live",
     "logo": "https://i.imgur.com/GwxneSQ.png",
@@ -15295,48 +13919,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31248,
-    "name": "BEK News",
-    "logo": "https://i.imgur.com/m80uxdz.png",
-    "group": "News",
-    "lang": "",
-    "country": "US",
-    "url": "https://cdn3.wowza.com/5/ZWQ1K2NYTmpFbGsr/BEK-WOWZA-1/smil:BEKPRIMEeast.smil/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31213,
-    "name": "ATXN1",
-    "logo": "https://i.imgur.com/tSMtDlz.png",
-    "group": "Legislative",
-    "lang": "",
-    "country": "US",
-    "url": "https://cdn-atxn-01.vos360.video/Content/HLS/Live/channel(616d6f49-eaec-6f7e-7186-2bbaf66c69c0)/index.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 30213,
-    "name": "Crime + Investigation Asia",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Crime_%2B_Investigation_Logo_10.2019.svg",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "https://cdn09jtedge.indihometv.com/joss/133/crimeinvestigation/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
     "region": "global"
   },
   {
@@ -15416,21 +13998,7 @@ const GLOBAL_CHANNELS = [
     "group": "Business",
     "lang": "",
     "country": "US",
-    "url": "https://bloomberg.com/media-manifest/streams/politics.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
-    "id": 31295,
-    "name": "Brevard Government Access TV",
-    "logo": "https://i.imgur.com/eUTDIQ2.png",
-    "group": "Legislative",
-    "lang": "",
-    "country": "US",
-    "url": "https://cdn3.wowza.com/5/cXdyRHF0Z3kxN0k2/brevardfl/G2111_002/playlist.m3u8",
+    "url": "https://www.bloomberg.com/media-manifest/streams/us-event.m3u8",
     "ua": "",
     "src": "us",
     "cat": "news",
@@ -15662,20 +14230,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30210,
-    "name": "Comedy Central Latin America",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Comedy_Central_2018.svg/960px-Comedy_Central_2018.svg.png",
-    "group": "Comedy",
-    "lang": "",
-    "country": "INT",
-    "url": "http://190.93.224.42/COMEDY-CENTRAL/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 30005,
     "name": "6 Wise Tv",
     "logo": "",
@@ -15687,7 +14241,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30592,
@@ -15697,20 +14252,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 30260,
-    "name": "Distrito Comedia",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png",
-    "group": "Comedy",
-    "lang": "",
-    "country": "INT",
-    "url": "http://15.204.142.109:22880/TELEVISA-PROVEEDOR-DISTRITO-COMEDIA/index.m3u8",
     "ua": "",
     "src": "int",
     "cat": "entertainment",
@@ -15858,20 +14399,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30947,
-    "name": "TOI Global",
-    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/npnhm84gz9.png",
-    "group": "News",
-    "lang": "",
-    "country": "INT",
-    "url": "https://live.sli.ke/live/npnhm84gz9/master.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "news",
-    "emoji": "📰",
-    "region": "global"
-  },
-  {
     "id": 30438,
     "name": "Hola! TV Latin America",
     "logo": "https://i.imgur.com/i0Qexxd.png",
@@ -15907,20 +14434,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "https://dash3.antik.sk/live/test_haha_tv/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 30415,
-    "name": "HBO Family Latin America",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/HBO_Family.svg/960px-HBO_Family.svg.png",
-    "group": "Family",
-    "lang": "",
-    "country": "INT",
-    "url": "http://45.171.64.30:6060/play/a00k/index.m3u8",
     "ua": "",
     "src": "int",
     "cat": "entertainment",
@@ -15990,12 +14503,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "INT",
-    "url": "https://estrellatv-oando.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://estrellatv-oando.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellatv-estrellamedia/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30088,
@@ -16152,20 +14672,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30244,
-    "name": "Discovery World",
-    "logo": "https://i.imgur.com/yNFmUkE.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "http://168.196.127.137:6001/play/a097/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 30221,
     "name": "Daria",
     "logo": "https://images.pluto.tv/channels/62d0895ebe7a970008785244/colorLogoPNG.png",
@@ -16250,20 +14756,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31055,
-    "name": "Zee One",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/24/Zee_One_Logo_2025.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "https://amg17931-zee-amg17931c6-samsung-au-8872.playouts.now.amagi.tv/playlist/amg17931-asiatvusaltdfast-zeeworld-samsungau/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 30801,
     "name": "ROTV Valencia",
     "logo": "https://i.imgur.com/0TDnVQ4.png",
@@ -16275,7 +14767,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30877,
@@ -16334,20 +14827,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30474,
-    "name": "KIX",
-    "logo": "https://i.imgur.com/zWcUAdb.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=9901",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 31228,
     "name": "Bark TV",
     "logo": "https://images.squarespace-cdn.com/content/v1/6a233007201fda6808a47ff9/f4f45cba-d340-4963-860a-37edaf91bc7f/BarkTV_Horizontal_Color.png",
@@ -16382,12 +14861,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://circle-roku.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://circle-roku.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://amg00432-circletvfast-amg00432c1-cineverse-us-1112.playouts.now.amagi.tv/playlist/amg00432-circletv-circletv-cineverseus/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30391,
@@ -16656,20 +15142,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31314,
-    "name": "Canela TV",
-    "logo": "https://i.imgur.com/8Hllkpk.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "US",
-    "url": "https://d3cx6yargdnl7q.cloudfront.net/canelatv.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 31153,
     "name": "AfroLandTV",
     "logo": "https://i.imgur.com/jvnkrEF.png",
@@ -16746,12 +15218,13 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "http://23.237.104.106:8080/USA_BUZZR/index.m3u8",
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951124/hls/playlist.m3u8?ads.xumo_channelId=99951124",
     "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30810,
@@ -16774,12 +15247,19 @@ const GLOBAL_CHANNELS = [
     "group": "Comedy",
     "lang": "",
     "country": "US",
-    "url": "https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8"
+      },
+      {
+        "url": "https://linear-12.frequency.stream/dist/plex/12/hls/master/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30666,
@@ -16863,7 +15343,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31431,
@@ -16872,12 +15353,18 @@ const GLOBAL_CHANNELS = [
     "group": "News",
     "lang": "",
     "country": "US",
-    "url": "https://amg01918-cnnus-amg01918c1-vizio-us-1813.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnheadlines-vizious/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "news",
     "emoji": "📰",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg01918-cnnus-amg01918c1-vizio-us-1813.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnheadlines-vizious/playlist.m3u8"
+      },
+      {
+        "url": "https://amg01918-cnnus-amg01918c1-lg-us-1911.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnheadlines-lgus/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 31253,
@@ -16970,12 +15457,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://lonestar-rakuten.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://lonestar-rakuten.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://cineverse.g-mana.live/media/ffc88f2b-a62d-4f2f-b9b5-5068b2d86440/master.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31522,
@@ -17008,16 +15502,23 @@ const GLOBAL_CHANNELS = [
   {
     "id": 31519,
     "name": "Dove Channel",
-    "logo": "",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
     "group": "Family",
     "lang": "",
     "country": "US",
-    "url": "https://linear-896.frequency.stream/dist/cineverse/896/hls/master/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://linear-896.frequency.stream/dist/cineverse/896/hls/master/playlist.m3u8"
+      },
+      {
+        "url": "https://cineverse.g-mana.live/media/2ac1fa1e-7c83-4d18-9e94-7576d52f448d/mainManifest.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31412,
@@ -17054,12 +15555,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-bouncexl-tablo/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-bouncexl-tablo/playlist.m3u8"
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/9999613/hls/playlist.m3u8?ads.xumo_channelId=9999613",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31548,
@@ -17104,32 +15612,28 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30909,
-    "name": "TeleMIX",
-    "logo": "https://i.ibb.co/HpX99Ks/unnamed.jpg",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "INT",
-    "url": "https://haititivi.com/haiti/telemix1/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
     "id": 31737,
     "name": "Just for Laughs Gags",
     "logo": "https://i.imgur.com/HjVEVMJ.png",
     "group": "Comedy",
     "lang": "",
     "country": "US",
-    "url": "https://streams2.sofast.tv/ptnr-yupptv/title-JUST_FOR_LAUGHS_GAGS_YUPPTV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2790d143-5874-4146-bf91-9063c52b2f15/manifest.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://streams2.sofast.tv/ptnr-yupptv/title-JUST_FOR_LAUGHS_GAGS_YUPPTV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2790d143-5874-4146-bf91-9063c52b2f15/manifest.m3u8"
+      },
+      {
+        "url": "https://streams2.sofast.tv/sofastplayout/4c727f82-d2ec-4a07-870c-49a6f22ee6f9_0_HLS/master.m3u8"
+      },
+      {
+        "url": "https://dtqutq7lmcchv.cloudfront.net/10001/99991204/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991204",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31185,
@@ -17227,35 +15731,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 31532,
-    "name": "Electric Now",
-    "logo": "https://provider-static.plex.tv/epg/cms/production/7685b801-1ef6-4098-947a-4ccada912e33/Electric_Now_Logo_For_Dark_Background_EN.png",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "US",
-    "url": "https://amg01705-amg01705c1-amgplt0095.playout.now3.amagi.tv/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 31841,
-    "name": "Merit Street",
-    "logo": "https://static.wikia.nocookie.net/logopedia/images/1/1d/Merit_Street_Media_2024_1.svg/revision/latest/scale-to-width-down/512",
-    "group": "Entertainment",
-    "lang": "",
-    "country": "US",
-    "url": "https://d9069ugodwkju.cloudfront.net/Merit_Street.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31661,
@@ -17264,12 +15741,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tablo/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tablo/playlist.m3u8"
+      },
+      {
+        "url": "https://amg01438-ewscripps-amg01438c46-cw-us-2390.playouts.now.amagi.tv/playlist/amg01438-ewscrippscompany-ewscrippsgritxtra-cwus/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31630,
@@ -17279,20 +15763,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2230",
-    "ua": "",
-    "src": "us",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 31893,
-    "name": "Mystery Science Theater 3000",
-    "logo": "https://i.imgur.com/8KWjY4o.png",
-    "group": "Comedy",
-    "lang": "",
-    "country": "US",
-    "url": "https://d1c73nj8qxp55a.cloudfront.net/Mystery_Science_Theater_3000.m3u8",
     "ua": "",
     "src": "us",
     "cat": "entertainment",
@@ -17334,12 +15804,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://amg00779-latv-amg00779c1-cineverse-us-1746.playouts.now.amagi.tv/playlist/amg00779-latvnetworkllc-latv-cineverseus/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg00779-latv-amg00779c1-cineverse-us-1746.playouts.now.amagi.tv/playlist/amg00779-latvnetworkllc-latv-cineverseus/playlist.m3u8"
+      },
+      {
+        "url": "https://amg00779-latv-amg00779c1-latvnetwork-worldwide-1851.playouts.now.amagi.tv/playlist/amg00779-latvnetworkllc-latv-latvnetworkworldwide/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31316,
@@ -17390,12 +15867,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://d56be438.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fR2FtZVNob3dDZW50cmFsX0hMUw/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d56be438.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fR2FtZVNob3dDZW50cmFsX0hMUw/playlist.m3u8"
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991750/hls/playlist.m3u8?ads.xumo_channelId=99991750",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31385,
@@ -17488,12 +15972,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://linear-897.frequency.stream/dist/cineverse/897/hls/master/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://linear-897.frequency.stream/dist/cineverse/897/hls/master/playlist.m3u8"
+      },
+      {
+        "url": "https://cineverse.g-mana.live/media/579fa853-ff49-426e-bc2d-d16ce9b1bdf6/mainManifest.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31709,
@@ -17502,12 +15993,19 @@ const GLOBAL_CHANNELS = [
     "group": "Entertainment",
     "lang": "",
     "country": "US",
-    "url": "https://edge1.lifestreamcdn.com/live/impactroku1/index.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://edge1.lifestreamcdn.com/live/impactroku1/index.m3u8"
+      },
+      {
+        "url": "https://edge1.lifestreamcdn.com/live/impactroku1/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31794,
@@ -17521,20 +16019,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 30095,
-    "name": "AXN Black (Germany)",
-    "logo": "https://i.imgur.com/Peo1QiZ.png",
-    "group": "Movies",
-    "lang": "",
-    "country": "INT",
-    "url": "http://46.244.99.71:8181/stream/35/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-    "src": "int",
-    "cat": "movies",
-    "emoji": "🎥",
     "region": "global"
   },
   {
@@ -17647,7 +16131,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31713,
@@ -17734,20 +16219,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30102,
-    "name": "Az Cinema",
-    "logo": "https://i.imgur.com/B5UN7C8.png",
-    "group": "Movies",
-    "lang": "",
-    "country": "INT",
-    "url": "http://15.204.196.147:22880/CABLE-MAGES-AZCINEMA/video.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "movies",
-    "emoji": "🎥",
-    "region": "global"
-  },
-  {
     "id": 31697,
     "name": "Hot Bench",
     "logo": "https://images.pluto.tv/channels/6036e6e7ac69c400072afca2/colorLogoPNG_1731835667408.png",
@@ -17759,20 +16230,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "entertainment",
     "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 30010,
-    "name": "&TV International",
-    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SYMANDTV/images/LOGO_HD/LOGO_HD_image.png",
-    "group": "Movies",
-    "lang": "",
-    "country": "INT",
-    "url": "https://3f56f997.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9BbmRUVl9ITFM/playlist.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "movies",
-    "emoji": "🎥",
     "region": "global"
   },
   {
@@ -17980,20 +16437,6 @@ const GLOBAL_CHANNELS = [
     "country": "INT",
     "url": "http://88.212.15.50/live/test_film_plus_25p/playlist.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "src": "int",
-    "cat": "movies",
-    "emoji": "🎥",
-    "region": "global"
-  },
-  {
-    "id": 30279,
-    "name": "DUST",
-    "logo": "https://i.imgur.com/FxYhME9.png",
-    "group": "Movies",
-    "lang": "",
-    "country": "INT",
-    "url": "https://dqi7ayt2o24fn.cloudfront.net/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "movies",
     "emoji": "🎥",
@@ -18518,20 +16961,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30520,
-    "name": "MBC Bollywood",
-    "logo": "https://i.imgur.com/TTAGFHG.png",
-    "group": "Movies",
-    "lang": "",
-    "country": "INT",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "movies",
-    "emoji": "🎥",
-    "region": "global"
-  },
-  {
     "id": 30620,
     "name": "Novelisima",
     "logo": "https://i.imgur.com/8dUS3Ih.png",
@@ -18613,7 +17042,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "movies",
     "emoji": "🎥",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30515,
@@ -19134,20 +17564,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30936,
-    "name": "Tlnovelas Latin America",
-    "logo": "https://i.imgur.com/Rvm38Mu.png",
-    "group": "Series",
-    "lang": "",
-    "country": "INT",
-    "url": "http://138.121.15.230:9002/TELENOVELAS/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "movies",
-    "emoji": "🎥",
-    "region": "global"
-  },
-  {
     "id": 30744,
     "name": "Pluto TV Series de Crimen",
     "logo": "https://images.pluto.tv/channels/655f62ff954b020008c91ec6/colorLogoPNG.png",
@@ -19509,7 +17925,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "movies",
     "emoji": "🎥",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31005,
@@ -19626,7 +18043,7 @@ const GLOBAL_CHANNELS = [
   {
     "id": 31081,
     "name": "30A TV Classic Movies",
-    "logo": "",
+    "logo": "https://babaktv.com/wp-content/uploads/2023/09/30A-Classi-Movies.jpeg",
     "group": "Movies",
     "lang": "",
     "country": "US",
@@ -19645,20 +18062,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://amg00353-lionsgatestudio-arewethereyet-samsunguk-6h2ju.amagi.tv/playlist/amg00353-lionsgatestudio-arewethereyet-samsunguk/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "movies",
-    "emoji": "🎥",
-    "region": "global"
-  },
-  {
-    "id": 31180,
-    "name": "Always Funny Videos",
-    "logo": "https://i.imgur.com/vfdN5Xl.png",
-    "group": "Series",
-    "lang": "",
-    "country": "US",
-    "url": "https://d24l3uppudokci.cloudfront.net/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "movies",
@@ -19770,25 +18173,11 @@ const GLOBAL_CHANNELS = [
     "group": "Series",
     "lang": "",
     "country": "US",
-    "url": "https://d1ik2p49apxqjf.cloudfront.net/playlist.m3u8",
+    "url": "https://linear-458.frequency.stream/dist/xumo/458/hls/master/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "movies",
     "emoji": "🎥",
-    "region": "global"
-  },
-  {
-    "id": 30023,
-    "name": "Adria Music Television",
-    "logo": "https://i.imgur.com/QoDpnKg.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://adriaapp.b-cdn.net/1080p/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
     "region": "global"
   },
   {
@@ -19890,20 +18279,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30525,
-    "name": "MCM Pop",
-    "logo": "https://i.imgur.com/j31lBL7.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "http://176.65.153.78:8201/play/a070/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
     "id": 30091,
     "name": "Avang TV",
     "logo": "https://i.imgur.com/3I1n7fO.png",
@@ -19952,12 +18327,18 @@ const GLOBAL_CHANNELS = [
     "group": "Movies;Series",
     "lang": "",
     "country": "US",
-    "url": "https://jmp2.uk/plu-68487fb3f212bedacf5a53e3.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "movies",
     "emoji": "🎥",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://jmp2.uk/plu-68487fb3f212bedacf5a53e3.m3u8"
+      },
+      {
+        "url": "https://amg00353-amg00353c49-lg-us-7640.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-50centaction-lgus/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 31086,
@@ -20011,34 +18392,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://jmp2.uk/plu-64dab1f835425100080e1e7b.m3u8",
     "ua": "",
     "src": "us",
-    "cat": "movies",
-    "emoji": "🎥",
-    "region": "global"
-  },
-  {
-    "id": 30475,
-    "name": "KN Music TV",
-    "logo": "https://www.knmusictv.com/wp-content/uploads/2026/01/LOGO2112.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 30882,
-    "name": "Star Trek: The Original Series (Germany)",
-    "logo": "https://images.pluto.tv/channels/69776b58036e883f39e5ab8a/colorLogoPNG_1769434091096.png",
-    "group": "Movies;Series",
-    "lang": "",
-    "country": "INT",
-    "url": "https://jmp2.uk/plu-69776b58036e883f39e5ab8a.m3u8",
-    "ua": "",
-    "src": "int",
     "cat": "movies",
     "emoji": "🎥",
     "region": "global"
@@ -20156,34 +18509,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30443,
-    "name": "HTV Argentina",
-    "logo": "https://i.imgur.com/NlKFNHS.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "http://45.134.141.161:2200/ARG/HTV/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 30535,
-    "name": "Mi Musica Reggaeton",
-    "logo": "https://i.imgur.com/MMb9u4u.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "http://181.78.12.119:16123/play/ch53/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
     "id": 30765,
     "name": "PMC",
     "logo": "https://i.imgur.com/AbrHI7K.png",
@@ -20191,20 +18516,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "https://pmchls.wns.live/hls/stream.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 30637,
-    "name": "One Adria",
-    "logo": "https://i.imgur.com/NYkMamU.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://oneadriaapp.b-cdn.net/1080p/index.m3u8",
     "ua": "",
     "src": "int",
     "cat": "music",
@@ -20366,20 +18677,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31050,
-    "name": "XITE Reggae Vibes",
-    "logo": "https://provider-static.plex.tv/epg/cms/production/c7506335-967f-46a9-917a-2a35475cd96c/xitereggaevibes_logo_light_-_Arlette_FiranRDX.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://dw2m7yrngfg8c.cloudfront.net/XITE_Reggae_Vibes.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
     "id": 30551,
     "name": "MTV Biggest Pop LatAm",
     "logo": "https://images.pluto.tv/channels/6047fbdbbb776a0007e7f2ff/colorLogoPNG.png",
@@ -20389,20 +18686,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://jmp2.uk/plu-6047fabfce6e8e00070bcc9f.m3u8",
     "ua": "",
     "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 31222,
-    "name": "AXS TV",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/AXS_TV_logo.svg/960px-AXS_TV_logo.svg.png",
-    "group": "Music",
-    "lang": "",
-    "country": "US",
-    "url": "https://tvsen3.aynaott.com/P2fJzfsg/index.m3u8",
-    "ua": "",
-    "src": "us",
     "cat": "music",
     "emoji": "🎵",
     "region": "global"
@@ -20506,20 +18789,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31039,
-    "name": "Vision Beats",
-    "logo": "https://i.imgur.com/lxR5FKh.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "http://a-edge.bliscdn.com/Visionbeats/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
     "id": 31041,
     "name": "Warner Channel South",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Warner_Channel_2026.svg/960px-Warner_Channel_2026.svg.png",
@@ -20541,20 +18810,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://30a-tv.com/music.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 32414,
-    "name": "Vevo Hip Hop",
-    "logo": "https://i.imgur.com/Lbc9cYw.png",
-    "group": "Music",
-    "lang": "",
-    "country": "US",
-    "url": "https://d3vgs3ro3x6v8a.cloudfront.net/Vevo_Hip_Hop.m3u8",
     "ua": "",
     "src": "us",
     "cat": "music",
@@ -20652,12 +18907,18 @@ const GLOBAL_CHANNELS = [
     "group": "Music",
     "lang": "",
     "country": "INT",
-    "url": "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814594/hls/master.m3u8?ads.xumo_channelId=88814594",
-    "ua": "",
     "src": "int",
     "cat": "music",
     "emoji": "🎵",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814594/hls/master.m3u8?ads.xumo_channelId=88814594"
+      },
+      {
+        "url": "https://lotus.stingray.com/manifest/ose-185ads-montreal/samsungtvplus/master.m3u8"
+      }
+    ]
   },
   {
     "id": 30365,
@@ -20716,34 +18977,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31888,
-    "name": "MTV Live",
-    "logo": "https://i.imgur.com/3UByLqb.png",
-    "group": "Music",
-    "lang": "",
-    "country": "US",
-    "url": "http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 31049,
-    "name": "XITE Nuevo Latino",
-    "logo": "https://i.imgur.com/2qyl2y3.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://d3bsgqzbpkrvbb.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-w288eaw03izg1/XITE_Nuevo_Latino.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
     "id": 30845,
     "name": "Slager Muzika",
     "logo": "https://i.imgur.com/hKdXwrW.png",
@@ -20751,20 +18984,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "https://stream-23.mazana.tv/slagrmuzika.m3u8s",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 31048,
-    "name": "XITE 90's Throwback",
-    "logo": "https://i.imgur.com/vwpOzuz.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://d284aawtm5vi48.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-fjdfi2br1jtq7/XITE_90s_Throwback.m3u8",
     "ua": "",
     "src": "int",
     "cat": "music",
@@ -20806,26 +19025,19 @@ const GLOBAL_CHANNELS = [
     "group": "Music",
     "lang": "",
     "country": "US",
-    "url": "https://cmc-cmctv-cineverse.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "music",
     "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 31051,
-    "name": "XITE Siempre Latino",
-    "logo": "https://i.imgur.com/bwmIEgG.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://d1xc25jm9e0l4b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-xplkt8i7m24dc/XITE_Siempre_Latino.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://cmc-cmctv-cineverse.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://cmc-ono.amagi.tv/hls/amagi_hls_data_cmcAAAAAA-cmc-ono/CDN/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30381,
@@ -20946,26 +19158,18 @@ const GLOBAL_CHANNELS = [
     "group": "Music",
     "lang": "",
     "country": "US",
-    "url": "https://amg00600-amg00600c1-thecountrynetwork-us-5497.playouts.now.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "music",
     "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 30310,
-    "name": "ESPN Latin America Colombia",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "INT",
-    "url": "http://181.78.211.244:8005/play/a08q/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg00600-amg00600c1-thecountrynetwork-us-5497.playouts.now.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://a-cdn.klowdtv.com/live2/countrytv_720p/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 30400,
@@ -20980,9 +19184,7 @@ const GLOBAL_CHANNELS = [
     "cat": "sports",
     "emoji": "⚽",
     "region": "global",
-    "mirrors": [
-      "https://d2icntm6fhxrry.cloudfront.net/master.m3u8"
-    ]
+    "proxy": true
   },
   {
     "id": 31138,
@@ -21019,12 +19221,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "INT",
-    "url": "https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951269/hls/playlist.m3u8?ads.xumo_channelId=99951269",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30223,
@@ -21047,12 +19256,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "INT",
-    "url": "https://amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-rakutenus/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-rakutenus/playlist.m3u8"
+      },
+      {
+        "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-5f90ebc726350a002d40b136.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30960,
@@ -21117,12 +19333,18 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "INT",
-    "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8"
+      },
+      {
+        "url": "https://2a7ce3b9.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 30339,
@@ -21173,12 +19395,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "INT",
-    "url": "https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8"
+      },
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01074-fueltv-fueltvuseng-teleup/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31427,
@@ -21229,12 +19458,19 @@ const GLOBAL_CHANNELS = [
     "group": "Music",
     "lang": "",
     "country": "US",
-    "url": "https://livestream.liveone.com/lc1/p1.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "music",
     "emoji": "🎵",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://livestream.liveone.com/lc1/p1.m3u8"
+      },
+      {
+        "url": "https://dai.google.com/linear/hls/event/xC8SDBfbTKCTCa20kFJQXQ/master.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31245,
@@ -21248,10 +19484,7 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global",
-    "mirrors": [
-      "https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8"
-    ]
+    "region": "global"
   },
   {
     "id": 30341,
@@ -21316,12 +19549,18 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8"
+      },
+      {
+        "url": "https://bein-esp-klowdtv.amagi.tv/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 30343,
@@ -21352,20 +19591,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30972,
-    "name": "Tropical Moon Urban TV",
-    "logo": "https://i.imgur.com/WcM7BP5.png",
-    "group": "Music",
-    "lang": "",
-    "country": "INT",
-    "url": "https://sistemastr.tropicalmoonmedia.com/live/D8E123ACA054EF85B153C354A481A406/4.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "music",
-    "emoji": "🎵",
-    "region": "global"
-  },
-  {
     "id": 30393,
     "name": "Glory Kickboxing Poland",
     "logo": "https://i.imgur.com/tS7Ub7i.png",
@@ -21391,20 +19616,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 32233,
-    "name": "Stryk TV",
-    "logo": "https://i.imgur.com/rKkHhkX.png",
-    "group": "Music",
-    "lang": "",
-    "country": "US",
-    "url": "https://fffffff110156200.tvustream.com:8298/ryfy.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "music",
-    "emoji": "🎵",
     "region": "global"
   },
   {
@@ -21526,12 +19737,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://pac12-firetv.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://pac12-firetv.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://amg00384-amg00384c1-freelivesports-emea-7308.playouts.now.amagi.tv/playlist/amg00384-pac12-pac12-freelivesportsemea/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31530,
@@ -21545,20 +19763,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "music",
     "emoji": "🎵",
-    "region": "global"
-  },
-  {
-    "id": 31824,
-    "name": "Marquee Sports Network",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Marquee_Sports_Network_Logo.svg/960px-Marquee_Sports_Network_Logo.svg.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "US",
-    "url": "https://tvsen6.aynaott.com/MarqueeSportsNetwork/index.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "sports",
-    "emoji": "⚽",
     "region": "global"
   },
   {
@@ -21624,12 +19828,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8"
+      },
+      {
+        "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-605a309dc5acdc002c7a20aa.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32119,
@@ -21708,12 +19919,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8"
+      },
+      {
+        "url": "https://d3d85c7qkywguj.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/FiteTV-Nuestra/263.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32045,
@@ -21722,12 +19940,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8"
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991281/hls/playlist.m3u8?ads.xumo_channelId=99991281",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31904,
@@ -21736,7 +19961,7 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "http://23.237.104.106:8080/USA_NBA/index.m3u8",
+    "url": "https://amg00556-amg00556c3-firetv-us-6060.playouts.now.amagi.tv/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "sports",
@@ -21806,12 +20031,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8"
+      },
+      {
+        "url": "https://unbeaten-tcl.amagi.tv/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31651,
@@ -21946,12 +20178,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008"
+      },
+      {
+        "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951253/hls/master.m3u8?ads.xumo_channelId=99951253",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31970,
@@ -21960,15 +20199,12 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://aegis-cloudfront-1.tubi.video/1f4cbb33-cb23-40ab-b54b-2965cc551b32/playlist.m3u8",
+    "url": "https://nhl-firetv.amagi.tv/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global",
-    "mirrors": [
-      "https://nhl-firetv.amagi.tv/playlist.m3u8"
-    ]
+    "region": "global"
   },
   {
     "id": 31671,
@@ -21977,12 +20213,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8"
+      },
+      {
+        "url": "https://6788041e31d84d16a8543d7183a2dd42.mediatailor.us-east-1.amazonaws.com/v1/master/385c85a93929f94966d0fb186fc33b431e6f1eb9/OneStudio_HBCUgo_Prod/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32470,
@@ -22033,12 +20276,22 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://sportsgrid-tribal.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://sportsgrid-tribal.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8"
+      },
+      {
+        "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-5ef11485d33ab9004048a1ca.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32745,
@@ -22049,34 +20302,6 @@ const GLOBAL_CHANNELS = [
     "country": "SPORTS",
     "url": "http://88.212.7.14/live/arena4/index.m3u8",
     "ua": "",
-    "src": "sports",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 32746,
-    "name": "Arena Sport 1",
-    "logo": "https://i.imgur.com/2qf67zW.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "SPORTS",
-    "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3",
-    "src": "sports",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 32748,
-    "name": "Arena Sport 2",
-    "logo": "https://i.imgur.com/Yq3Jf19.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "SPORTS",
-    "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3",
     "src": "sports",
     "cat": "sports",
     "emoji": "⚽",
@@ -22117,12 +20342,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://jmp2.uk/plu-60d39387706fe50007fda8e8.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://jmp2.uk/plu-60d39387706fe50007fda8e8.m3u8"
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951388/hls/playlist.m3u8?ads.xumo_channelId=99951388",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32195,
@@ -22167,20 +20399,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31249,
-    "name": "BEK Sports West",
-    "logo": "https://i.imgur.com/1l3t5jd.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "US",
-    "url": "https://cdn3.wowza.com/5/ZWQ1K2NYTmpFbGsr/BEK-WOWZA-1/smil:BEKPRIMEW.smil/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
     "id": 32581,
     "name": "DAZN Combat",
     "logo": "https://i.postimg.cc/VsW3Jsrz/logo-DAZN-Combat.png",
@@ -22201,29 +20419,17 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "",
     "country": "US",
-    "url": "https://a-cdn.klowdtv.com/live3/swervewomenssports_720p/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 30945,
-    "name": "TNT Sports (Argentina)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/960px-TNT_Sports_2021_logo.svg.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "INT",
-    "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/86.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "sports",
-    "emoji": "⚽",
     "region": "global",
-    "mirrors": [
-      "http://205.235.6.29:8000/play/a0xa/index.m3u8",
-      "http://209.45.101.130:8040/play/a03s/index.m3u8"
+    "servers": [
+      {
+        "url": "https://a-cdn.klowdtv.com/live3/swervewomenssports_720p/playlist.m3u8"
+      },
+      {
+        "url": "https://linear-253.frequency.stream/dist/xumo/253/hls/master/playlist.m3u8"
+      }
     ]
   },
   {
@@ -22266,7 +20472,8 @@ const GLOBAL_CHANNELS = [
     "src": "sports",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30642,
@@ -22320,34 +20527,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
     "ua": "",
     "src": "sports",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 32599,
-    "name": "Eurosport 2 UK",
-    "logo": "https://i.imgur.com/f56dHgR.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "UK",
-    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_en/live.livx/playlist.m3u8",
-    "ua": "",
-    "src": "uk",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 32598,
-    "name": "Eurosport 1 UK",
-    "logo": "https://i.imgur.com/olQJgm7.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "UK",
-    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1_en/live.livx/playlist.m3u8",
-    "ua": "",
-    "src": "uk",
     "cat": "sports",
     "emoji": "⚽",
     "region": "global"
@@ -22437,20 +20616,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 32764,
-    "name": "Belarus-5",
-    "logo": "https://i.imgur.com/NJsRFud.png",
-    "group": "Sports",
-    "lang": "",
-    "country": "SPORTS",
-    "url": "https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8",
-    "ua": "",
-    "src": "sports",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
     "id": 32357,
     "name": "TVS Classic Sports",
     "logo": "https://i.imgur.com/auR0Mi6.png",
@@ -22462,7 +20627,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 32375,
@@ -22686,7 +20852,8 @@ const GLOBAL_CHANNELS = [
     "src": "sports",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30502,
@@ -22711,20 +20878,6 @@ const GLOBAL_CHANNELS = [
     "country": "INT",
     "url": "http://88.212.15.50/live/test_ngw/playlist.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "src": "int",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 30430,
-    "name": "History 2 Latin America",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/History2_logo_%282022%29.svg/500px-History2_logo_%282022%29.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "INT",
-    "url": "http://138.121.15.230:9002/HISTORY-2/index.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "documentary",
     "emoji": "🎞️",
@@ -22891,12 +21044,19 @@ const GLOBAL_CHANNELS = [
     "group": "Documentary",
     "lang": "",
     "country": "US",
-    "url": "https://d2ah48mnofquik.cloudfront.net/Backstage.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "documentary",
     "emoji": "🎞️",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/fuseAAAAA-fusexl/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://fuse-backstage-xumo.amagi.tv/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 30870,
@@ -23067,20 +21227,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31296,
-    "name": "BritBox Mysteries",
-    "logo": "https://i.imgur.com/PJdzoLN.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "US",
-    "url": "https://aegis-cloudfront-1.tubi.video/c95700f8-e51c-4a36-ad46-56f70fc9f1d9/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 30805,
     "name": "RT Documentary",
     "logo": "https://i.imgur.com/aeu5zIC.png",
@@ -23092,21 +21238,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "documentary",
     "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 30432,
-    "name": "History Asia",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "INT",
-    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=9856",
-    "ua": "",
-    "src": "int",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 32582,
@@ -23130,20 +21263,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://jmp2.uk/plu-62e92392a3e6270007f562e8.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 31817,
-    "name": "Lucky Dog",
-    "logo": "https://i.imgur.com/1j4gwL3.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "US",
-    "url": "https://d3j95sejv6mybj.cloudfront.net/Lucky_Dog.m3u8",
     "ua": "",
     "src": "us",
     "cat": "documentary",
@@ -23230,20 +21349,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://jmp2.uk/plu-5be1c3f9851dd5632e2c91b2.m3u8",
     "ua": "",
     "src": "int",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 33118,
-    "name": "CCTV-9",
-    "logo": "https://i.imgur.com/3tivvMm.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://xykt-fix.github.io/Y77.m3u8",
-    "ua": "",
-    "src": "documentary",
     "cat": "documentary",
     "emoji": "🎞️",
     "region": "global"
@@ -23367,12 +21472,18 @@ const GLOBAL_CHANNELS = [
     "group": "Documentary",
     "lang": "",
     "country": "US",
-    "url": "https://f82e592c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQ3JpbWUzNjBfSExT/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "documentary",
     "emoji": "🎞️",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://f82e592c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQ3JpbWUzNjBfSExT/playlist.m3u8"
+      },
+      {
+        "url": "https://94a3e237.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0NyaW1lMzYwX0hMUw/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 31485,
@@ -23781,20 +21892,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33146,
-    "name": "History (Poland)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "http://92.114.85.87:8015/play/a00c/index.m3u8",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 32603,
     "name": "FBI Files",
     "logo": "https://i.imgur.com/vzYDSLo.png",
@@ -23804,20 +21901,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://jmp2.uk/plu-62bdaa32a1b2fd00076693e8.m3u8",
     "ua": "",
     "src": "uk",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 33131,
-    "name": "EPlanet TV",
-    "logo": "",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://eplhls.wns.live/hls/stream.m3u8",
-    "ua": "",
-    "src": "documentary",
     "cat": "documentary",
     "emoji": "🎞️",
     "region": "global"
@@ -23949,20 +22032,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33154,
-    "name": "Investigation Discovery (France)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "http://192.99.186.30/stream/81/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 33125,
     "name": "Detetives Medicos",
     "logo": "https://images.pluto.tv/channels/638df93ae2f2a3000737c168/colorLogoPNG.png",
@@ -23970,20 +22039,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "DOCUMENTARY",
     "url": "https://jmp2.uk/plu-638df93ae2f2a3000737c168.m3u8",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 33173,
-    "name": "National Geographic (Poland)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "http://92.114.85.87:8006/play/a00a/index.m3u8",
     "ua": "",
     "src": "documentary",
     "cat": "documentary",
@@ -24047,20 +22102,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33179,
-    "name": "National Geographic Wild (Romania)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://flash1.bogulus1.cfd/wild/usergenr9qsi5gt.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 31212,
     "name": "Atlas",
     "logo": "https://whiplash.cc/assets/img/channels/atlas.png",
@@ -24089,20 +22130,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33185,
-    "name": "NatureTime ES",
-    "logo": "https://i.imgur.com/72JmyjM.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://shls-live-ak.akamaized.net/out/v1/b06a89a463764d3688cda337d40dc5bf/index.m3u8",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 33123,
     "name": "Crimen & Historia",
     "logo": "https://images.pluto.tv/channels/64ddcbb14c5ed80008fad416/colorLogoPNG.png",
@@ -24124,20 +22151,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "DOCUMENTARY",
     "url": "https://jmp2.uk/plu-67517f923a61d40008c451f0.m3u8",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 33160,
-    "name": "kabel eins Doku",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Kabel_eins_Doku_Logo_2016.svg/960px-Kabel_eins_Doku_Logo_2016.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://s6.hopslan.com/dokuX/index.m3u8",
     "ua": "",
     "src": "documentary",
     "cat": "documentary",
@@ -24201,20 +22214,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33158,
-    "name": "Istoriya",
-    "logo": "https://i.imgur.com/eEjPail.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://fs.uplink.kz/istoriya/mono.m3u8?token=onlinetv",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 33165,
     "name": "N24 Doku",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/N24Doku.svg/960px-N24Doku.svg.png",
@@ -24257,48 +22256,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33219,
-    "name": "Polsat Viasat Nature",
-    "logo": "https://i.imgur.com/TUcM0oS.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "http://92.114.85.87:8016/play/a004/index.m3u8",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 33217,
-    "name": "Polsat Viasat Explore",
-    "logo": "https://i.imgur.com/gDlqO9h.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "http://92.114.85.87:8014/play/a00g/index.m3u8",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 33180,
-    "name": "National Geographic Wild (Russia)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://fs.uplink.kz/nat_geo_wild/mono.m3u8?token=onlinetv",
-    "ua": "",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 33184,
     "name": "NatureTime",
     "logo": "https://i.imgur.com/72JmyjM.png",
@@ -24324,7 +22281,8 @@ const GLOBAL_CHANNELS = [
     "src": "documentary",
     "cat": "documentary",
     "emoji": "🎞️",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 33194,
@@ -24775,34 +22733,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33182,
-    "name": "National Geographic Wild (Turkiye)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://nord.ayakkabiparti.lol/natgeowild/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
-    "id": 33115,
-    "name": "BBC Earth Turkiye",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://nord.ayakkabiparti.lol/bbc/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
-    "region": "global"
-  },
-  {
     "id": 31231,
     "name": "BATV Educational Channel",
     "logo": "https://i.imgur.com/eDoJqtg.png",
@@ -24814,20 +22744,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 33175,
-    "name": "National Geographic (Turkiye)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
-    "group": "Documentary",
-    "lang": "",
-    "country": "DOCUMENTARY",
-    "url": "https://nord.ayakkabiparti.lol/natgeo/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "src": "documentary",
-    "cat": "documentary",
-    "emoji": "🎞️",
     "region": "global"
   },
   {
@@ -24935,12 +22851,19 @@ const GLOBAL_CHANNELS = [
     "group": "Education",
     "lang": "",
     "country": "US",
-    "url": "https://create.lls.pbs.org/index.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://create.lls.pbs.org/index.m3u8"
+      },
+      {
+        "url": "https://create.lls.pbs.org/index_1080p.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31567,
@@ -24982,21 +22905,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 31457,
-    "name": "CreaTV Channel 28",
-    "logo": "https://i.imgur.com/rvQdzL1.png",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://reflect-creatv.cablecast.tv/live-14/live/live.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31768,
@@ -25006,20 +22916,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://reflect-channel36-la.cablecast.tv/live-3/live/stream-1/live.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 31417,
-    "name": "Cloudflare TV",
-    "logo": "https://i.imgur.com/l4m0is8.jpeg",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://cloudflare.tv/hls/live.m3u8",
     "ua": "",
     "src": "us",
     "cat": "education",
@@ -25055,20 +22951,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31744,
-    "name": "KCAT",
-    "logo": "https://i.imgur.com/ZAypRkk.png",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://reflect-kcat-live.cablecast.tv/live-2/live/live.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
-  },
-  {
     "id": 31568,
     "name": "FNX KVCR-DT",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/FNX_Web_Logo.png",
@@ -25080,7 +22962,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31783,
@@ -25090,20 +22973,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://livestream.telvue.com/leominster2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 32473,
-    "name": "WPS-TV",
-    "logo": "https://i.imgur.com/zwzmwse.jpg",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://2-fss-2.streamhoster.com/pl_120/amlst:203530-1426406/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "education",
@@ -25125,20 +22994,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31687,
-    "name": "HKTV",
-    "logo": "https://i.imgur.com/AYzdlMz.png",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://reflect-hktv.cablecast.tv/live-3/live/live.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
-  },
-  {
     "id": 31608,
     "name": "Fox Soul",
     "logo": "https://i.imgur.com/YIamDGn.png",
@@ -25146,20 +23001,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://foxsoul-vizio.amagi.tv/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 31865,
-    "name": "Monroe Community Media Education Channel",
-    "logo": "https://i.imgur.com/gS4x0uX.png",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://reflect-monroe-public-access.cablecast.tv/live-4/live/live.m3u8",
     "ua": "",
     "src": "us",
     "cat": "education",
@@ -25178,7 +23019,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31897,
@@ -25234,7 +23076,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 32505,
@@ -25321,20 +23164,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30151,
-    "name": "Cartoonito CEE",
-    "logo": "https://i.imgur.com/9MrzLb1.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "INT",
-    "url": "http://193.33.39.108:9019/play/a00t",
-    "ua": "",
-    "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
     "id": 32468,
     "name": "World Channel WGTV",
     "logo": "https://worldchannel.org/static/images/logo-world-channel.png",
@@ -25377,20 +23206,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30058,
-    "name": "Amani TV",
-    "logo": "https://i.imgur.com/0cY4K7G.png",
-    "group": "Culture",
-    "lang": "",
-    "country": "INT",
-    "url": "https://goccn.cloud/hls/amanitv/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "education",
-    "emoji": "📚",
-    "region": "global"
-  },
-  {
     "id": 30248,
     "name": "Disney Channel (Hungary)",
     "logo": "https://i.imgur.com/aOa73uT.png",
@@ -25399,20 +23214,6 @@ const GLOBAL_CHANNELS = [
     "country": "INT",
     "url": "http://88.212.7.14/live/disney_channel_hun/index.m3u8",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 30107,
-    "name": "BabyFirst Spanish",
-    "logo": "https://i.imgur.com/WxLHBwu.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "INT",
-    "url": "http://168.196.127.137:6001/play/a06j/index.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "kids",
     "emoji": "🧸",
@@ -25444,20 +23245,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 30247,
-    "name": "Disney Channel (Germany)",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3d/2022_Disney_Channel_logo.svg",
-    "group": "Kids",
-    "lang": "",
-    "country": "INT",
-    "url": "https://s6.hopslan.com/disneyX/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
     "region": "global"
   },
   {
@@ -25528,21 +23315,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 30140,
-    "name": "Carousel International",
-    "logo": "https://i.imgur.com/DnlngRZ.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "INT",
-    "url": "https://fs.uplink.kz/karusel/mono.m3u8?token=onlinetv",
-    "ua": "",
-    "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30143,
@@ -25556,20 +23330,6 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 31838,
-    "name": "MCPSS TV",
-    "logo": "https://i.imgur.com/qo5sk1g.png",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://5b200f5268ceb.streamlock.net/MCPSS/MCPSS247.smil/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
     "region": "global"
   },
   {
@@ -25713,20 +23473,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30253,
-    "name": "Disney Channel Latin America Panregional HD",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg",
-    "group": "Animation;Kids",
-    "lang": "",
-    "country": "INT",
-    "url": "http://45.134.141.161:2200/ARG/Disney_Channel/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
     "id": 30270,
     "name": "Drake & Josh",
     "logo": "https://images.pluto.tv/channels/65a67c494a10d800085cab06/colorLogoPNG.png",
@@ -25766,20 +23512,6 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 31761,
-    "name": "KOCT Channel 19",
-    "logo": "https://i.imgur.com/6C71KwP.png",
-    "group": "Education",
-    "lang": "",
-    "country": "US",
-    "url": "https://securestream10.champds.com/LIVE/KOCTCALIVE2/KOCTCALIVE2.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "education",
-    "emoji": "📚",
     "region": "global"
   },
   {
@@ -25873,26 +23605,13 @@ const GLOBAL_CHANNELS = [
     "group": "Kids",
     "lang": "",
     "country": "INT",
-    "url": "https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8",
+    "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=37",
     "ua": "",
     "src": "int",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 30566,
-    "name": "Multilandia",
-    "logo": "https://i.imgur.com/ccwijY0.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "INT",
-    "url": "https://fs.uplink.kz/multilandia/mono.m3u8?token=onlinetv",
-    "ua": "",
-    "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30276,
@@ -26004,7 +23723,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30610,
@@ -26041,12 +23761,19 @@ const GLOBAL_CHANNELS = [
     "group": "Kids",
     "lang": "",
     "country": "US",
-    "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/04072b68-dc6a-4d5e-98af-f356ba8d5063/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/04072b68-dc6a-4d5e-98af-f356ba8d5063/playlist.m3u8"
+      },
+      {
+        "url": "https://amg00350-bratstudio-amg00350c1-ottstudios-northamerica-783.playouts.now.amagi.tv/playlist/amg00350-bratstudiofast-brat-ottstudiosnorthamerica/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30618,
@@ -26175,20 +23902,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 30950,
-    "name": "Tooncast Argentina",
-    "logo": "https://i.imgur.com/3yXRbQy.png",
-    "group": "Animation;Kids",
-    "lang": "",
-    "country": "INT",
-    "url": "http://45.134.141.161:2200/ARG/Tooncast/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
     "id": 30948,
     "name": "Tom And Jerry",
     "logo": "https://gia.tv/streams/pptv/208314.jpg?1750373428",
@@ -26223,12 +23936,18 @@ const GLOBAL_CHANNELS = [
     "group": "Kids",
     "lang": "",
     "country": "US",
-    "url": "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://newidco-babysharktv-1-eu.rakuten.wurl.tv/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 30951,
@@ -26301,20 +24020,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31640,
-    "name": "Giggle Mug",
-    "logo": "https://i.imgur.com/NbNHJXo.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "US",
-    "url": "https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
     "id": 32162,
     "name": "Ryan and Friends",
     "logo": "https://i.imgur.com/jcIprmt.png",
@@ -26354,7 +24059,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31059,
@@ -26399,20 +24105,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31895,
-    "name": "Naruto",
-    "logo": "https://i.imgur.com/M8X3Kvc.png",
-    "group": "Animation",
-    "lang": "",
-    "country": "US",
-    "url": "https://d21vn5eki5qsdi.cloudfront.net/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
     "id": 31508,
     "name": "Disney Channel (United States)",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/2024_Disney_Channel_text_logo.svg/960px-2024_Disney_Channel_text_logo.svg.png",
@@ -26441,20 +24133,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 32097,
-    "name": "pocket.watch",
-    "logo": "https://i.imgur.com/T0V90Lz.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "US",
-    "url": "https://dl74gpgmnb7i8.cloudfront.net/pocketwatch_GameOn.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
     "id": 31830,
     "name": "MBC 3 USA",
     "logo": "https://i.imgur.com/PVt8OPN.png",
@@ -26462,20 +24140,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "US",
     "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 31566,
-    "name": "FMH Kids",
-    "logo": "https://img-evg3.tv360.bitel.com.pe/peru-image/2024/12/31/22/1735657792230/b870c45f862d_480_270.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "US",
-    "url": "http://38.87.224.19:2220/play/a03u/index.m3u8",
     "ua": "",
     "src": "us",
     "cat": "kids",
@@ -26531,12 +24195,19 @@ const GLOBAL_CHANNELS = [
     "group": "Kids",
     "lang": "",
     "country": "US",
-    "url": "https://lightning-fnf-samsungaus.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://lightning-fnf-samsungaus.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-kartoonchannel-samsungnz/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30955,
@@ -26587,12 +24258,18 @@ const GLOBAL_CHANNELS = [
     "group": "Kids",
     "lang": "",
     "country": "US",
-    "url": "https://playworksdigital-ninjakidztv-1-us.vizio.wurl.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://playworksdigital-ninjakidztv-1-us.vizio.wurl.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://playworksdigital-ninjakidztv-1-us.xumo.wurl.tv/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 31782,
@@ -26674,20 +24351,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://jmp2.uk/plu-5c5c2b9d8002db3c3e0b1c6d.m3u8",
     "ua": "",
     "src": "int",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 32227,
-    "name": "Starz Kids & Family",
-    "logo": "https://i.imgur.com/eE9FzEP.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "US",
-    "url": "http://23.237.104.106:8080/USA_STARZ_FAMILY/index.m3u8",
-    "ua": "",
-    "src": "us",
     "cat": "kids",
     "emoji": "🧸",
     "region": "global"
@@ -26797,12 +24460,19 @@ const GLOBAL_CHANNELS = [
     "group": "Kids",
     "lang": "",
     "country": "US",
-    "url": "https://dltiqboxjw21d.cloudfront.net/index.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://dltiqboxjw21d.cloudfront.net/index.m3u8"
+      },
+      {
+        "url": "https://jmp2.uk/stvp-GBBC4300005AL",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 31997,
@@ -27057,20 +24727,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33761,
-    "name": "Afarin Baxcha",
-    "logo": "https://i.postimg.cc/4xRkBDRx/Afarin-Baxcha-200.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "KIDS",
-    "url": "https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8",
-    "ua": "",
-    "src": "kids",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
     "id": 32051,
     "name": "Placid",
     "logo": "https://static.wikitide.net/indietvwiki/0/03/Placid_(2026).svg",
@@ -27092,20 +24748,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DMAX/CMAF/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 30262,
-    "name": "DMAX (Germany) HD",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/DMAX_BLACK.svg/960px-DMAX_BLACK.svg.png",
-    "group": "Lifestyle",
-    "lang": "",
-    "country": "INT",
-    "url": "https://s6.hopslan.com/dmaxX/index.m3u8",
     "ua": "",
     "src": "int",
     "cat": "lifestyle",
@@ -27148,20 +24790,6 @@ const GLOBAL_CHANNELS = [
     "lang": "",
     "country": "INT",
     "url": "http://15.204.246.24:8080/ElGourmetHD/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 30898,
-    "name": "Tastemade en Espanol",
-    "logo": "https://i.imgur.com/8s6aRwv.png",
-    "group": "Cooking",
-    "lang": "",
-    "country": "INT",
-    "url": "https://tastemadees16us-xumo.amagi.tv/playlist.m3u8",
     "ua": "",
     "src": "int",
     "cat": "lifestyle",
@@ -27231,12 +24859,18 @@ const GLOBAL_CHANNELS = [
     "group": "Lifestyle",
     "lang": "",
     "country": "US",
-    "url": "https://amg02333-pbs-amg02333c1-samsung-au-1253.playouts.now.amagi.tv/PBSD-AntiquesRoadTripSF-samsung/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg02333-pbs-amg02333c1-samsung-au-1253.playouts.now.amagi.tv/PBSD-AntiquesRoadTripSF-samsung/playlist.m3u8"
+      },
+      {
+        "url": "https://amg02333-pbs-amg02333c9-firetv-us-4249.playouts.now.amagi.tv/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 31208,
@@ -27250,7 +24884,8 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30333,
@@ -27264,49 +24899,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 33774,
-    "name": "Balapan",
-    "logo": "https://vote.rtrk.kz/img/balapan-logo.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "KIDS",
-    "url": "https://fs.uplink.kz/balapan/mono.m3u8?token=onlinetv",
-    "ua": "",
-    "src": "kids",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 30652,
-    "name": "PBS Travel",
-    "logo": "https://i.imgur.com/A6GXhta.png",
-    "group": "Lifestyle",
-    "lang": "",
-    "country": "INT",
-    "url": "https://d3hqevbyoxtkoi.cloudfront.net/PBS_Travel.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 30545,
-    "name": "Motorvision",
-    "logo": "https://i.imgur.com/v4kj8pI.png",
-    "group": "Auto",
-    "lang": "",
-    "country": "INT",
-    "url": "https://mvg-mv.otteravision.com/mvg/mv/mv_1080p.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30980,
@@ -27376,20 +24970,6 @@ const GLOBAL_CHANNELS = [
     "src": "kids",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 30369,
-    "name": "Food Network Latin America",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Food_Network_New_Logo.png/960px-Food_Network_New_Logo.png",
-    "group": "Cooking",
-    "lang": "",
-    "country": "INT",
-    "url": "http://168.196.127.137:6001/play/a09v/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
     "region": "global"
   },
   {
@@ -27483,40 +25063,13 @@ const GLOBAL_CHANNELS = [
     "group": "Cooking",
     "lang": "",
     "country": "US",
-    "url": "https://d1e9r0b71zfwk7.cloudfront.net/playlist.m3u8",
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951177/hls/playlist.m3u8?ads.xumo_channelId=99951177",
     "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 33785,
-    "name": "Boing Plus",
-    "logo": "https://i.imgur.com/STbfHwE.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "KIDS",
-    "url": "http://95.141.36.9:8080/stream/181/index.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-    "src": "kids",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 32371,
-    "name": "TVS Pinball Network",
-    "logo": "https://i.imgur.com/HHmc14i.png",
-    "group": "Kids",
-    "lang": "",
-    "country": "US",
-    "url": "https://rpn.bozztv.com/gusa/gusa-TVSCartoonNetwork/index.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "kids",
-    "emoji": "🧸",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 30407,
@@ -27525,12 +25078,19 @@ const GLOBAL_CHANNELS = [
     "group": "Cooking",
     "lang": "",
     "country": "INT",
-    "url": "https://e75fc053c0d2406fb74cdd71d77e1a7f.mediatailor.us-east-1.amazonaws.com/v1/master/f4e8c53a8367a5b58e20ce054ea3ce25a3e904d3/RakutenTV-eu_GustoTV/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://e75fc053c0d2406fb74cdd71d77e1a7f.mediatailor.us-east-1.amazonaws.com/v1/master/f4e8c53a8367a5b58e20ce054ea3ce25a3e904d3/RakutenTV-eu_GustoTV/playlist.m3u8"
+      },
+      {
+        "url": "https://amg01077-gusto-gustous-distro.amagi.tv/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32364,
@@ -27547,20 +25107,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31239,
-    "name": "BBC Home & Garden",
-    "logo": "https://i.imgur.com/rC0pi1D.png",
-    "group": "Lifestyle",
-    "lang": "",
-    "country": "US",
-    "url": "https://d11r33s5i066xh.cloudfront.net/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
     "id": 33778,
     "name": "Benin TV Junior",
     "logo": "https://i.imgur.com/bWxjtuJ.png",
@@ -27572,20 +25118,6 @@ const GLOBAL_CHANNELS = [
     "src": "kids",
     "cat": "kids",
     "emoji": "🧸",
-    "region": "global"
-  },
-  {
-    "id": 30427,
-    "name": "HGTV Latin America",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/HGTV_US_Logo_2015.svg/960px-HGTV_US_Logo_2015.svg.png",
-    "group": "Lifestyle",
-    "lang": "",
-    "country": "INT",
-    "url": "http://38.87.224.19:2220/play/a01p/index.m3u8",
-    "ua": "",
-    "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
     "region": "global"
   },
   {
@@ -27623,12 +25155,18 @@ const GLOBAL_CHANNELS = [
     "group": "Lifestyle",
     "lang": "",
     "country": "US",
-    "url": "https://2-fss-1.streamhoster.com/pl_154/205722-2251224-1/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://2-fss-1.streamhoster.com/pl_154/205722-2251224-1/playlist.m3u8"
+      },
+      {
+        "url": "https://thegateway.app/BizAndYou/BizTV/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 31075,
@@ -27693,12 +25231,19 @@ const GLOBAL_CHANNELS = [
     "group": "Cooking",
     "lang": "",
     "country": "US",
-    "url": "https://rakutenaa-tm-intl-aus-rakuten-eu-n1gtg.amagi.tv/playlist/rakutenAA-tm-intl-aus-rakuten-eu/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://rakutenaa-tm-intl-aus-rakuten-eu-n1gtg.amagi.tv/playlist/rakutenAA-tm-intl-aus-rakuten-eu/playlist.m3u8"
+      },
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadefreetv1624i-ono/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32297,
@@ -27726,21 +25271,8 @@ const GLOBAL_CHANNELS = [
     "src": "int",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 30426,
-    "name": "HGTV Asia",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/HGTV_US_Logo_2015.svg/960px-HGTV_US_Logo_2015.svg.png",
-    "group": "Lifestyle",
-    "lang": "",
-    "country": "INT",
-    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=99",
-    "ua": "",
-    "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 33781,
@@ -27766,34 +25298,6 @@ const GLOBAL_CHANNELS = [
     "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/motorvision_en/live.livx/playlist.m3u8",
     "ua": "",
     "src": "int",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 31447,
-    "name": "Cooking Channel",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Cooking_Channel.svg/960px-Cooking_Channel.svg.png",
-    "group": "Cooking",
-    "lang": "",
-    "country": "US",
-    "url": "http://23.237.104.106:8080/USA_COOKING/index.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 31500,
-    "name": "Destination America",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Destination_America_logo.svg/960px-Destination_America_logo.svg.png",
-    "group": "Travel",
-    "lang": "",
-    "country": "US",
-    "url": "http://23.237.104.106:8080/USA_DESTINATION_AMERICA/index.m3u8",
-    "ua": "",
-    "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
     "region": "global"
@@ -27833,12 +25337,20 @@ const GLOBAL_CHANNELS = [
     "group": "Cooking",
     "lang": "",
     "country": "US",
-    "url": "https://d6ef3usc6d9cl.cloudfront.net/Tastemade_Travel.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadetravelenglish24i-ono/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://amg00047-tastemade-amg00047c3-cineverse-us-1360.playouts.now.amagi.tv/playlist/amg00047-tastemadefast-tastemadetravel-cineverseus/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32127,
@@ -27852,20 +25364,6 @@ const GLOBAL_CHANNELS = [
     "src": "us",
     "cat": "education",
     "emoji": "📚",
-    "region": "global"
-  },
-  {
-    "id": 31807,
-    "name": "Localish",
-    "logo": "https://i.imgur.com/ACEbGD5.png",
-    "group": "Lifestyle",
-    "lang": "",
-    "country": "US",
-    "url": "https://dnmfq3sh1jipj.cloudfront.net/DisneyLocalish.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "lifestyle",
-    "emoji": "🌿",
     "region": "global"
   },
   {
@@ -27883,46 +25381,19 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 31731,
-    "name": "Journy",
-    "logo": "https://i.imgur.com/1JNrLxq.png",
-    "group": "Travel",
-    "lang": "",
-    "country": "US",
-    "url": "https://d3s3a5c7f101eb.cloudfront.net/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
-    "id": 31704,
-    "name": "Hungry",
-    "logo": "https://i.imgur.com/MIUDYh0.png",
-    "group": "Cooking",
-    "lang": "",
-    "country": "US",
-    "url": "https://dos35knl8v49a.cloudfront.net/v1/food/samsungheadend_us/latest/main/hls/playlist.m3u8",
-    "ua": "",
-    "src": "us",
-    "cat": "lifestyle",
-    "emoji": "🌿",
-    "region": "global"
-  },
-  {
     "id": 31655,
     "name": "GoTraveler",
     "logo": "https://i.imgur.com/IaRcN1G.png",
     "group": "Travel",
     "lang": "",
     "country": "US",
-    "url": "https://amg09501-questar-amg09501c1-vizio-us-2907.playouts.now.amagi.tv/playlist/amg09501-quester-gotraveler-vizious/playlist.m3u8",
+    "url": "https://amg09501-amg09501c1-klowdtv-us-2398.playouts.now.amagi.tv/playlist/amg09501-quester-gotraveler-klowdtvus/playlist.m3u8",
     "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 32007,
@@ -28029,12 +25500,19 @@ const GLOBAL_CHANNELS = [
     "group": "Cooking",
     "lang": "",
     "country": "US",
-    "url": "https://jmp2.uk/plu-5e84f54a82f05300080e6746.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://jmp2.uk/plu-5e84f54a82f05300080e6746.m3u8"
+      },
+      {
+        "url": "https://amg01420-americastestkitchen-amg01420c1-lg-us-1280.playouts.now.amagi.tv/playlist/amg01420-americastestkitchen-americastestkitchen-lgus/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 30238,
@@ -28169,12 +25647,19 @@ const GLOBAL_CHANNELS = [
     "group": "Lifestyle",
     "lang": "",
     "country": "US",
-    "url": "https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991390/hls/playlist.m3u8?ads.xumo_channelId=99991390",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 32617,
@@ -28188,7 +25673,8 @@ const GLOBAL_CHANNELS = [
     "src": "uk",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "proxy": true
   },
   {
     "id": 31242,
@@ -28267,12 +25753,18 @@ const GLOBAL_CHANNELS = [
     "group": "Cooking",
     "lang": "",
     "country": "US",
-    "url": "https://rpn.bozztv.com/gusa/gusa-chefrock/index.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "lifestyle",
     "emoji": "🌿",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://rpn.bozztv.com/gusa/gusa-chefrock/index.m3u8"
+      },
+      {
+        "url": "https://bozztv.com/gusa/gusa-chefrock/index.m3u8"
+      }
+    ]
   },
   {
     "id": 31260,
@@ -28347,7 +25839,7 @@ const GLOBAL_CHANNELS = [
   {
     "id": 32140,
     "name": "Revry Queer",
-    "logo": "",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
     "group": "Lifestyle",
     "lang": "",
     "country": "US",
@@ -28393,12 +25885,19 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "English",
     "country": "INT",
-    "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
-    "ua": "",
     "src": "int",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://dms.redbull.tv/v5/destination/rbtv/linear-borb/personal_computer/http/us/en/playlist.m3u8"
+      }
+    ]
   },
   {
     "id": 33788,
@@ -28408,9 +25907,6 @@ const GLOBAL_CHANNELS = [
     "lang": "English",
     "country": "US",
     "url": "https://amg01269-amg01269c1-sportstribal-emea-5204.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01269-willowtvfast-willowplus-sportstribalemea/playlist.m3u8",
-    "mirrors": [
-      "https://jmp2.uk/plu-6972546cc62833833a187f50.m3u8"
-    ],
     "ua": "",
     "src": "us",
     "cat": "sports",
@@ -28425,9 +25921,6 @@ const GLOBAL_CHANNELS = [
     "lang": "English",
     "country": "CA",
     "url": "https://jmp2.uk/plu-6972546cc62833833a187f50.m3u8",
-    "mirrors": [
-      "https://amg01269-amg01269c1-sportstribal-emea-5204.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01269-willowtvfast-willowplus-sportstribalemea/playlist.m3u8"
-    ],
     "ua": "",
     "src": "ca",
     "cat": "sports",
@@ -28435,63 +25928,25 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33790,
-    "name": "Cricket Gold",
-    "logo": "",
-    "group": "Sports",
-    "lang": "English",
-    "country": "AU",
-    "url": "https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/manifest.m3u8",
-    "ua": "",
-    "src": "au",
-    "cat": "sports",
-    "emoji": "🏏",
-    "region": "global"
-  },
-  {
-    "id": 33791,
-    "name": "Sky Sports 1",
-    "logo": "",
-    "group": "Sports",
-    "lang": "",
-    "country": "SPORTS",
-    "url": "http://45.228.234.9:8000/play/a06b/index.m3u8",
-    "ua": "",
-    "src": "mx",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 33792,
-    "name": "TNT Sports (Chile)",
-    "logo": "",
-    "group": "Sports",
-    "lang": "Spanish",
-    "country": "SPORTS",
-    "url": "http://205.235.6.29:8000/play/a0xa/index.m3u8",
-    "mirrors": [
-      "http://209.45.101.130:8040/play/a03s/index.m3u8"
-    ],
-    "ua": "",
-    "src": "cl",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
     "id": 33793,
     "name": "FOX Sports",
-    "logo": "",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
     "group": "Sports",
     "lang": "English",
     "country": "US",
-    "url": "https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8",
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⚽",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8"
+      },
+      {
+        "url": "https://amg02855-foxsports-amg02855c1-lg-us-1388.playouts.now.amagi.tv/playlist/amg02855-foxnewsnetwork-foxsports-lgus/playlist.m3u8",
+        "proxy": true
+      }
+    ]
   },
   {
     "id": 33794,
@@ -28508,20 +25963,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33795,
-    "name": "Fox Sports HD",
-    "logo": "",
-    "group": "Sports",
-    "lang": "Spanish",
-    "country": "SPORTS",
-    "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8",
-    "ua": "",
-    "src": "ar",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
     "id": 33796,
     "name": "ESPN Premium HD",
     "logo": "",
@@ -28529,67 +25970,8 @@ const GLOBAL_CHANNELS = [
     "lang": "Spanish",
     "country": "SPORTS",
     "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/116.m3u8",
-    "mirrors": [
-      "http://45.134.141.161:2200/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8"
-    ],
     "ua": "",
     "src": "ar",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 33797,
-    "name": "ESPN (Brazil)",
-    "logo": "",
-    "group": "Sports",
-    "lang": "Portuguese",
-    "country": "SPORTS",
-    "url": "http://181.78.197.59:8000/play/a07z/index.m3u8",
-    "ua": "",
-    "src": "br",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 33798,
-    "name": "ESPN 3",
-    "logo": "",
-    "group": "Sports",
-    "lang": "Portuguese",
-    "country": "SPORTS",
-    "url": "http://181.78.197.59:8000/play/a081/index.m3u8",
-    "ua": "",
-    "src": "br",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 33799,
-    "name": "ESPN 4",
-    "logo": "",
-    "group": "Sports",
-    "lang": "Portuguese",
-    "country": "SPORTS",
-    "url": "http://181.78.197.59:8000/play/a07n/index.m3u8",
-    "ua": "",
-    "src": "br",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 33800,
-    "name": "ESPN Latin America Mexico",
-    "logo": "",
-    "group": "Sports",
-    "lang": "Spanish",
-    "country": "SPORTS",
-    "url": "http://168.228.44.241:9997/play/a06p/index.m3u8",
-    "ua": "",
-    "src": "us",
     "cat": "sports",
     "emoji": "⚽",
     "region": "global"
@@ -28609,62 +25991,17 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33802,
-    "name": "DAZN 3 Portugal",
-    "logo": "",
-    "group": "Sports",
-    "lang": "Portuguese",
-    "country": "UK",
-    "url": "http://23.237.104.106:8080/DAZN_3/index.m3u8",
-    "ua": "",
-    "src": "uk",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
     "id": 33803,
     "name": "DAZN Ringside",
     "logo": "",
     "group": "Sports",
     "lang": "English",
     "country": "US",
-    "url": "https://aegis-cloudfront-1.tubi.video/bfad29e2-5bee-44f3-8256-127324e8b106/playlist.m3u8",
-    "mirrors": [
-      "https://jmp2.uk/plu-649b6898f2ec0000081a9460.m3u8"
-    ],
+    "url": "https://jmp2.uk/plu-649b6898f2ec0000081a9460.m3u8",
     "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "🥊",
-    "region": "global"
-  },
-  {
-    "id": 33804,
-    "name": "Eurosport 1",
-    "logo": "",
-    "group": "Sports",
-    "lang": "French",
-    "country": "SPORTS",
-    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8",
-    "ua": "",
-    "src": "fr",
-    "cat": "sports",
-    "emoji": "⚽",
-    "region": "global"
-  },
-  {
-    "id": 33805,
-    "name": "Eurosport 2",
-    "logo": "",
-    "group": "Sports",
-    "lang": "French",
-    "country": "SPORTS",
-    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8",
-    "ua": "",
-    "src": "fr",
-    "cat": "sports",
-    "emoji": "⚽",
     "region": "global"
   },
   {
@@ -28730,15 +26067,18 @@ const GLOBAL_CHANNELS = [
     "group": "Sports",
     "lang": "English",
     "country": "US",
-    "url": "https://d2icntm6fhxrry.cloudfront.net/master.m3u8",
-    "mirrors": [
-      "https://jmp2.uk/plu-65493029ab052400089e9d2f.m3u8"
-    ],
-    "ua": "",
     "src": "us",
     "cat": "sports",
     "emoji": "⛳",
-    "region": "global"
+    "region": "global",
+    "servers": [
+      {
+        "url": "https://d2icntm6fhxrry.cloudfront.net/master.m3u8"
+      },
+      {
+        "url": "https://jmp2.uk/plu-65493029ab052400089e9d2f.m3u8"
+      }
+    ]
   },
   {
     "id": 33811,
@@ -28881,52 +26221,6 @@ const GLOBAL_CHANNELS = [
     "region": "global"
   },
   {
-    "id": 33821,
-    "name": "Zee One",
-    "logo": "",
-    "group": "Entertainment",
-    "lang": "English",
-    "country": "UK",
-    "url": "https://4bc5d2b3.wurl.com/v1/asia_tv_limited_zeeworld_1/ohlscdn_us/V00000001/7200/HLS/playlist.m3u8",
-    "ua": "",
-    "src": "uk",
-    "cat": "entertainment",
-    "emoji": "🎬",
-    "region": "global"
-  },
-  {
-    "id": 34601,
-    "name": "Angel TV Australia",
-    "logo": "https://i.imgur.com/qKLEGU7.png",
-    "cat": "devotional",
-    "lang": "English",
-    "group": "Religious",
-    "country": "IN",
-    "url": "https://janya-digimix.akamaized.net/vglive-sk-310787/australia/ngrp:angelaustralia_all/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "AngelTV.in@Australia"
-  },
-  {
-    "id": 34607,
-    "name": "Angel TV Indonesia",
-    "logo": "https://i.imgur.com/qKLEGU7.png",
-    "cat": "devotional",
-    "lang": "English, Indonesian, Tamil",
-    "group": "Religious",
-    "country": "IN",
-    "url": "https://janya-digimix.akamaized.net/vglive-sk-234616/indonesia/ngrp:angelindonesia_all/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "AngelTV.in@Indonesia"
-  },
-  {
     "id": 34162,
     "name": "+MaisUm",
     "logo": "https://i.ibb.co/ZRDvqJcf/Logo-Mais-Um-original-sem-fundo.png",
@@ -28956,7 +26250,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "16tvBudapest.hu@SD"
+    "tvgId": "16tvBudapest.hu@SD",
+    "proxy": true
   },
   {
     "id": 34004,
@@ -29036,7 +26331,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "8TVCadiz.es@SD"
+    "tvgId": "8TVCadiz.es@SD",
+    "proxy": true
   },
   {
     "id": 34176,
@@ -29101,23 +26397,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "A1TV.nl@SD"
-  },
-  {
-    "id": 34166,
-    "name": "A2i Music",
-    "logo": "https://i.imgur.com/Fykhzxh.jpg",
-    "cat": "music",
-    "lang": "",
-    "group": "Music",
-    "country": "SN",
-    "url": "https://stream.sen-gt.com/A2iMusic/myStream/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "A2iMusic.sn@SD"
+    "tvgId": "A1TV.nl@SD",
+    "proxy": true
   },
   {
     "id": 34170,
@@ -29603,7 +26884,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "AlertTV.gr@SD"
+    "tvgId": "AlertTV.gr@SD",
+    "proxy": true
   },
   {
     "id": 34492,
@@ -29683,7 +26965,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "AllgauTV.de@SD"
+    "tvgId": "AllgauTV.de@SD",
+    "proxy": true
   },
   {
     "id": 34528,
@@ -29699,7 +26982,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "AlsaciasTelevision.hn@SD"
+    "tvgId": "AlsaciasTelevision.hn@SD",
+    "proxy": true
   },
   {
     "id": 34532,
@@ -29748,7 +27032,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Antena3Suceava.ro@SD"
+    "tvgId": "Antena3Suceava.ro@SD",
+    "proxy": true
   },
   {
     "id": 34636,
@@ -29780,7 +27065,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "AntenaSeisTV.cr@SD"
+    "tvgId": "AntenaSeisTV.cr@SD",
+    "proxy": true
   },
   {
     "id": 34688,
@@ -29796,7 +27082,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "AntikInfoTV.sk@HD"
+    "tvgId": "AntikInfoTV.sk@HD",
+    "proxy": true
   },
   {
     "id": 34709,
@@ -29988,7 +27275,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "BarbeTV.gt@SD"
+    "tvgId": "BarbeTV.gt@SD",
+    "proxy": true
   },
   {
     "id": 34947,
@@ -30052,7 +27340,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "BCSStarCrossTV.ng@SD"
+    "tvgId": "BCSStarCrossTV.ng@SD",
+    "proxy": true
   },
   {
     "id": 35011,
@@ -30068,7 +27357,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "BeautifulLifeTV.tw@SD"
+    "tvgId": "BeautifulLifeTV.tw@SD",
+    "proxy": true
   },
   {
     "id": 35021,
@@ -30280,7 +27570,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "BotflixTV.us@HD"
+    "tvgId": "BotflixTV.us@HD",
+    "proxy": true
   },
   {
     "id": 35232,
@@ -30296,7 +27587,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "BrideTV.ng@SD"
+    "tvgId": "BrideTV.ng@SD",
+    "proxy": true
   },
   {
     "id": 35240,
@@ -30344,23 +27636,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "BTNTV.rw@SD"
-  },
-  {
-    "id": 35308,
-    "name": "C Malayalam TV",
-    "logo": "https://i.imgur.com/rpg0bQA.png",
-    "cat": "education",
-    "lang": "",
-    "group": "Culture",
-    "country": "CA",
-    "url": "https://2-fss-2.streamhoster.com/pl_120/206508-3261972-1/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "CMalayalamTV.ca@SD"
+    "tvgId": "BTNTV.rw@SD",
+    "proxy": true
   },
   {
     "id": 35307,
@@ -30392,7 +27669,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "CalabriaTV.it@SD"
+    "tvgId": "CalabriaTV.it@SD",
+    "proxy": true
   },
   {
     "id": 35331,
@@ -30424,7 +27702,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Canal1Nuble.cl@SD"
+    "tvgId": "Canal1Nuble.cl@SD",
+    "proxy": true
   },
   {
     "id": 35411,
@@ -30456,7 +27735,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Canal100Chinique.gt@SD"
+    "tvgId": "Canal100Chinique.gt@SD",
+    "proxy": true
   },
   {
     "id": 35418,
@@ -30489,22 +27769,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "Canal13Jujuy.ar@SD"
-  },
-  {
-    "id": 35442,
-    "name": "Canal 25 Ayacucho",
-    "logo": "https://i.imgur.com/lU02cWc.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "PE",
-    "url": "https://live-evg10.tv360.bitel.com.pe/bitel/canal25ayacucho/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "Canal25Ayacucho.pe@SD"
   },
   {
     "id": 35364,
@@ -30745,7 +28009,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "CanalGuapa.py@SD"
+    "tvgId": "CanalGuapa.py@SD",
+    "proxy": true
   },
   {
     "id": 35495,
@@ -30777,7 +28042,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "CanalMetropolitanodeNoticias.br@SD"
+    "tvgId": "CanalMetropolitanodeNoticias.br@SD",
+    "proxy": true
   },
   {
     "id": 35512,
@@ -30987,7 +28253,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "CatatumboTV.ve@SD"
+    "tvgId": "CatatumboTV.ve@SD",
+    "proxy": true
   },
   {
     "id": 35633,
@@ -31163,7 +28430,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Channel8.gr@HD"
+    "tvgId": "Channel8.gr@HD",
+    "proxy": true
   },
   {
     "id": 35762,
@@ -31341,7 +28609,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "CodigoTV.do@HD"
+    "tvgId": "CodigoTV.do@HD",
+    "proxy": true
   },
   {
     "id": 35978,
@@ -31421,7 +28690,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "ConexaoTV.br@SD"
+    "tvgId": "ConexaoTV.br@SD",
+    "proxy": true
   },
   {
     "id": 36033,
@@ -31501,7 +28771,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "CosmosTv.ar@HD"
+    "tvgId": "CosmosTv.ar@HD",
+    "proxy": true
   },
   {
     "id": 36050,
@@ -31613,7 +28884,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "DBMTV.fr@SD"
+    "tvgId": "DBMTV.fr@SD",
+    "proxy": true
   },
   {
     "id": 36233,
@@ -31693,7 +28965,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "DITV80.it@SD"
+    "tvgId": "DITV80.it@SD",
+    "proxy": true
   },
   {
     "id": 36308,
@@ -31919,7 +29192,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "EETTV.ca@SD"
+    "tvgId": "EETTV.ca@SD",
+    "proxy": true
   },
   {
     "id": 36507,
@@ -31983,7 +29257,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "EnLineaMaule.cl@SD"
+    "tvgId": "EnLineaMaule.cl@SD",
+    "proxy": true
   },
   {
     "id": 36543,
@@ -32015,7 +29290,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Enntivision.do@SD"
+    "tvgId": "Enntivision.do@SD",
+    "proxy": true
   },
   {
     "id": 36562,
@@ -32031,7 +29307,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "EPATV.cl@SD"
+    "tvgId": "EPATV.cl@SD",
+    "proxy": true
   },
   {
     "id": 36575,
@@ -32047,7 +29324,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "EpsilonTV.gr@SD"
+    "tvgId": "EpsilonTV.gr@SD",
+    "proxy": true
   },
   {
     "id": 36584,
@@ -32082,22 +29360,6 @@ const GLOBAL_CHANNELS = [
     "tvgId": "ErzTVStollberg.de@SD"
   },
   {
-    "id": 36606,
-    "name": "Esport3 Originals",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Esport3.svg/960px-Esport3.svg.png",
-    "cat": "sports",
-    "lang": "",
-    "group": "Public;Sports",
-    "country": "ES",
-    "url": "https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "Esport3.es@Originals"
-  },
-  {
     "id": 36620,
     "name": "ETB1 On",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/5/52/Logo_ETB1_On_2026.svg",
@@ -32127,7 +29389,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "ETVManisa.tr@SD"
+    "tvgId": "ETVManisa.tr@SD",
+    "proxy": true
   },
   {
     "id": 36653,
@@ -32143,7 +29406,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "EuroTV.it@SD"
+    "tvgId": "EuroTV.it@SD",
+    "proxy": true
   },
   {
     "id": 36661,
@@ -32192,22 +29456,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "Eurosport2.fr@Russia"
-  },
-  {
-    "id": 36680,
-    "name": "Evandis Gospel TV",
-    "logo": "https://i.imgur.com/v8TiqhH.png",
-    "cat": "devotional",
-    "lang": "",
-    "group": "Religious",
-    "country": "FR",
-    "url": "https://evandis.streamakaci.tv/str_evandis_evandis/str_evandis_multi/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "EvandisGospelTV.fr@SD"
   },
   {
     "id": 36693,
@@ -32367,7 +29615,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Firstlight.nz@SD"
+    "tvgId": "Firstlight.nz@SD",
+    "proxy": true
   },
   {
     "id": 36811,
@@ -32559,7 +29808,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "FREEDOM.ua@SD"
+    "tvgId": "FREEDOM.ua@SD",
+    "proxy": true
   },
   {
     "id": 36933,
@@ -32579,22 +29829,6 @@ const GLOBAL_CHANNELS = [
     "proxy": true
   },
   {
-    "id": 36944,
-    "name": "Fun Vision",
-    "logo": "https://i.imgur.com/AhkKr7Y.png",
-    "cat": "music",
-    "lang": "",
-    "group": "Music",
-    "country": "BE",
-    "url": "https://funradiovisionhd.vedge.infomaniak.com/livecast/ik:funradiovisionhd/manifest.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "FunVision.be@SD"
-  },
-  {
     "id": 36947,
     "name": "FUSION TV",
     "logo": "https://i.imgur.com/WMrYEgH.png",
@@ -32608,7 +29842,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "FUSIONTV.mq@SD"
+    "tvgId": "FUSIONTV.mq@SD",
+    "proxy": true
   },
   {
     "id": 36955,
@@ -32721,7 +29956,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Giallo.it@SD"
+    "tvgId": "Giallo.it@SD",
+    "proxy": true
   },
   {
     "id": 37005,
@@ -32737,7 +29973,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "GigantFM.nl@SD"
+    "tvgId": "GigantFM.nl@SD",
+    "proxy": true
   },
   {
     "id": 37032,
@@ -32865,7 +30102,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "GuangzhouTV.cn@SD"
+    "tvgId": "GuangzhouTV.cn@SD",
+    "proxy": true
   },
   {
     "id": 37132,
@@ -33137,7 +30375,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "HomebaseTV.za@SD"
+    "tvgId": "HomebaseTV.za@SD",
+    "proxy": true
   },
   {
     "id": 37325,
@@ -33153,7 +30392,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "hrfernsehen.de@HD"
+    "tvgId": "hrfernsehen.de@HD",
+    "proxy": true
   },
   {
     "id": 37332,
@@ -33185,7 +30425,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "HTVLive.do@SD"
+    "tvgId": "HTVLive.do@SD",
+    "proxy": true
   },
   {
     "id": 37369,
@@ -33378,7 +30619,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "IndonesianaTV.id@SD"
+    "tvgId": "IndonesianaTV.id@SD",
+    "proxy": true
   },
   {
     "id": 37488,
@@ -33410,7 +30652,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "InformeTV.do@HD"
+    "tvgId": "InformeTV.do@HD",
+    "proxy": true
   },
   {
     "id": 37505,
@@ -33442,7 +30685,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "InterTV.ve@SD"
+    "tvgId": "InterTV.ve@SD",
+    "proxy": true
   },
   {
     "id": 37507,
@@ -33458,7 +30702,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "InterPlus.ua@SD"
+    "tvgId": "InterPlus.ua@SD",
+    "proxy": true
   },
   {
     "id": 37512,
@@ -33749,7 +30994,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "JosueTV.sv@SD"
+    "tvgId": "JosueTV.sv@SD",
+    "proxy": true
   },
   {
     "id": 37679,
@@ -33797,7 +31043,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "kabeleins.de@SD"
+    "tvgId": "kabeleins.de@SD",
+    "proxy": true
   },
   {
     "id": 37722,
@@ -33813,7 +31060,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Kanal32.tr@SD"
+    "tvgId": "Kanal32.tr@SD",
+    "proxy": true
   },
   {
     "id": 37715,
@@ -33960,7 +31208,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "KiKA.de@HD"
+    "tvgId": "KiKA.de@HD",
+    "proxy": true
   },
   {
     "id": 37810,
@@ -34057,7 +31306,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "KTV.ug@SD"
+    "tvgId": "KTV.ug@SD",
+    "proxy": true
   },
   {
     "id": 37879,
@@ -34202,7 +31452,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "LaTop1029.hn@SD"
+    "tvgId": "LaTop1029.hn@SD",
+    "proxy": true
   },
   {
     "id": 37938,
@@ -34266,7 +31517,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "LanzhouCultureTourismChannel.cn@SD"
+    "tvgId": "LanzhouCultureTourismChannel.cn@SD",
+    "proxy": true
   },
   {
     "id": 37965,
@@ -34362,7 +31614,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "LepantoTV.gr@SD"
+    "tvgId": "LepantoTV.gr@SD",
+    "proxy": true
   },
   {
     "id": 38032,
@@ -34410,7 +31663,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "LombardiaTV.it@SD"
+    "tvgId": "LombardiaTV.it@SD",
+    "proxy": true
   },
   {
     "id": 38089,
@@ -34539,7 +31793,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "ManaChurchOnline.pt@SD"
+    "tvgId": "ManaChurchOnline.pt@SD",
+    "proxy": true
   },
   {
     "id": 38214,
@@ -34555,7 +31810,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "ManaCirkevOnline.pt@SD"
+    "tvgId": "ManaCirkevOnline.pt@SD",
+    "proxy": true
   },
   {
     "id": 38215,
@@ -34835,7 +32091,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "MedjugorjeItaliaTV.it@SD"
+    "tvgId": "MedjugorjeItaliaTV.it@SD",
+    "proxy": true
   },
   {
     "id": 38356,
@@ -35060,7 +32317,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "MTVAva.fi@HD"
+    "tvgId": "MTVAva.fi@HD",
+    "proxy": true
   },
   {
     "id": 38641,
@@ -35076,7 +32334,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "MulticableTVRioLindo.hn@SD"
+    "tvgId": "MulticableTVRioLindo.hn@SD",
+    "proxy": true
   },
   {
     "id": 38649,
@@ -35174,7 +32433,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "NadaEsImposibleTV.cl@SD"
+    "tvgId": "NadaEsImposibleTV.cl@SD",
+    "proxy": true
   },
   {
     "id": 38705,
@@ -35334,7 +32594,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "NewTM.th@SD"
+    "tvgId": "NewTM.th@SD",
+    "proxy": true
   },
   {
     "id": 38880,
@@ -35415,7 +32676,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "NiederbayernTVDeggendorfStraubing.de@SD"
+    "tvgId": "NiederbayernTVDeggendorfStraubing.de@SD",
+    "proxy": true
   },
   {
     "id": 38959,
@@ -35431,7 +32693,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "NiederbayernTVLandshut.de@SD"
+    "tvgId": "NiederbayernTVLandshut.de@SD",
+    "proxy": true
   },
   {
     "id": 38960,
@@ -35463,7 +32726,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "NimTV.gt@SD"
+    "tvgId": "NimTV.gt@SD",
+    "proxy": true
   },
   {
     "id": 38969,
@@ -35495,7 +32759,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "NopolaNews.fi@SD"
+    "tvgId": "NopolaNews.fi@SD",
+    "proxy": true
   },
   {
     "id": 39007,
@@ -35511,7 +32776,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Noticias16.do@SD"
+    "tvgId": "Noticias16.do@SD",
+    "proxy": true
   },
   {
     "id": 39020,
@@ -36041,7 +33307,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "OTVPrim.ru@SD"
+    "tvgId": "OTVPrim.ru@SD",
+    "proxy": true
   },
   {
     "id": 39284,
@@ -36121,7 +33388,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "PalestineMubasher.ps@SD"
+    "tvgId": "PalestineMubasher.ps@SD",
+    "proxy": true
   },
   {
     "id": 39309,
@@ -36284,22 +33552,6 @@ const GLOBAL_CHANNELS = [
     "tvgId": "PeopleAreAwesome.us@Poland"
   },
   {
-    "id": 39414,
-    "name": "Peravia Vision",
-    "logo": "https://i.imgur.com/k1Wj5ka.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "DO",
-    "url": "https://ss2.tvrdomi.com:1936/peraviavision/peraviavision/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "PeraviaVision.do@SD"
-  },
-  {
     "id": 39420,
     "name": "Persiana Cinema",
     "logo": "https://i.imgur.com/hgIro9r.png",
@@ -36457,7 +33709,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "PetloversTV.br@SD"
+    "tvgId": "PetloversTV.br@SD",
+    "proxy": true
   },
   {
     "id": 39446,
@@ -36764,7 +34017,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "RadioAmericaTV.cl@SD"
+    "tvgId": "RadioAmericaTV.cl@SD",
+    "proxy": true
   },
   {
     "id": 40045,
@@ -36796,7 +34050,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "RadioArmoniaTV.cl@SD"
+    "tvgId": "RadioArmoniaTV.cl@SD",
+    "proxy": true
   },
   {
     "id": 40048,
@@ -36876,7 +34131,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "RadioConexionWebTV.ar@SD"
+    "tvgId": "RadioConexionWebTV.ar@SD",
+    "proxy": true
   },
   {
     "id": 40067,
@@ -36940,7 +34196,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "RadioHitFMTV.rs@SD"
+    "tvgId": "RadioHitFMTV.rs@SD",
+    "proxy": true
   },
   {
     "id": 40086,
@@ -36972,7 +34229,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "RadioLaKalle969FMBogota.co@SD"
+    "tvgId": "RadioLaKalle969FMBogota.co@SD",
+    "proxy": true
   },
   {
     "id": 40089,
@@ -37004,7 +34262,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "RadioLolaTV.rs@SD"
+    "tvgId": "RadioLolaTV.rs@SD",
+    "proxy": true
   },
   {
     "id": 40099,
@@ -37020,7 +34279,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "RadioNorbaTV.it@SD"
+    "tvgId": "RadioNorbaTV.it@SD",
+    "proxy": true
   },
   {
     "id": 40100,
@@ -37069,22 +34329,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "RadioRossii.ru@HD"
-  },
-  {
-    "id": 40148,
-    "name": "Radio TV Mega",
-    "logo": "https://i.imgur.com/pwRhOHB.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "BO",
-    "url": "https://183.giatvcdn.com/ssh101/ssh101/radiotvmega26/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "RadioTVMega.bo@SD"
   },
   {
     "id": 40165,
@@ -37521,7 +34765,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Royalworld.pl@FAST"
+    "tvgId": "Royalworld.pl@FAST",
+    "proxy": true
   },
   {
     "id": 40410,
@@ -38055,22 +35300,6 @@ const GLOBAL_CHANNELS = [
     "tvgId": "SangkemTV.kh@SD"
   },
   {
-    "id": 40652,
-    "name": "SanjuaneraTV",
-    "logo": "https://i.imgur.com/QB3tz0d.png",
-    "cat": "music",
-    "lang": "",
-    "group": "Music",
-    "country": "PE",
-    "url": "https://live.obslivestream.com/sanjuanera/index.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "SanjuaneraTV.pe@SD"
-  },
-  {
     "id": 40655,
     "name": "Sankt-Peterburg HD",
     "logo": "https://i.imgur.com/9At4oG7.png",
@@ -38116,7 +35345,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "SAT1Gold.de@HD"
+    "tvgId": "SAT1Gold.de@HD",
+    "proxy": true
   },
   {
     "id": 40681,
@@ -38357,7 +35587,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "ShoppingNT.kr@SD"
+    "tvgId": "ShoppingNT.kr@SD",
+    "proxy": true
   },
   {
     "id": 40816,
@@ -38664,7 +35895,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "SportTotalFM.ro@SD"
+    "tvgId": "SportTotalFM.ro@SD",
+    "proxy": true
   },
   {
     "id": 41023,
@@ -38825,7 +36057,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Sud1ere.fr@SD"
+    "tvgId": "Sud1ere.fr@SD",
+    "proxy": true
   },
   {
     "id": 41148,
@@ -38874,22 +36107,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "SuperDigitalTV.do@SD"
-  },
-  {
-    "id": 41165,
-    "name": "Super Q Panama",
-    "logo": "https://i.imgur.com/ocTnqi7.png",
-    "cat": "music",
-    "lang": "",
-    "group": "Music",
-    "country": "PA",
-    "url": "https://vcp8.myplaytv.com:1936/superq/superq/playlist.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "SuperQPanama.pa@SD"
   },
   {
     "id": 41169,
@@ -39066,7 +36283,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TDNMedios.do@SD"
+    "tvgId": "TDNMedios.do@SD",
+    "proxy": true
   },
   {
     "id": 41340,
@@ -39179,7 +36397,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TeleOne16.it@SD"
+    "tvgId": "TeleOne16.it@SD",
+    "proxy": true
   },
   {
     "id": 41387,
@@ -39195,7 +36414,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TeleSanJacinto.co@SD"
+    "tvgId": "TeleSanJacinto.co@SD",
+    "proxy": true
   },
   {
     "id": 41399,
@@ -39291,7 +36511,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "Telemantova.it@SD"
+    "tvgId": "Telemantova.it@SD",
+    "proxy": true
   },
   {
     "id": 41466,
@@ -39356,7 +36577,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TeleplaySureste.mx@SD"
+    "tvgId": "TeleplaySureste.mx@SD",
+    "proxy": true
   },
   {
     "id": 41483,
@@ -39695,7 +36917,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TienGiangTV.vn@SD"
+    "tvgId": "TienGiangTV.vn@SD",
+    "proxy": true
   },
   {
     "id": 41691,
@@ -39775,7 +36998,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TodayRadio.lu@SD"
+    "tvgId": "TodayRadio.lu@SD",
+    "proxy": true
   },
   {
     "id": 41764,
@@ -39807,7 +37031,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TopChannel.gr@SD"
+    "tvgId": "TopChannel.gr@SD",
+    "proxy": true
   },
   {
     "id": 41773,
@@ -40182,22 +37407,6 @@ const GLOBAL_CHANNELS = [
     "tvgId": "TVJadran.hr@SD"
   },
   {
-    "id": 42067,
-    "name": "TV Johaniter",
-    "logo": "https://i.imgur.com/Zo9lJgP.png",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "AL",
-    "url": "https://protokolldns.xyz/johaniterweb44547dsd/index.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "TVJohaniter.al@SD"
-  },
-  {
     "id": 42079,
     "name": "TV Life America",
     "logo": "https://i.imgur.com/HZI0ilU.png",
@@ -40227,7 +37436,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVMana2.pt@SD"
+    "tvgId": "TVMana2.pt@SD",
+    "proxy": true
   },
   {
     "id": 42091,
@@ -40243,7 +37453,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVManaArgentina.ar@SD"
+    "tvgId": "TVManaArgentina.ar@SD",
+    "proxy": true
   },
   {
     "id": 42095,
@@ -40323,7 +37534,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVNRSR.sk@SD"
+    "tvgId": "TVNRSR.sk@SD",
+    "proxy": true
   },
   {
     "id": 42132,
@@ -40535,7 +37747,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TV7Colmar.fr@SD"
+    "tvgId": "TV7Colmar.fr@SD",
+    "proxy": true
   },
   {
     "id": 42222,
@@ -40631,7 +37844,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVN3.cl@SD"
+    "tvgId": "TVN3.cl@SD",
+    "proxy": true
   },
   {
     "id": 42287,
@@ -41047,7 +38261,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVRI.id@WestKalimantan"
+    "tvgId": "TVRI.id@WestKalimantan",
+    "proxy": true
   },
   {
     "id": 42336,
@@ -41127,7 +38342,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVSCipherNetwork.us@SD"
+    "tvgId": "TVSCipherNetwork.us@SD",
+    "proxy": true
   },
   {
     "id": 42346,
@@ -41159,7 +38375,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVSDriveInMovie.us@SD"
+    "tvgId": "TVSDriveInMovie.us@SD",
+    "proxy": true
   },
   {
     "id": 42355,
@@ -41191,7 +38408,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "TVSNostalgia.us@SD"
+    "tvgId": "TVSNostalgia.us@SD",
+    "proxy": true
   },
   {
     "id": 42376,
@@ -41255,7 +38473,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "UMATV.br@HD"
+    "tvgId": "UMATV.br@HD",
+    "proxy": true
   },
   {
     "id": 42422,
@@ -41319,7 +38538,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "UrbanoTV.cr@SD"
+    "tvgId": "UrbanoTV.cr@SD",
+    "proxy": true
   },
   {
     "id": 42495,
@@ -41368,22 +38588,6 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "VantageMusic.ee@HD"
-  },
-  {
-    "id": 42524,
-    "name": "Vantage Xmas",
-    "logo": "",
-    "cat": "music",
-    "lang": "",
-    "group": "Music",
-    "country": "EE",
-    "url": "https://hls.lulzy.eu/vxmas_1080/index.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "VantageXmas.ee@SD"
   },
   {
     "id": 42540,
@@ -41528,7 +38732,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "WPolscePL.pl@SD"
+    "tvgId": "WPolscePL.pl@SD",
+    "proxy": true
   },
   {
     "id": 42693,
@@ -41757,23 +38962,6 @@ const GLOBAL_CHANNELS = [
     "proxy": true
   },
   {
-    "id": 42863,
-    "name": "Yichang Sanxia General Channel",
-    "logo": "",
-    "cat": "general",
-    "lang": "",
-    "group": "General",
-    "country": "CN",
-    "url": "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8",
-    "ua": "",
-    "emoji": "📺",
-    "region": "global",
-    "openSourceName": "iptv-org",
-    "via": "OpenStream",
-    "tvgId": "YichangSanxiaGeneralChannel.cn@SD",
-    "proxy": true
-  },
-  {
     "id": 42873,
     "name": "YourTime TV",
     "logo": "https://i.imgur.com/X38vWJ1.png",
@@ -41835,7 +39023,8 @@ const GLOBAL_CHANNELS = [
     "region": "global",
     "openSourceName": "iptv-org",
     "via": "OpenStream",
-    "tvgId": "ZO34.nl@SD"
+    "tvgId": "ZO34.nl@SD",
+    "proxy": true
   },
   {
     "id": 42962,
@@ -41868,5 +39057,17038 @@ const GLOBAL_CHANNELS = [
     "openSourceName": "iptv-org",
     "via": "OpenStream",
     "tvgId": "Zvezda.ru@HD"
+  },
+  {
+    "name": "12 канал Омск",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300001,
+    "url": "https://12channel.bonus-tv.ru/cdn/12channel/playlist_hdhigh.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "171Saudi Sunnah TV",
+    "logo": "https://i.postimg.cc/rwkP3jVm/20260811-171415.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300002,
+    "url": "http://m.live.net.sa:1935/live/sunnah/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "1TV Sport",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300003,
+    "url": "https://tv.cdn.xsg.ge/gpb-2tv/tracks-v1a1/mono.ts.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "24 Канал",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300004,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.33/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "2x2",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300006,
+    "url": "http://185.23.80.23:8080/2x2/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "30A Darcizzle Offshore",
+    "logo": "https://i.imgur.com/Q4l2uao.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300008,
+    "url": "https://30a-tv.com/darcizzle.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "30A Georgia Hollywood Review TV",
+    "logo": "https://images.axios.com/JiG3RuYBwpU_WZFeU6HHjt03FAU=/111x0:1191x1080/320x320/2023/11/09/1699558891265.jpg",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300009,
+    "url": "https://30a-tv.com/gh.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "30A MUSIC TV",
+    "logo": "https://www.coolstreaming.us/img/ch/image91450472363.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300014,
+    "url": "https://30a-tv.com/feeds/720p/6.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "30A The Beach Show",
+    "logo": "https://i.imgur.com/0j5Aget.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300017,
+    "url": "https://30a-tv.com/beachy.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "360°",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300020,
+    "url": "https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-04-srt.smil/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "360° Новости",
+    "logo": "",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300021,
+    "url": "https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-03-srt.smil/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "3ABN (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300022,
+    "url": "https://3abn.bozztv.com/3abncanada/3ABN/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "3ABN Kids",
+    "logo": "https://i.imgur.com/SUPQAok.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300027,
+    "url": "https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "4 Kurd",
+    "logo": "https://vipotv.com/wp-content/uploads/2021/01/4kurd-vipotv.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300031,
+    "url": "https://4kuhls.persiana.live/hls/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "4 канал (Екатеринбург)",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300032,
+    "url": "http://tele2dvrnat01-02.cdnvideo.ru:80/stream/NAT_EKB1/hls/1024x576@2024/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "5 Канал",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300033,
+    "url": "https://ext.cdn.nashnet.tv/228.0.4.26/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "8 La Marina TV",
+    "logo": "https://i.imgur.com/BTJvvBK.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300035,
+    "url": "https://streaming005.gestec-video.com/hls/canal24.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "8 Канал",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300036,
+    "url": "http://cdn-01.bonus-tv.ru:80/8kanal/tracks-v1a1/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "88 STEREO TV",
+    "logo": "https://www.coolstreaming.us/img/ch/ima50357087515.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300037,
+    "url": "http://k3.usastreams.com/CableLatino/88stereo/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "A Sports",
+    "logo": "https://i.postimg.cc/Qtx93tK9/20261202-143247.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300038,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-ASports.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Aastha UK",
+    "logo": "https://i.imgur.com/IqgrV92.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300041,
+    "url": "https://aasthaott.akamaized.net/110923/smil:aasthauk.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ABC 20/20",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300042,
+    "url": "https://amg00497-amg00497c23-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c23-amgplt0023/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ABC 9 Orlando FL (WFTV)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/27/WWAY_logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300043,
+    "url": "https://amg00327-coxmediagroup-wftvbreaking-ono-hec7b.amagi.tv/playlist/amg00327-coxmediagroup-wftvbreaking-ono/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ABC WWAY 3",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/27/WWAY_logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300044,
+    "url": "https://townnews.g-mana.live/media/027a05c7-43b6-49eb-ad10-a0c0f10a0754/main.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ACCDN",
+    "logo": "https://i.imgur.com/V6Kaqha.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300049,
+    "url": "https://amg01258-amg01258c2-freelivesports-emea-5672.playouts.now.amagi.tv/playlist/amg01258-raycomsportsfast-accdigitalnetwork-freelivesportsemea/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Access Nashua",
+    "logo": "https://i.imgur.com/iv9Vfcb.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300050,
+    "url": "https://livestream.telvue.com/nashuanh1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AccessVision Channel 16",
+    "logo": "https://i.imgur.com/vi4TCdb.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300051,
+    "url": "https://livestream.telvue.com/accvision1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AccuWeather",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300053,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweatherinc-accuweather-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Action Hollywood Movies",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300055,
+    "url": "https://s8host2.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config10/playlist.m3u8?ads.cdnhost=s8host2.localnow.api.cms.amdvids.com&ads.playbackid=9DA67180-77F0-4AAA-A1C4-148BEBA5BD25&ads.n1=rule_id&ads.v1=E7BB7BA1-D932-4E65-BD9F-93731E6E87C5-1744054592&ads.n3=qp_content_id&ads.v3=9DA67180-77F0-4AAA-A1C4-148BEBA5BD25&ads.n4=content_name&ads.v4=EPG%20%7C%20%20Action%20Hollywood%20Movies&ads.n21=content_custom_1_param&ads.v21=9DA67180-77F0-4AAA-A1C4-148BEBA5BD25&ads.n22=gpp&ads.v22=&ads.n23=channel_ext_id&ads.v23=&ads.n24=w&ads.v24=1920&ads.n25=app_name&ads.v25=&ads.n26=app_bundle&ads.v26=&ads.n27=did&ads.v27=&ads.n28=h&ads.v28=1080&ads.n29=network_name&ads.v29=action-hollywood-movies&ads.n30=content_custom_3_param&ads.v30=channel&ads.n31=device_type&ads.v31=&ads.n32=device_make&ads.v32=&ads.n33=content_livestream&ads.v33=1&ads.n34=channel_company_id&ads.v34=AMDP500507&ads.n35=channel_rating&ads.v35=TV-PG&ads.n36=content_provider&ads.v36=action-hollywood-movies&ads.n37=url&ads.v37=https%25253A%25252F%25252Flocalnow.com%25252Fchannels%25252Fcbs-news-chicago-hyperlocal&ads.n38=dnt&ads.v38=&ads.n39=us_privacy&ads.v39=1YNY&ads.n40=gpp_sid&ads.v40=&ads.n41=channel_id&ads.v41=9DA67180-77F0-4AAA-A1C4-148BEBA5BD25",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Action!",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300056,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00346-vizioinc-action-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Action+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300057,
+    "url": "https://amg02042-ottstudio-amg02042c4-ottstudios-northamerica-1765.playouts.now.amagi.tv/playlist/amg02042-ottstudiofast-actionplus-ottstudiosnorthamerica/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Activa TV",
+    "logo": "https://i.imgur.com/VCUZKiw.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300058,
+    "url": "https://streamtv.mediasector.es/hls/activatv/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ACTV #3",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300060,
+    "url": "https://api.v3.invintus.com/StreamURI/persis/6361162879/AZ-247.stream/media.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ADN 40 (México)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300061,
+    "url": "https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AFN Music",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300063,
+    "url": "https://bozztv.com/1gbw5/tintv2/tintv2/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Afortunadas TV",
+    "logo": "https://i.imgur.com/geVZYUA.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300064,
+    "url": "https://cloudvideo.servers10.com:8081/8108/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Afrobeat TV Entertainment",
+    "logo": "https://i.imgur.com/232ndRK.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300065,
+    "url": "https://stream.ecable.tv/afrobeats/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Afrobeats TV",
+    "logo": "https://pbs.twimg.com/profile_images/934720615298236416/G_VUWXnh_400x400.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300066,
+    "url": "https://stream.ecable.tv/afrobeats/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ai Video",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300069,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-aivideo/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Akaal Channel",
+    "logo": "https://i.imgur.com/K81vNbk.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300070,
+    "url": "https://cdn-globecast.akamaized.net/live/eds/akaal_tv/hls1_smart_akaal/akaal_tv.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Akaku 53 (Hawaii)",
+    "logo": "https://www.akaku.org/wp-content/uploads/bb-plugin/cache/Channel53-147x150-square.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300071,
+    "url": "https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch1/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Akaku 54 (Hawaii)",
+    "logo": "https://www.akaku.org/wp-content/uploads/bb-plugin/cache/Channel54-147x150-square.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300072,
+    "url": "https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch2/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Akaku 55 (Hawaii)",
+    "logo": "https://www.akaku.org/wp-content/uploads/bb-plugin/cache/Channel55-147x150-square.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300073,
+    "url": "https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch3/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AKC TV",
+    "logo": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-6/348294991_922335115740028_2394346157475320613_n.png?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=utp5sBiTwsgQ7kNvwHxLHs3&_nc_oc=AdnKKgNiU-HYFyqkmIr3TycG_P4wwGtDpmvn3U2LKqsW83mmEk5N2hz3v-r9ukjS9Sg&_nc_zt=23&_nc_ht=scontent-lax3-2.xx&_nc_gid=0C_cytQVwNZobtJbWKgiew&oh=00_AfS7Vq-PsstxVFW7t8FrnjOrw6i9ndmFi1vHF_cxDGtoyw&oe=687A1A6F",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300074,
+    "url": "https://install.akctvcontrol.com/speed/broadcast/138/desktop-playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AKC TV Meet The Breeds",
+    "logo": "https://i.imgur.com/66avgdk.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300075,
+    "url": "https://install.akctvcontrol.com/speed/broadcast/139/desktop-playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Al- Quran Live",
+    "logo": "https://i.postimg.cc/SsJHZNLp/20260811-125845.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300079,
+    "url": "https://live.kwikmotion.com/sharjahtvquranlive/shqurantv.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Alacantí TV",
+    "logo": "https://i.imgur.com/pcWU6e1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300080,
+    "url": "https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Alb UK TV",
+    "logo": "https://i.imgur.com/TMg4Kxi.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300081,
+    "url": "http://albuk.dyndns.tv:1935/albuk/albuk.stream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Alcarria TV",
+    "logo": "https://i.imgur.com/pzJAYan.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300082,
+    "url": "http://217.182.77.27/live/alcarriatv-livestream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Amazon | XITE Rock x Metal",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300092,
+    "url": "https://amg01243-xite-amg01243c21-tcl-us-6483.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AMC en Español (Pluto)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300094,
+    "url": "https://4972c88f2f4c48bf9a9a5f4fd3623cbd.mediatailor.us-east-1.amazonaws.com/v1/master/0fb304b2320b25f067414d481a779b77db81760d/Vizio_AMCenEspanol/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AMC Thriller",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300095,
+    "url": "https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951377/hls/playlist.m3u8?ads.xumo_channelId=99951377",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AMX",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300100,
+    "url": "https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Anand TV (United Kingdom)",
+    "logo": "https://i.imgur.com/5VOPFzs.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300101,
+    "url": "https://live-anandtv.anandmedia.net/anandtvapp/anandtv/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ananda TV",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcL5B2kjt9gVkv6UW_xtSxlWADze_mnkt8nqgrlN3oQoWSRFOF3M4NAko&s=10.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300102,
+    "url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/playlist.m3u8?wmsAuthSign=",
+    "ua": "Mozilla/5.0",
+    "referer": "https://www.jagobd.com/",
+    "region": "global"
+  },
+  {
+    "name": "Animal Planet (United Kingdom)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300104,
+    "url": "http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Азиатские боевики",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/aziatskie-boeviki/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300105,
+    "url": "https://live.antenna-tv.com/aziatskie-boeviki/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Азиатские ужасы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/aziatskie-uzhasy/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300106,
+    "url": "https://live.antenna-tv.com/aziatskie-uzhasy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Аморал",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/amoral/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300107,
+    "url": "https://live.antenna-tv.com/amoral/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Аниме",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/anime/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300108,
+    "url": "https://live.antenna-tv.com/anime/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Боевики",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/boeviki/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300109,
+    "url": "https://live.antenna-tv.com/boeviki/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Боевые искусства",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/boevye-iskusstva/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300110,
+    "url": "https://live.antenna-tv.com/boevye-iskusstva/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Великая Отечественная",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vov/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300111,
+    "url": "https://live.antenna-tv.com/vov/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Вестерны",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vesterny/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300112,
+    "url": "https://live.antenna-tv.com/vesterny/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Военные",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/voennye/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300113,
+    "url": "https://live.antenna-tv.com/voennye/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Восточная Европа",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vostochnaya-evropa/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300114,
+    "url": "https://live.antenna-tv.com/vostochnaya-evropa/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Выживание",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vyzhivanie/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300115,
+    "url": "https://live.antenna-tv.com/vyzhivanie/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Высокий рейтинг",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/top-rating/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300116,
+    "url": "https://live.antenna-tv.com/top-rating/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Голливудская классика",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/gollivud-klassika/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300117,
+    "url": "https://live.antenna-tv.com/gollivud-klassika/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Детективы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/detektivy/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300118,
+    "url": "https://live.antenna-tv.com/detektivy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Детское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/detskoe/picon.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300119,
+    "url": "https://live.antenna-tv.com/detskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Для всей семьи",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/dlya-semi/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300120,
+    "url": "https://live.antenna-tv.com/dlya-semi/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Женское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/zhenskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300121,
+    "url": "https://live.antenna-tv.com/zhenskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Индийское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/indiyskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300122,
+    "url": "https://live.antenna-tv.com/indiyskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA История",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/istoriya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300123,
+    "url": "https://live.antenna-tv.com/istoriya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Канада и Австралия",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kanada-avstraliya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300124,
+    "url": "https://live.antenna-tv.com/kanada-avstraliya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Кино 2000-х",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/2000s/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300125,
+    "url": "https://live.antenna-tv.com/2000s/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Кино 70-х",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/70s/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300126,
+    "url": "https://live.antenna-tv.com/70s/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Кино 80-х",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/80s/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300127,
+    "url": "https://live.antenna-tv.com/80s/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Китай и Гонконг",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kitay/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300128,
+    "url": "https://live.antenna-tv.com/kitay/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Комедии",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/komedii/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300129,
+    "url": "https://live.antenna-tv.com/komedii/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Комедии ужасов",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/komedii-uzhasov/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300130,
+    "url": "https://live.antenna-tv.com/komedii-uzhasov/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Комедийные боевики",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/komedii-boeviki/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300131,
+    "url": "https://live.antenna-tv.com/komedii-boeviki/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Корейское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/koreyskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300132,
+    "url": "https://live.antenna-tv.com/koreyskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Космос и будущее",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kosmos/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300133,
+    "url": "https://live.antenna-tv.com/kosmos/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Криминал",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kriminal-film/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300134,
+    "url": "https://live.antenna-tv.com/kriminal-film/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Криминальные комедии",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/krimkom/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300135,
+    "url": "https://live.antenna-tv.com/krimkom/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Мафия и гангстеры",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/mafiya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300136,
+    "url": "https://live.antenna-tv.com/mafiya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Мелодрамы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/melodramy/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300137,
+    "url": "https://live.antenna-tv.com/melodramy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Мистика",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/mistika/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300138,
+    "url": "https://live.antenna-tv.com/mistika/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Монстры и зомби",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/monstry/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300139,
+    "url": "https://live.antenna-tv.com/monstry/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Мультфильмы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/multfilmy/picon.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300140,
+    "url": "https://live.antenna-tv.com/multfilmy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Мюзиклы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/myuzikly/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300141,
+    "url": "https://live.antenna-tv.com/myuzikly/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Немецкое кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/nemeckoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300142,
+    "url": "https://live.antenna-tv.com/nemeckoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Новинки",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/novinki/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300143,
+    "url": "https://live.antenna-tv.com/novinki/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Новогоднее кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/novogodnee/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300144,
+    "url": "https://live.antenna-tv.com/novogodnee/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Нуар",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/noir/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300145,
+    "url": "https://live.antenna-tv.com/noir/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Ограбления",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/ogrableniya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300146,
+    "url": "https://live.antenna-tv.com/ogrableniya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Подростковое кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/podrostki/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300147,
+    "url": "https://live.antenna-tv.com/podrostki/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Приключения",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/priklyucheniya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300148,
+    "url": "https://live.antenna-tv.com/priklyucheniya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Про животных",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/pro-zhivotnyh/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300149,
+    "url": "https://live.antenna-tv.com/pro-zhivotnyh/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Психологические триллеры",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/psy-trillery/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300150,
+    "url": "https://live.antenna-tv.com/psy-trillery/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Ретро",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/retro-kino/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300151,
+    "url": "https://live.antenna-tv.com/retro-kino/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Романтические комедии",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/romkom/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300152,
+    "url": "https://live.antenna-tv.com/romkom/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Российские комедии",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/russkie-komedii/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300153,
+    "url": "https://live.antenna-tv.com/russkie-komedii/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Российское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/rossiyskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300154,
+    "url": "https://live.antenna-tv.com/rossiyskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Семейные комедии",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/semeynye-komedii/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300155,
+    "url": "https://live.antenna-tv.com/semeynye-komedii/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Сказки",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/skazki/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300156,
+    "url": "https://live.antenna-tv.com/skazki/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Скандинавское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/skandinavskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300157,
+    "url": "https://live.antenna-tv.com/skandinavskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Советские детективы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/sovetskie-detektivy/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300158,
+    "url": "https://live.antenna-tv.com/sovetskie-detektivy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Советские комедии",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/sovetskie-komedii/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300159,
+    "url": "https://live.antenna-tv.com/sovetskie-komedii/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Советское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/sovetskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300160,
+    "url": "https://live.antenna-tv.com/sovetskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Супергерои",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/supergeroi/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300161,
+    "url": "https://live.antenna-tv.com/supergeroi/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Турецкое кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/tureckoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300162,
+    "url": "https://live.antenna-tv.com/tureckoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Тюрьма и побег",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/tyurma/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300163,
+    "url": "https://live.antenna-tv.com/tyurma/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Ужасы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/uzhasy/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300164,
+    "url": "https://live.antenna-tv.com/uzhasy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Фильмы-катастрофы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/katastrofy/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300165,
+    "url": "https://live.antenna-tv.com/katastrofy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Фэнтези",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/fentezi/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300166,
+    "url": "https://live.antenna-tv.com/fentezi/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Шпионское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/shpionskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300167,
+    "url": "https://live.antenna-tv.com/shpionskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Эпосы и легенды",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/epos/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300168,
+    "url": "https://live.antenna-tv.com/epos/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ANTENNA Японское кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/yaponskoe/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300169,
+    "url": "https://live.antenna-tv.com/yaponskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Arirang Korea",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300171,
+    "url": "https://cdn-01.bonus-tv.ru/arirang_edge/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ART",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300172,
+    "url": "http://185.23.80.23:8080/ART/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AssyriaSat",
+    "logo": "https://i.imgur.com/6lklsyN.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300173,
+    "url": "http://66.242.170.53/hls/live/temp/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Atlanta Channel",
+    "logo": "https://i.imgur.com/MOGQAns.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300175,
+    "url": "http://media4.tripsmarter.com:1935/LiveTV/ACVBHD/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Atlanta's 57 WATC TOO 57.2",
+    "logo": "https://i.imgur.com/RAfuLul.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300177,
+    "url": "https://uni01rtmp.tulix.tv/watc57-2/watc57-2/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ATR",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300178,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.49/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Avia Stream",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00549.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300182,
+    "url": "http://iptv.prosto.tv:7000/ch306/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AWE",
+    "logo": "https://i.postimg.cc/85g5z1dJ/awe.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300183,
+    "url": "https://a-cdn.klowdtv.com/live1/awe_720p/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AWE Encore",
+    "logo": "https://i.imgur.com/0utwZ63.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300184,
+    "url": "https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "AYM Sports (México)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300185,
+    "url": "https://aym-as.otteravision.com/aym/as/as_1080p.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Azteca Internacional",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300186,
+    "url": "http://mdstrm.com/live-stream-playlist/65a1d2fd7e7f14355550d570.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Azteca Internacional adn 40",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300187,
+    "url": "https://mdstrm.com/live-stream-playlist/649cc9e1f64207086e2ea343.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Azteca Noticias",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300188,
+    "url": "http://mdstrm.com/live-stream-playlist/5ff462cc0c34b9420400e834.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Baby Einstein",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300189,
+    "url": "https://d29h829bjuxghm.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992126",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Backstage en Español",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300192,
+    "url": "https://amg00375-fusemedia-backstageespanol-ono-espoe.amagi.tv/playlist/amg00375-fusemedia-backstageespanol-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Bally Sports (Glory)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300193,
+    "url": "http://dai.google.com/linear/hls/event/zZK1PADpSfCbSMyFTcwufQ/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Banovina TV",
+    "logo": "https://www.radio-banovina.hr/wp-content/uploads/2015/01/logo-120_00000.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300194,
+    "url": "http://video.radio-banovina.hr:1935/live/myStream/chunklist_w1164976177.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Baraza TV Hits",
+    "logo": "https://barazaradio.com/wp-content/uploads/2022/12/logo-300x300.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300195,
+    "url": "https://eco.streams.ovh:8081/barazatv/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BBC America",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/united-states/hd/bbc-america-hd-us.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "en",
+    "emoji": "📺",
+    "id": 300196,
+    "url": "http://23.237.104.106:8080/USA_BBC_AMERICA/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BBC Earth",
+    "logo": "https://i.imgur.com/nGSsUd4.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300197,
+    "url": "https://amg00793-amg00793c6-firetv-us-4067.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "beIN Sports EXTRA",
+    "logo": "https://play-lh.googleusercontent.com/jBDZq3aBmCXuvtuJHEasqsdYPRxMBGzYmEha4dMlgoIk19Zlh6BGQC08Zt6Ifrmzhg",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300203,
+    "url": "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Best of Dance TV",
+    "logo": "https://www.dancetv.net/img/DTlogo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300205,
+    "url": "https://m1b2.worldcast.tv/dancetelevisionone/2/dancetelevisionone.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Better Life Nature Channel",
+    "logo": "https://i.imgur.com/LMHrQJu.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300207,
+    "url": "https://tgn.bozztv.com/betterlife/betternature/betternature/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Beverly Hills Television 10",
+    "logo": "https://i.imgur.com/NRrJ6xb.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300209,
+    "url": "https://cdn3.wowza.com/5/V2Y2VmhqMEFDTUkx/beverlyhills/G0072_006/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Beverly Hills Television 35",
+    "logo": "https://i.imgur.com/3Gqc5f2.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300210,
+    "url": "https://cdn3.wowza.com/5/V2Y2VmhqMEFDTUkx/beverlyhills/G0072_007/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Big Bug Bunny",
+    "logo": "https://i.postimg.cc/cJpG67kN/unnamed.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300211,
+    "url": "https://video1.getstreamhosting.com:1936/8006/8006/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Binge",
+    "logo": "https://www.lyngsat.com/logo/tv/bb/binge-us.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300213,
+    "url": "https://videostack1.cdnstream1.com:1936/binge-tv/binge-tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Black News Channel",
+    "logo": "https://i.imgur.com/oX5oR4d.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300215,
+    "url": "https://blacknewschannel-vizio.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Bloomberg (Austrailia)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300216,
+    "url": "https://www.bloomberg.com/media-manifest/streams/aus.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Bloomberg TV US Politics Live Event",
+    "logo": "https://i.imgur.com/OuogLHx.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300221,
+    "url": "https://bloomberg.com/media-manifest/streams/politics.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Blues Music",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300223,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba0/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Blues TV",
+    "logo": "https://i.imgur.com/px0CSti.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300224,
+    "url": "https://2-fss-2.streamhoster.com/pl_138/205510-3094608-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BMC-HD TV",
+    "logo": "https://i.imgur.com/c9LiTz0.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300225,
+    "url": "https://livestream.telvue.com/belmontmedia4/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Bon Dia",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Logo_Bon_Dia_TV.png",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300227,
+    "url": "https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Boomerang (United Kingdom)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Boomerang_2014_logo.svg/960px-Boomerang_2014_logo.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300228,
+    "url": "http://85.237.89.70:9590/uk-s/Boomerang/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Brit Asia TV",
+    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Brit_Asia.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300232,
+    "url": "https://hls.autopo.st/hls/britasiatv/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BTV",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE3J33gFY0MZ-B60vhItbVad_Ox1t645Ahi0hz_Yhjgg&s=10.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300233,
+    "url": "https://nkafmbewiff.gpcdn.net/tile_2/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BTV News",
+    "logo": "https://www.btvlive.gov.bd/_next/image?url=https%3A%2F%2Fd38ll44lbmt52p.cloudfront.net%2Fcms%2Fchannel_poster%2F1735648543857_Poster.jpg&w=1080&q=75",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300234,
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/btv_world_720/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Buena Televisión",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300236,
+    "url": "https://59825a54e4454.streamlock.net:8443/papo351/papo351/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Buzzr (Alt)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300239,
+    "url": "https://buzzrota-ono.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BX Inform",
+    "logo": "https://i.imgur.com/PF71rdZ.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300242,
+    "url": "https://reflect-stream-bronxnet.cablecast.tv/live-8/live/stream-4/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BX Inspire",
+    "logo": "https://i.imgur.com/PF71rdZ.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300243,
+    "url": "https://reflect-stream-bronxnet.cablecast.tv/live-18/live/stream-7/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BX Omni",
+    "logo": "https://i.imgur.com/PF71rdZ.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300244,
+    "url": "https://reflect-stream-bronxnet.cablecast.tv/live-16/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "BYU TV",
+    "logo": "https://i.imgur.com/mruGyuu.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300245,
+    "url": "https://amg02604-byutv-amg02604c2-firetv-us-4981.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Calabasas Channel",
+    "logo": "https://i.imgur.com/N5uiIJo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300246,
+    "url": "https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/calabasas/G0009_003/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 2 Alpavisión Neiva",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300252,
+    "url": "https://stmv1.voxtvhd.com.br/alpavision/alpavision/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 24 Horas Canarias",
+    "logo": "https://i.imgur.com/tiv24xx.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300253,
+    "url": "https://ztnr.rtve.es/ztnr/5473142.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 24 Horas Catalunya",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Logo_TVE-24h.svg/512px-Logo_TVE-24h.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300254,
+    "url": "https://ztnr.rtve.es/ztnr/4952053.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 33 Tijuana",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300256,
+    "url": "https://5f2c1b0d880e5.streamlock.net/canal33tijuana/videocanal33tijuana/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 4 Mancha Centro",
+    "logo": "https://i.imgur.com/t3O3O9M.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300257,
+    "url": "https://5924d3ad0efcf.streamlock.net/canal4/canal4live/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 44 Chihuahua (México)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300259,
+    "url": "https://5e50264bd6766.streamlock.net/canal442/videocanal442/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 45",
+    "logo": "https://i.imgur.com/yEfSnGt.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300260,
+    "url": "https://nlb1-live.emitstream.com/hls/625csn5et2iszm9oze65/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 56",
+    "logo": "https://i.imgur.com/pwRVbCz.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300261,
+    "url": "https://videos.canal56.com/directe/stream/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 66 Mexicali",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300262,
+    "url": "https://5f1af61612fb5.streamlock.net/canal66/smil:canal66.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal 8 TV+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300263,
+    "url": "https://movil.ejeserver.com/live/canal8tv.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Diocesano",
+    "logo": "https://i.imgur.com/uWhVKL3.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300264,
+    "url": "https://nlb2-live.emitstream.com/hls/5i3pxfuz4az356yu22ij/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Extremadura",
+    "logo": "https://i.imgur.com/xBeywIA.png",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300266,
+    "url": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Motor",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300267,
+    "url": "http://digicom.hls.iptvdc.com/canalmotor/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Once.3 Digital (México)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300268,
+    "url": "https://vivo.Canaloncelive.tv/oncedos/ngrp:pruebachunks_all/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Parlamento",
+    "logo": "https://i.imgur.com/BUO0wH6.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300269,
+    "url": "https://congresodirecto.akamaized.net/hls/live/2037973/canalparlamento/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Sur Andalucía 2",
+    "logo": "https://i.imgur.com/TM8XBky.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300270,
+    "url": "https://cdnlive.codev8.net/rtvalive/smil:channel22.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Taronja Anoia",
+    "logo": "https://i.imgur.com/RP8VcqZ.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300271,
+    "url": "https://ingest1-video.streaming-pro.com/canaltaronja/anoia/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Taronja Comarques Centrals",
+    "logo": "https://i.imgur.com/RP8VcqZ.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300272,
+    "url": "https://ingest1-video.streaming-pro.com/canaltaronja/central/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canal Taronja Osona i Moianés",
+    "logo": "https://i.imgur.com/RP8VcqZ.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300273,
+    "url": "https://ingest1-video.streaming-pro.com/canaltaronja/osona/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Candelita TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300274,
+    "url": "https://6110f70ea8d0e.streamlock.net/1689/1689/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Canela.TV Todo Novelas Más Pasiones",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300275,
+    "url": "https://amg00658-amg00658c93-canelatv-international-6082.playouts.now.amagi.tv/playlist/amg00658-canelamediafast-todonovelasta-canelatvinternational/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Carlsbad City TV Channel (Carlsbad CA)",
+    "logo": "https://i.imgur.com/G6h8efT.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300276,
+    "url": "https://edge-f.swagit.com/live/carlsbadca/live-3-a-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cartoon Network (United Kingdom)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300277,
+    "url": "http://85.237.89.70:9590/uk-s/Cartoon-Network/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cartoonito (United Kingdom)",
+    "logo": "https://i.imgur.com/B29D2s1.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300279,
+    "url": "http://85.237.89.70:9590/uk-s/Cartoonito-HD/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cartoonito Asia Singapore",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300280,
+    "url": "http://cdn4.skygo.mn/live/disk1/Boomerang/HLSv3-FTA/Boomerang.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+    "region": "global"
+  },
+  {
+    "name": "CBS 48 Hours",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300282,
+    "url": "http://dai.google.com/linear/hls/event/JUr94WL2QAiVpGNHY5n5dA/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CBS 60 Minutes",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300283,
+    "url": "http://dai.google.com/linear/hls/event/nrb-l85CR7SIr-rGXqz4zA/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CBS 9 Oklahoma City OK (KWTV-DT1)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/512px-CBS_logo_%282020%29.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300284,
+    "url": "https://fuel-streaming-prod01.fuelmedia.io/v1/sem/e48409e7-672d-42f2-b5e0-ebb6744b0425.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CBS ET (Entertainment Tonight)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300285,
+    "url": "http://dai.google.com/linear/hls/event/xrVrJYTmTfitfXBQfeZByQ/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CBS Inside Edition",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300286,
+    "url": "http://dai.google.com/linear/hls/event/Y2DMgfclT3S2nNxANeIawA/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CBS News",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300287,
+    "url": "http://dai.google.com/ssai/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CCPTV (Community College of Philadelphia) (Philadelphia PA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300289,
+    "url": "https://livestream.telvue.com/ccphiladelphia1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Celebrity Scene TV",
+    "logo": "https://i.imgur.com/n36jriB.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300291,
+    "url": "https://rpn.bozztv.com/gusa/gusa-celebrityscene/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cerritos TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300292,
+    "url": "https://cerritos.cablecast.tv/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cetelmón TV",
+    "logo": "https://i.imgur.com/GGn7itj.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300293,
+    "url": "http://player.cetelmon.tv/protecteddfd43c2f3a8b41f3f28582bf8993aca6/992_high.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CGTN Русский",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300297,
+    "url": "https://english-livetx.cgtn.com/hls/LSvexABhNipibK5KRuUkvHZ7220802LSTeze9o8tdFXMHsb1VosgoT220802_hd.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Channel 1",
+    "logo": "https://tstatic.akash-go.com/cms-ui/images/custom-content/1781163068414.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300299,
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/channel_1_hd_720/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Channel 11 (Scottsdale AZ)",
+    "logo": "https://i.imgur.com/lfE6Q9i.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300300,
+    "url": "https://cdn3.wowza.com/5/RXJNMFI3VlVkOEFP/scottsdale/G0040_007/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Channel 9",
+    "logo": "https://tstatic.akash-go.com/cms-ui/images/custom-content/1770188008067.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300301,
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/channel_9_720/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CHANNEL S",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300302,
+    "url": "https://app.ncare.live/live-orgin/channels.stream/playlist.m3u8",
+    "ua": "oxoo/1.3.9.d (Linux;Android 7.1.2) ExoPlayerLib/2.14.1",
+    "region": "global"
+  },
+  {
+    "name": "Charge!",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300304,
+    "url": "https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Charlotte County CC-TV (Charlotte County FA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300305,
+    "url": "https://cdn3.wowza.com/5/cHYzekYzM2kvTVFH/charlotte/G0055_009/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CHD-TV Rock",
+    "logo": "https://i.postimg.cc/MHNdgRXj/photo-2024-01-14-15-42-03.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300306,
+    "url": "http://194.26.229.213/chdtv_rock/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CHD-TV RU Rock",
+    "logo": "https://i.postimg.cc/3rkRjpjC/photo-2024-01-14-15-41-50.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300307,
+    "url": "http://194.26.229.213/chdtv_ru_rock/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Choppertown",
+    "logo": "https://i.imgur.com/U6cu5Ms.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300310,
+    "url": "https://linear-11.frequency.stream/dist/glewedtv/11/hls/master/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Christian Youth Channel (CYC)",
+    "logo": "https://i.imgur.com/61eV77C.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300311,
+    "url": "http://media3.smc-host.com:1935/cycnow.com/smil:cyc.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cine EstrellaTV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300312,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-cineestrella-lgus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cine Sony",
+    "logo": "https://i.imgur.com/bZWoDTg.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300313,
+    "url": "https://a-cdn.klowdtv.com/live1/cine_720p/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CineLife",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300314,
+    "url": "https://magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cinevault 80s",
+    "logo": "https://i.imgur.com/xaCyyDd.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300316,
+    "url": "https://gsn-cinevault-80s-2-us.roku.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cinevault Westerns",
+    "logo": "https://i.imgur.com/K1W137J.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300317,
+    "url": "https://gsn-cinevault-westerns-2-us.roku.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Circle Country #1",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300319,
+    "url": "https://circle-klowdtv.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Circle Country #2",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300320,
+    "url": "https://amg00432-amg00432c1-circle-worldwide-2821.playouts.now.amagi.tv/playlist/amg00432-circletv-circletv-circleworldwide/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "City of Miami TV (Miami FL)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300321,
+    "url": "https://cdn3.wowza.com/5/cXdyRHF0Z3kxN0k2/miamifl/G2076_003/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "City TV News Calgary (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300324,
+    "url": "https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "City TV News Toronto (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300325,
+    "url": "https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "City TV News Vancouver (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300326,
+    "url": "https://citynewsregional.akamaized.net/hls/live/1024054/Regional_Live_9/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ciudades Del Ocio TV",
+    "logo": "https://i.imgur.com/CTQgqsM.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300328,
+    "url": "https://cloudvideo.servers10.com:8081/8024/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Classic Cinema",
+    "logo": "https://i.imgur.com/FJoPnTb.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300329,
+    "url": "https://rpn.bozztv.com/gusa/gusa-classiccinema/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CLIC",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300330,
+    "url": "https://azt-cl.otteravision.com/azt/cl/cl_1080p.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Clubbing TV UK",
+    "logo": "https://i.imgur.com/MyiA92q.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300331,
+    "url": "https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CMC (Country Music Channel)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300332,
+    "url": "https://hwlive.streamingmediahosting.com/14215-live/0_obd393sh/chunklist_w1421510obd393sh.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CNBC UK",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/CNBC_2025.svg/960px-CNBC_2025.svg.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300333,
+    "url": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CNJN (Central New Jersey Network) (Princeton NJ)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300334,
+    "url": "https://livestream.telvue.com/princetoncmttv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CNÑ Xpress",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300338,
+    "url": "https://amg01918-cnnus-amg01918c4-lg-us-5720.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnxpress-lgus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Comedy Central (United Kingdom)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Comedy_Central_2018.svg/960px-Comedy_Central_2018.svg.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300339,
+    "url": "http://85.237.89.70:9590/uk-s/Comedy-Central-HD/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Comedy+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300340,
+    "url": "https://amg02042-ottstudio-amg02042c5-ottstudios-northamerica-1892.playouts.now.amagi.tv/playlist/amg02042-ottstudiofast-comedyplus-ottstudiosnorthamerica/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "COMPANY TV",
+    "logo": "https://www.coolstreaming.us/img/ch/image87899621576.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300342,
+    "url": "https://5929b138b139d.streamlock.net/CompanyTV/livestream/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Concord TV (Concord CA)",
+    "logo": "https://i.imgur.com/1vh2a3H.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300343,
+    "url": "https://concordca.cablecast.tv/live/stream-2/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Concord TV Education Channel (Concord CA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "education",
+    "group": "Education",
+    "country": "",
+    "lang": "",
+    "emoji": "📚",
+    "id": 300344,
+    "url": "https://livestream.telvue.com/concordtvnh1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Concord TV Government Channel (Concord CA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300345,
+    "url": "https://livestream.telvue.com/concordtvnh2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Concord TV Public Channel (Concord CA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300346,
+    "url": "https://livestream.telvue.com/concordtvnh3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Confess by Nosey",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300347,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991388/hls/playlist.m3u8?ads.xumo_channelId=99991388",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cook's Country Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300348,
+    "url": "https://amg01420-amg01420c5-lg-us-5093.playouts.now.amagi.tv/playlist/amg01420-americastestkitchen-cookscountrychannel-lgus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cordoba TV",
+    "logo": "https://i.imgur.com/qVe0hET.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300350,
+    "url": "https://cloudvideo.servers10.com:8081/8020/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Costa Mesa's Municipal Access Channel CMTV 3",
+    "logo": "https://i.imgur.com/73LKwAK.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300351,
+    "url": "https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/costamesa/G0075_002/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Costa Noroeste TV",
+    "logo": "https://i.imgur.com/iM9AN6Z.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300352,
+    "url": "https://limited31.todostreaming.es/live/noroestetv-livestream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Court Sports Network",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300353,
+    "url": "https://b01bd331ff0249b5a62e52ff0cd4104a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-627-COURT-SPORTS-NETWORK-SPORTSTRIBALTV/mt/sportstribaltv/627/hls/master/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Cowboy Movie Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300354,
+    "url": "https://streams2.sofast.tv/sofastplayout/32eb332e-f644-46e5-ad91-e55ad80d14f7_0_HLS/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CRICBUZZ",
+    "logo": "https://i.postimg.cc/qv5vWLXs/20261202-130228.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300356,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-Cricbuzz.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Crime Thriller",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300358,
+    "url": "https://28caa756.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfQ3JpbWVUaHJpbGxIZXJfSExT/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CrimeFlix",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300359,
+    "url": "https://dgx2snzx175pa.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/STIRR-MuxIP-CrimeFlix/391.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Curiosity Animales",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300363,
+    "url": "https://amg00567-amg00567c6-estrellamedia-us-5160.playouts.now.amagi.tv/playlist/amg00567-estrellamediafast-curiosityanimales-estrellamediaus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Curiosity Explora",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300364,
+    "url": "https://amg00567-amg00567c7-estrellamedia-us-5161.playouts.now.amagi.tv/playlist/amg00567-estrellamediafast-curiosityespanol-estrellamediaus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Curiosity Motores",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300365,
+    "url": "https://amg00567-amg00567c8-estrellamedia-us-5162.playouts.now.amagi.tv/playlist/amg00567-estrellamediafast-curiositymotores-estrellamediaus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CW Forever",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300366,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01312-nexstarmediagro-cwforever-nondrmhlstsv2-cw/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "CW Gold",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300367,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01312-nexstarmediagro-cwgold-nondrmhlstsv2-cw/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "DANCE TV TECHNO",
+    "logo": "https://www.dancetv.net/img/DTlogo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300369,
+    "url": "https://m2b2.worldcast.tv:7443/dancetelevisionthree/2/dancetelevisionthree.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "DCC (District Council Channel)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300374,
+    "url": "http://video.oct.dc.gov/out/u/DCC.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Deen TV",
+    "logo": "https://i.imgur.com/Zp62Nbd.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300376,
+    "url": "https://cd198.anystream.uk:9092/iqapp/d33ntv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Deepto TV",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlCvG4DXypXNarh-qyjTrspdDecr1FzN-jE0TkkQXBxA&s=10.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300377,
+    "url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
+    "referer": "https://www.deeptoplay.com/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Der TV",
+    "logo": "https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Der%20TV.jpeg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300379,
+    "url": "https://stream.berosat.live/hls/der-tv/der-tv.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "DerryTV 23",
+    "logo": "https://i.imgur.com/MRR6UL3.png",
+    "cat": "education",
+    "group": "Education",
+    "country": "",
+    "lang": "",
+    "emoji": "📚",
+    "id": 300381,
+    "url": "https://livestream.telvue.com/derrynh2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Desh TV",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfHjo6UH5GgOVP49haq7DAGn4vWx7Q6tRDEwarZqJWvDRzWwQl1R5EEI98&s=10.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300382,
+    "url": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshtv.stream/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Deutsche Welle",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300384,
+    "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742360.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Diez TV Úbeda",
+    "logo": "https://i.imgur.com/o2a7s4W.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300386,
+    "url": "https://streaming.cloud.innovasur.es/mmj/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Discover Pakistan",
+    "logo": "https://d34080pnh6e62j.cloudfront.net/images/channels/new_thumbs/1624891948324x432.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300387,
+    "url": "https://livecdn.live247stream.com/discoverpakistan/tapmad/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Discovery Channel (United Kingdom)",
+    "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb2401.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300388,
+    "url": "http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Discovery Investigation",
+    "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/mHhlDCiL.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300389,
+    "url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Distrito TV",
+    "logo": "https://i.imgur.com/AqGIoIt.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300391,
+    "url": "https://nlb2-live.emitstream.com/hls/3mn7wpcv7hbmxmdzaxap/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "DiviSport",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300392,
+    "url": "https://vcdn.produck.company/out/ngrp:divisport_all/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "DMAX (United Kingdom)",
+    "logo": "https://i.imgur.com/CDsoyjN.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300393,
+    "url": "http://85.237.89.70:9590/uk-s/Dmax/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Dog the Bounty Hunter UK",
+    "logo": "https://i.imgur.com/lMICupK.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300394,
+    "url": "https://amg00276-amg00276c11-rakuten-uk-3446.playouts.now.amagi.tv/playlist/amg00276-aetelevisionnetworksfast-dogthebountyhunterall-rakutenuk/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Don't Tell The Bride",
+    "logo": "https://i.imgur.com/h0bc3Fa.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300395,
+    "url": "https://lds-donttellbride-rakuten.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Dr. Gene Scott TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300398,
+    "url": "https://piksel-wescotcc.akamaized.net/hls/live/2041478/adp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Duck Dynasty",
+    "logo": "https://i.imgur.com/vMcSlwm.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300399,
+    "url": "https://amg00276-amg00276c2-samsung-gb-3485.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Duck Hunting TV",
+    "logo": "https://image.roku.com/developer_channels/prod/b2a80f0a20fc338f22a8289f23d20d19d958470ff1b8df3845c57cbc54ec1245.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300400,
+    "url": "https://main.duckhunting.playout.vju.tv/duckhuntingtv/main.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Durangaldeko Telebista",
+    "logo": "https://i.imgur.com/qdlW6cg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300401,
+    "url": "https://nlb2-live.emitstream.com/hls/5f9asjsehd7gmyxsdpzu/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "DW",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300402,
+    "url": "http://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "DW en Español",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300403,
+    "url": "http://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "EarthXtra",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300405,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951378/hls/master.m3u8?ads.xumo_channelId=99951378",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ebony TV by Lionsgate",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300406,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951293/hls/playlist.m3u8?ads.xumo_channelId=99951293",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "EBS Cinema",
+    "logo": "https://i.imgur.com/fewPTFE.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300407,
+    "url": "https://rpn.bozztv.com/ebstv/ebscinema/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ekhon TV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300408,
+    "url": "https://static.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/globaltv.stream/playlist.m3u8?wmsAuthSign=",
+    "ua": "Mozilla/5.0",
+    "referer": "https://www.jagobd.com/",
+    "region": "global"
+  },
+  {
+    "name": "Ekushey TV",
+    "logo": "https://yt3.googleusercontent.com/4G-Aw-9Y2BiYRKQWIkTYWMp68o1XFiPn67SiKacsElkUnizh-75w9jLV7DKZWa6D4C5W8aicYA=s900-c-k-c0x00ffffff-no-rj",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300409,
+    "url": "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "El País",
+    "logo": "https://graph.facebook.com/elpais/picture?width=200&height=200",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300410,
+    "url": "https://d2epgk1fomaa1g.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-9n8y4tw0bk3an/live/fast-channel-el-pais/fast-channel-el-pais.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "El Rey Rebel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300411,
+    "url": "https://amg00375-fusemedia-elrey-ono-ryihg.amagi.tv/playlist/amg00375-fusemedia-elrey-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "El Segundo Media (El Segundo CA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300412,
+    "url": "https://cdn3.wowza.com/5/cHYzekYzM2kvTVFH/elsegundo/G0014_007/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Elche 7 TV",
+    "logo": "https://i.imgur.com/tjI0dLx.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300414,
+    "url": "https://elche7tv.gestec-video.com/hls/canal2.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Encore+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300415,
+    "url": "https://streams2.sofast.tv/ptnr-stirr/genre-Movies/lang-English/ctgr-Movies/title-ENCORE-ENG/sofastplayout/11d7f7fd-9c12-4c8a-b1a8-e879821e2187_1000014907_HLS/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ENT Channel",
+    "logo": "https://static.elektamedia.com/ch/entch.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300417,
+    "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Channel/SA_LIVE_hls_enc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ENT Family",
+    "logo": "https://static.elektamedia.com/ch/entf.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300418,
+    "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Family/SA_LIVE_hls_enc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ESPN Ocho",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300420,
+    "url": "https://amg00497-amg00497c24-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c24-amgplt0023/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Estepona Televisión",
+    "logo": "https://i.imgur.com/rMAB720.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300423,
+    "url": "https://cloudvideo.servers10.com:8081/8022/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ETB1",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/ETB1_2022_logo.svg/500px-ETB1_2022_logo.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300427,
+    "url": "https://multimedia.eitb.eus/live-content/etb1hd-hls/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ETB2",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/ETB2_2022_logo.svg/500px-ETB2_2022_logo.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300428,
+    "url": "https://multimedia.eitb.eus/live-content/etb2hd-hls/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Eurochannel",
+    "logo": "https://i.imgur.com/yXAtmI6.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300431,
+    "url": "http://45.186.240.164:9000/stream/54/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Failarmy International",
+    "logo": "https://i.imgur.com/VIpQJxL.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300436,
+    "url": "https://failarmy-international-in.samsung.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FailArmy UK",
+    "logo": "https://i.imgur.com/VIpQJxL.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300437,
+    "url": "https://failarmy-international-gb.samsung.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Faith TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300438,
+    "url": "https://cdn.freevisiontv.co.za/sttv/smil:faith.stream.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Faith UK",
+    "logo": "https://i.imgur.com/mn8I2wt.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300439,
+    "url": "https://faithnow-hls.secdn.net/faithnow-c-channel/play/FaithUK.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Faith World TV",
+    "logo": "https://i.imgur.com/RLHRjQ3.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300440,
+    "url": "https://faithworldtv.abs.tv/1826926230/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Faro de Santidad TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300441,
+    "url": "https://5dbcd1053301e.streamlock.net:4443/farodesantidad/farodesantidad/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Farscape",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300442,
+    "url": "https://linear-731.frequency.stream/dist/dice/731/hls/master/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FC Public Media (Fort Collins CO)",
+    "logo": "https://i.imgur.com/naLbZuo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300444,
+    "url": "https://reflect-fcpublicmedia.cablecast.tv/live-5/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FCPS Channel 25 (Fairfax County Public Schools)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "education",
+    "group": "Education",
+    "country": "",
+    "lang": "",
+    "emoji": "📚",
+    "id": 300445,
+    "url": "https://cs.ebmcdn.net/eastbay-live-hs-1/fcps/mp4:fcps25/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FCPS Channel 99 (Fairfax County Public Schools)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "education",
+    "group": "Education",
+    "country": "",
+    "lang": "",
+    "emoji": "📚",
+    "id": 300446,
+    "url": "https://cs.ebmcdn.net/eastbay-live-hs-1/fcps/mp4:fcps99/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Fernandina Beach City Meeting (Fernandina Beach FL)",
+    "logo": "https://i.imgur.com/9UfyekJ.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300447,
+    "url": "https://edge-f.swagit.com/live/fernandinabeachfl/live-1-a/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FilmRise Classic TV",
+    "logo": "https://i.imgur.com/8j2npVc.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300451,
+    "url": "https://d2tv4k5moji5m7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lu4pzh9l4b57p/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FilmRise Fprensic Files",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300452,
+    "url": "https://dtqutq7lmcchv.cloudfront.net/10001/99991367/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991367",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FilmRise Free Movies",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300453,
+    "url": "https://amg00512-amg00512c7-cw-us-2476.playouts.now.amagi.tv/playlist/amg00512-filmrisefast-freemoviesus-cwus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FilmRise Untold Stories of the ER",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300454,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951341/hls/master.m3u8?ads.xumo_channelId=99951341",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FOX 23 Cape Girardeau MO (KBSI-DT1)",
+    "logo": "https://static.wikia.nocookie.net/tvstations/images/8/8e/KBSIO6.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300460,
+    "url": "https://live.field59.com/kbsi/kbsi1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Fox News Radio",
+    "logo": "https://radio.foxnews.com/wp-content/uploads/2017/10/default_logo-150x150.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300461,
+    "url": "https://radiovid.foxnews.com/hls/live/661547/RADIOVID/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Fox Sports 501",
+    "logo": "https://i.postimg.cc/q72PSbWm/20260601-214906.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300463,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/FOX501HD.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FOX Weather",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300464,
+    "servers": [
+      {
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01542-foxweatherllc-foxweather-lgus/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://247wlive.foxweather.com/stream/index.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "France 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300465,
+    "url": "https://api-tv.ipnet.ua/api/v1/manifest/1311962630.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Free Comedy Network",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300467,
+    "url": "https://amg00346-amg00346c25-amgplt0022.playout.now3.amagi.tv/playlist/amg00346-amg00346c25-amgplt0022/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Free Movies+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300468,
+    "url": "https://amg02042-ottstudio-amg02042c1-ottstudios-northamerica-1678.playouts.now.amagi.tv/playlist/amg02042-ottstudiofast-freemoviesplus-ottstudiosnorthamerica/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Free Speech TV",
+    "logo": "https://i.imgur.com/Qq6heRq.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300469,
+    "url": "https://edge.fstv-live-linear-channel.top.comcast.net/Content/HLS_HLSv3/Live/channel(b168a609-19c1-2203-ae1d-6b9726f05e67)/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Fresno CMAC 1 Public Channel",
+    "logo": "https://i.imgur.com/PYhdQy9.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300470,
+    "url": "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "FTF Next Live",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300473,
+    "url": "https://1199970269.rsc.cdn77.org/FTF/FTF_SCTE.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Fun Roads",
+    "logo": "https://i.imgur.com/2Q6TENm.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300476,
+    "url": "http://104.143.4.5:2080/funroads.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "GAC Great American Pure Flix TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300478,
+    "url": "https://amg01884-gac-amg01884c1-vizio-us-5495.playouts.now.amagi.tv/playlist/amg01884-gacmediafast-pureflixtv-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gameplay трейлеры",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300481,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba44/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ganj e Hozour TV",
+    "logo": "https://i.imgur.com/TnQYtKh.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300482,
+    "url": "https://media.parvizshahbazi.com/ganjehozour/Main_tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "GB News",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/3/35/GB_News_Logo.svg/960px-GB_News_Logo.svg.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300483,
+    "url": "https://amg01076-lightningintern-gbnewsau-samsungau-et7fz.amagi.tv/playlist/amg01076-lightningintern-gbnewsau-samsungau/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Geb Tv (KBPX LD5)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/GEB_logo_blue.png/512px-GEB_logo_blue.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300484,
+    "url": "https://edge1.lifestreamcdn.com/live/geb/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gem Shopping Network",
+    "logo": "https://i.imgur.com/WlHEpAu.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300485,
+    "url": "https://amg01460-gemshoppingnetw-gem-ono-x662c.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gems TV",
+    "logo": "https://i.imgur.com/WgaJufI.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300486,
+    "url": "https://lo3.gemporia.com/abrgemporiaukgfx/smil:livestream.smil/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "GEO SUPER",
+    "logo": "https://i.postimg.cc/2yxC8Fp6/20261202-144114.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300487,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-GeoSuper.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Get Comedy",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300488,
+    "url": "https://3baa26d3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfQ2luZXZhdWx0TXVyZGVyQW5kTWF5aGVtX0hMUw/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ghost Hunters",
+    "logo": "https://i.imgur.com/KdBr6rG.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300490,
+    "url": "https://amg00353-amg00353c30-samsung-au-3440.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gilroy CMAP TV Channel 18",
+    "logo": "https://i.imgur.com/wlYUEYc.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300492,
+    "url": "https://livestream.telvue.com/cmap3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gilroy CMAP TV Channel 19",
+    "logo": "https://i.imgur.com/wlYUEYc.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300493,
+    "url": "https://livestream.telvue.com/cmap4/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gilroy CMAP TV Channel 20",
+    "logo": "https://i.imgur.com/wlYUEYc.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300494,
+    "url": "https://livestream.telvue.com/cmap5/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Glendale 11 AZ",
+    "logo": "https://i.imgur.com/jehiyV7.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300495,
+    "url": "https://edge-f.swagit.com/live/glendaleaz/live-1-a-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global Christian Network America (GCN)",
+    "logo": "https://i.imgur.com/DWSWrtV.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300496,
+    "url": "http://liveen24-manminglobal3.ktcdn.co.kr/liveen24/gcnus_1300k.stream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News B.C (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300498,
+    "url": "https://live.corusdigitaldev.com/groupa/live/48a5882b-a1ec-42d7-bfd7-6c2739e737da/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Calgary (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300499,
+    "url": "https://live.corusdigitaldev.com/groupd/live/8970c668-40cd-4ca9-8c4d-25fd04f619b5/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Edmonton (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300500,
+    "url": "https://live.corusdigitaldev.com/groupb/live/215422c9-d1b9-4009-aaca-32e403f22b01/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Halifax (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300501,
+    "url": "https://live.corusdigitaldev.com/groupa/live/b60d1d57-2851-4c29-bf5c-36feed988e57/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Kingston (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300502,
+    "url": "https://live.corusdigitaldev.com/groupa/live/023a9e25-f0cf-4d97-af9f-5c665b7d45b9/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Lithbridge (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300503,
+    "url": "https://live.corusdigitaldev.com/groupc/live/cea96246-9af2-4373-932f-cdd3f8db2bc0/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Montreal (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300504,
+    "url": "https://live.corusdigitaldev.com/groupa/live/6bfb7f13-9d9d-4211-9c50-fb56330e4ccd/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News National (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300505,
+    "url": "https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Okanagan (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300506,
+    "url": "https://live.corusdigitaldev.com/groupc/live/9fd97fb0-baa8-4191-bd2c-59aa5c9a1d48/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Peterborough (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300507,
+    "url": "https://live.corusdigitaldev.com/groupa/live/5eb39b64-58e8-47d2-97ca-25e8cd760b63/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Regina (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300508,
+    "url": "https://live.corusdigitaldev.com/groupb/live/3062d0e3-ed4c-4f47-8482-95648250f4b8/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Saskatoon (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300509,
+    "url": "https://live.corusdigitaldev.com/groupc/live/f191ef59-6c28-42ba-86d0-d47df5280249/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Toronto (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300510,
+    "url": "https://live.corusdigitaldev.com/groupd/live/deb8cec5-87fb-460a-ab82-0929374fc5fb/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Global News Winnipeg (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300511,
+    "url": "https://live.corusdigitaldev.com/groupb/live/564df695-94f9-4f27-b1b9-0a936ab01721/live.isml/.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Goal TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300513,
+    "url": "https://amg00585-sportstribal-amg00585c1-sportstribal-emea-2175.playouts.now.amagi.tv/playlist/amg00585-sportstribaltvfast-goaltv-sportstribalemea/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "GOD TV",
+    "logo": "https://i.imgur.com/hW4g2oe.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300514,
+    "servers": [
+      {
+        "url": "https://cdn.pishow.tv/ott/live/1391/master.m3u8"
+      },
+      {
+        "url": "https://ott.god.tv/live/us/master.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "God's Learning Channel",
+    "logo": "https://i.imgur.com/w1bK8YN.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300515,
+    "url": "https://2-fss-1.streamhoster.com/pl_122/200562-1176456-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Goiena Eus",
+    "logo": "https://i.imgur.com/eaLIJzK.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300516,
+    "url": "https://zuzenean.goienamedia.eus/goiena-telebista.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "GoodLife 45",
+    "logo": "https://i.imgur.com/AQfVNMK.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300517,
+    "url": "https://2-fss-2.streamhoster.com/pl_118/201450-1248872-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gospel Broadcasting Network (GBN)",
+    "logo": "https://i.imgur.com/DsFyyHy.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300518,
+    "url": "https://cdn3.wowza.com/5/Ny9jK1A1Q3h4N1VZ/live/myStream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Gospel Truth TV",
+    "logo": "https://i.imgur.com/LI52X2q.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300519,
+    "url": "https://na.linear.zype.com/bf94f9f4-383c-40e0-9d49-279a4f33ab8d/f29b8836-d990-4c8d-b421-192a8f43edc4-zype/manifest.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "GREAT! movies",
+    "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb3709.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300521,
+    "url": "https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "GREAT! romance",
+    "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb3643.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300522,
+    "url": "https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Greensboro TV (Greensboro NC)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300523,
+    "url": "https://lin12.isilive.ca/live/greensboro/GTN/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Guada TV",
+    "logo": "https://i.imgur.com/YaDNsYN.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300525,
+    "url": "https://cloud.streamingconnect.tv/hls/guadatv/guadatv.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hallmark Movies & More",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300528,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Haunt TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300530,
+    "servers": [
+      {
+        "url": "https://amg01515-blueskyeus-amg01515c7-cw-us-4892.playouts.now.amagi.tv/playlist/amg01515-blueskyeentertainment-haunttvus-cwus/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://blueantmediacanada-haunttv-samsungca.amagi.tv/playlist.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "HBO Boxing by WB",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300532,
+    "url": "https://amg00136-wbd-amg00136c41-lg-us-3570.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-hboboxing-lgus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hell's Kitchen",
+    "logo": "https://i.imgur.com/P9eT0O9.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300533,
+    "url": "https://amg00654-itv-amg00654c1-samsung-au-1072.playouts.now.amagi.tv/itv-hellskitchen-samsung/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hillsborough County TV HTV (Hillsborough County FL)",
+    "logo": "https://i.imgur.com/fUne7FX.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300537,
+    "url": "https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/hillsboroughcounty/G2155_002/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hmong TV Network",
+    "logo": "https://yt3.googleusercontent.com/aj3kdBQTgfxP-bDnleou4m1ykjPRFexvfTZZuvWlNc75Hn9-NTqXYEdEJ_KOcTSsbKj24K1B9BM=s512-c-k-c0x00ffffff-no-rj",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300539,
+    "url": "https://livefta.malimarcdn.com/ftaedge00/cvabroadcasting.stream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "HollyWire",
+    "logo": "https://i.imgur.com/oVNjFoj.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300541,
+    "url": "https://bozztv.com/hwotta/playlist/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Holy Quran Radio",
+    "logo": "https://saudiradio.faulio.com/storage/mediagallery/eb/42/fullhd_ef572438fffe8669b91c090d495bee55e7a4808c.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300542,
+    "url": "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Homes Under Hammer",
+    "logo": "https://i.imgur.com/P5Haaln.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300543,
+    "url": "https://all3media-homes-under-the-hammer-1-au.samsung.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hope Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300544,
+    "url": "https://cdn-us-dca.b-cdn.net/hcorg_33O0ldvawCD/s/jsl_0sUSK6VA7GT/720p/main.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hope Channel Inter-America",
+    "logo": "https://i.imgur.com/wzvgAch.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300546,
+    "url": "https://jstre.am/live/jsl:EC0Mq0i6HJU.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hope Channel International",
+    "logo": "https://i.imgur.com/PNihgl2.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300547,
+    "url": "https://jstre.am/live/jsl:cZXINbwrFj6.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Hope Channel North America",
+    "logo": "https://i.imgur.com/2qXqajS.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300548,
+    "url": "https://jstre.am/live/jsl:0sUSK6VA7GT.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Horror by ALTER",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300549,
+    "url": "https://amg01312-cw-amg01312c19-cw-us-3284.playouts.now.amagi.tv/playlist/amg01312-nexstarmediagroupcw-alter-cwus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Horror+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300550,
+    "url": "https://amg02042-ottstudio-amg02042c12-ottstudios-northamerica-1908.playouts.now.amagi.tv/playlist/amg02042-ottstudiofast-horrorplus-ottstudiosnorthamerica/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Horse & Country TV (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300551,
+    "url": "https://hnc-free-viewlift.amagi.tv/playlist720_p.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "House Floor",
+    "logo": "https://www.dancetv.net/img/DTlogo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300553,
+    "url": "https://m2b2.worldcast.tv:7443/dancetelevisionfive/2/dancetelevisionfive.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "HSN",
+    "logo": "https://i.imgur.com/rnZN7rD.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300554,
+    "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn1us/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "HSN2",
+    "logo": "https://i.imgur.com/R6oC2A3.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300555,
+    "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn2us/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "IBC Bakthi",
+    "logo": "https://i.imgur.com/ZNEz5Wx.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300558,
+    "url": "https://ibc.massstream.net/IBC2/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "IBC Tamil",
+    "logo": "https://i.imgur.com/uVt9vBa.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300559,
+    "url": "https://ibc.massstream.net/IBC/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ideal World (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300560,
+    "url": "https://cdn-shop-lc-01.akamaized.net/Content/HLS_HLS/Live/channel(HDTJCBeauty)/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Impossible Quiz Show",
+    "logo": "https://i.imgur.com/9EWffqx.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300562,
+    "url": "https://bbc-impossible-1-us.roku.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "In the kitchen",
+    "logo": "https://i.imgur.com/HrRUd6r.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300564,
+    "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc4us/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Independent TV",
+    "logo": "",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300565,
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/independent_tv_720/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Inside Crime",
+    "logo": "https://i.imgur.com/wvQYWsj.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300567,
+    "url": "https://aenetworks-insidecrime-rakuten.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Interalmeria TV",
+    "logo": "https://i.imgur.com/ulSkAjZ.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300568,
+    "url": "https://interalmeria.tv/directo/live.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Intercomarcal TV",
+    "logo": "https://i.imgur.com/KLPSnAT.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300569,
+    "url": "https://streamingtvi.gestec-video.com/hls/tvixa.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ITV Cinema",
+    "logo": "https://i.postimg.cc/J4wRwcQn/i-TV-Cinema-Logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300575,
+    "url": "https://iptv.itv.uz/hls/live/t/Yv8TO7PtCQ-DJIbxOr9N_g/e/1799038269/4000/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ITV Deportes",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300576,
+    "url": "https://thm-it-roku.otteravision.com/thm/it/it.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ITV Music",
+    "logo": "https://i.postimg.cc/MTbNhVZc/i-TV-Music-Logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300577,
+    "url": "https://iptv.itv.uz/hls/live/t/iR8iDnzqJIQrEetuXnP3iA/e/1799038327/4001/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ITV1",
+    "logo": "https://i.imgur.com/xwPekCF.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300578,
+    "url": "http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ITV2",
+    "logo": "https://i.imgur.com/2BpUK0W.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300579,
+    "url": "http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ITV3",
+    "logo": "https://i.imgur.com/JuyM2z5.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300580,
+    "url": "http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ITV4",
+    "logo": "https://i.imgur.com/DYI4IA2.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300581,
+    "url": "http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Jago News 24",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2024/08/pran-RFL.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300582,
+    "url": "https://app.ncare.live/live-orgin/jagonews24.stream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Jamuna TV",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_aZ_rjUjB05si3zA0ZSvJyev5I3UcMNKKJ5r2b3m3-ovDjrJ-Z49XYks&s=10",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300583,
+    "url": "https://ekusheyserver.com/etvlivesn.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Jewellery Maker (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300584,
+    "url": "https://la1.gemporia.com/abrjewellerymaker/smil:livestreamFullHD.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Jewelry Television",
+    "logo": "https://i.imgur.com/mBcwks7.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300585,
+    "url": "https://content.jwplatform.com/live/broadcast/oe7UD7Ag.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Jewelry TV 2",
+    "logo": "https://www.lyngsat.com/logo/tv/jj/jewelry-tv-2-us.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300586,
+    "url": "https://cdn.jwplayer.com/live/broadcast/0rrJ3kkM.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "JLTV (Jewish Life Television)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300587,
+    "url": "http://jlt-jltv-roku.otteravision.com/jlt/jltv/jltv_1080p.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "JTV en Español",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300588,
+    "url": "https://82934cf9c8696bd2.mediapackage.us-east-1.amazonaws.com/out/v1/72b5a55e4c35445f9e742871aa0aefa2/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Judge Nosey",
+    "logo": "https://i.imgur.com/S4r98AB.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300589,
+    "url": "https://amg00514-noseybaxterllc-realnosey-cineverse-tqbpv.amagi.tv/playlist/amg00514-noseybaxterllc-realnosey-cineverse/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Justicia TV (México)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300591,
+    "url": "https://live-scjn.ovp-vivaro.digital/ovp-origin/638a22b47746d/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kanshi TV",
+    "logo": "https://i.imgur.com/w6uXMrK.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300593,
+    "url": "https://live.kanshitv.co.uk/mobile/kanshitvkey.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kayhan Afghan",
+    "logo": "https://i2.wp.com/www.afghanlive.tv/wp-content/uploads/2015/04/kayhant-tv-live.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300595,
+    "url": "https://playout395.livestreamingcdn.com/live/Stream1/chunklist_w523424868.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KCBS-TV CBS 2 & KCAL-TV 9 24/7 News (Los Angeles CA)",
+    "logo": "https://1000logos.net/wp-content/uploads/2016/11/CBS-Logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300596,
+    "url": "http://dai.google.com/linear/hls/event/K_2aA7OVRTacJJli1oSi8w/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KCNC-TV CBS 4 24/7 News (Denver CO)",
+    "logo": "https://1000logos.net/wp-content/uploads/2016/11/CBS-Logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300597,
+    "url": "http://dai.google.com/linear/hls/event/E9CkyheTSKeGiOiICU_JBQ/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KCPQ-TV FOX 13 24/7 News (Seattle WA)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300598,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox13seattlekcpq-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KDFW-TV FOX 4 24/7 News (Ft. Worth/Dallas TX)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300599,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox4dallaskdfw-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KDTV-TV Univision 14 (San Francisco CA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Logo_Univision_2019.svg/800px-Logo_Univision_2019.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300600,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/kdtv/kdtv.isml/hls/kdtv.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kern County Television",
+    "logo": "https://i.imgur.com/AJcuBCF.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300601,
+    "url": "https://cdn3.wowza.com/5/dk84U1p2UUdoMGxT/kern/G0169_003/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KFTR-DT1",
+    "logo": "https://i.imgur.com/e3Z2wzG.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300602,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kids TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300603,
+    "url": "https://27d04f2ffe5446e6be4a4a49cf799af7.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/LG_KidsTV/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KidsFlix",
+    "logo": "https://i.imgur.com/4Pn0ADQ.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300604,
+    "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=50",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kino TV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300605,
+    "url": "http://vod.tuva.ru/kinotv/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KIRO-DT1",
+    "logo": "https://i.imgur.com/suvT0TN.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300606,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-kirobreaking-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KIRO-TV CBS 7 24/7 News (Seattle WA)",
+    "logo": "https://1000logos.net/wp-content/uploads/2016/11/CBS-Logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300607,
+    "url": "https://s2host3.localnow.api.cms.amdvids.com/v1/master/c189661feba961c19bc5fb60b57879ee9b84548a/config2/playlist.m3u8?ads.cdnhost=s2host3.localnow.api.cms.amdvids.com&ads.playbackid=5A82A266-838C-4E90-B31F-8C32951F0A91&ads.n1=rule_id&ads.v1=E7BB7BA1-D932-4E65-BD9F-93731E6E87C5-1744054592&ads.n3=qp_content_id&ads.v3=5A82A266-838C-4E90-B31F-8C32951F0A91",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kiss Kiss Italia",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300608,
+    "url": "https://59253971be783.streamlock.net/KKTV01/livestream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kiss Kiss Napoli",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300609,
+    "url": "https://58f12ffd2447a.streamlock.net/KKTVNapoli/livestream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kiss Kiss TV",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300610,
+    "url": "https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KMEX-DT1",
+    "logo": "https://i.imgur.com/D65iNay.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300611,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/kmex/kmex.isml/hls/kmex.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KMSP-TV FOX 9 24/7 News (Minneapolis/St. Paul MN)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300612,
+    "url": "https://amg00488-foxdigital-amg00488c8-vizio-us-904.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox9minneapoliskmsp-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KOKI-DT1",
+    "logo": "https://i.imgur.com/pRKEMb1.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300615,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-kokibreaking-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KPRC-TV NBC 2 24/7 News (Houston TX)",
+    "logo": "https://1000logos.net/wp-content/uploads/2019/07/NBC-Logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300616,
+    "url": "https://pubads.g.doubleclick.net/ssai/event/jHV2RfV4QQuU2swXQUVHsA/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KQSL Channel 8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/TLN_2015.png/512px-TLN_2015.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300618,
+    "url": "https://uni01rtmp.tulix.tv/kqsltv/kqsltv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KRIV-TV FOX 26 24/7 News (Houston TX)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300619,
+    "url": "https://amg00488-foxdigital-amg00488c1-vizio-us-892.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox26houstonkriv-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Kronehit TV",
+    "logo": "https://img15.lostpic.net/2019/08/31/21d2b07e6372b09404d0f4abcd1ae56e.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300620,
+    "url": "http://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b3128000.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KSAZ-TV FOX 10 (Phoenix AZ)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300621,
+    "url": "https://amg00488-foxdigital-amg00488c2-vizio-us-898.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox10ksazphoenix-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KSCE Vida Cristiana",
+    "logo": "https://i.imgur.com/970zAEn.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300622,
+    "url": "https://2-fss-2.streamhoster.com/pl_120/200226-1449024-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KSTP-TV ABC 5 24/7 News (Minneapolis/St. Paul MN)",
+    "logo": "https://1000logos.net/wp-content/uploads/2021/10/ABC-logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300623,
+    "url": "https://ssai.aniview.com/api/v1/hls/stream.m3u8?cb=1740793698&AV_PUBLISHERID=669e9bb2aaf074dd9e077ec4&AVS_SSAIID=6772f53b0cf0f1593500ea34",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KTIV-DT6",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/c/c2/Outlaw_The_Western_Channel_2024.svg/revision/latest/scale-to-width-down/250?cb=20240103031057",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300624,
+    "url": "http://txc4-swbb-mn.fibernet-tv.com/KABY-CW-2364/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KTOO 360TV 3 (FNX)",
+    "logo": "https://i.imgur.com/ppn5oJy.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300625,
+    "url": "https://api.v3.invintus.com/StreamURI/persis/2147483647/KTOO360TV.stream/media.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KTTV-TV FOX 11 24/7 News (Los Angeles CA)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300626,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox11losangeleskttv-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KTVT-TV CBS 11 24/7 News (Ft. Worth/Dallas TX)",
+    "logo": "https://1000logos.net/wp-content/uploads/2016/11/CBS-Logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300627,
+    "url": "http://dai.google.com/linear/hls/event/ogzLhRCkRbG3lFHHJwqaNw/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KTVU-TV FOX 2 24/7 News (San Francisco CA)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300628,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox2sanfranciscoktvu-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KUVN-TV Univision 23 (Ft. Worth/Dallas TX)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Logo_Univision_2019.svg/800px-Logo_Univision_2019.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300629,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/kuvn/kuvn.isml/hls/kuvn.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KXAS-TV NBC 5 24/7 News (Ft. Worth/Dallas TX)",
+    "logo": "https://1000logos.net/wp-content/uploads/2019/07/NBC-Logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300631,
+    "url": "https://d2kowtvrzzi7ps.cloudfront.net/11602/88889706/hls/master.m3u8?ads.xumo_channelId=88889706a",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "KXLN-TV Univision 45 (Houston TX)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Logo_Univision_2019.svg/800px-Logo_Univision_2019.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300632,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/wuvg/wuvg.isml/hls/wuvg.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "La 1 (Catalunya)",
+    "logo": "https://i.imgur.com/NbesiPn.png",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300633,
+    "url": "https://rtvelivestream.rtve.es/rtvesec/cat/la1_cat_main_dvr.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "La 8 Mediterráneo",
+    "logo": "https://graph.facebook.com/la8mediterraneo/picture?width=200&height=200",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300636,
+    "url": "https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Lakewood CityTV (Lakewood CA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300637,
+    "url": "https://castus-vod-dev.s3.amazonaws.com/vod_clients/lakewood/live/ch1/video.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Lale",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300638,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.50/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Latin Zone TV",
+    "logo": "https://i.imgur.com/duEDsne.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300640,
+    "url": "https://cdn.streamingcpanel.com:3784/live/latinzonetvlive.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Latino Vibes",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300641,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00375-fusemedia-fuselatinovibes-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Leominster TV Government",
+    "logo": "https://i.imgur.com/aHkRDQw.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300646,
+    "url": "https://livestream.telvue.com/leominster3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Leominster TV Public",
+    "logo": "https://i.imgur.com/lTzoshf.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300647,
+    "url": "https://livestream.telvue.com/leominster1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LG Channel Romance Showcase",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300648,
+    "url": "https://amg00497-amg00497c10-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c10-amgplt0023/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LG Channel Showcase",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300649,
+    "url": "https://amg00497-amg00497c4-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c4-amgplt0023/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LHCAZTV",
+    "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lQ_vy6By43AoSdSQbFUzQePU0NWWIM-uzsAqnbbQXAql4=s512",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300650,
+    "url": "https://cdn3.wowza.com/5/cHYzekYzM2kvTVFH/lakehavasucity/G0643_003/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Life! Christian Broadcasting Network",
+    "logo": "https://i.imgur.com/FioxUa3.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300651,
+    "url": "https://2-fss-2.streamhoster.com/pl_138/200226-1359204-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LIFE! End Times TV",
+    "logo": "https://i.imgur.com/P0vZXU0.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300652,
+    "url": "https://2-fss-1.streamhoster.com/pl_122/200226-1427780-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LifevisionTV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300653,
+    "url": "https://tgn.bozztv.com/lifevision/lifevision/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Lighting Lives Blessing Nations His Word (LLBN)",
+    "logo": "https://i.imgur.com/GbyHlS2.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300654,
+    "url": "https://brightstar-hisword-pull-secure.akamaized.net/brightstarhisword/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LiveNOW from FOX",
+    "logo": "https://i.imgur.com/1JnyzHv.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300656,
+    "servers": [
+      {
+        "url": "https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/vizioAAAA-foxnewsnow-vizio/playlist.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Lobo TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300658,
+    "url": "https://5ca3e84a76d30.streamlock.net/tvlobo/videotvlobo/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Anchorage AK)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300659,
+    "url": "https://catram-packager-018.nextologies.com/2e8b917d076c5475/0b180b9bfc59fbf0/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Boston MA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300660,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/be9dbe5ac43dab3e/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Butte MT)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300661,
+    "url": "https://catram-packager-018.nextologies.com/37c4ba92985d8d79/c2055a59f13810b1/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Chicago IL)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300662,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/dfc21a5ae16ce638/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Detroit MI)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300663,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/449b8bb5f3c60f91/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (El Paso TX)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300664,
+    "url": "https://catram-packager-018.nextologies.com/33cf929f7996f7b4/588f14d9ef4317f1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Fresno CA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300665,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/b61c7a071eb43b98/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Ft. Worth/Dallas TX)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300666,
+    "url": "https://catram-packager-018.nextologies.com/37c4ba92985d8d79/d73e49632fcdecbb/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Honolulu HI)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300667,
+    "url": "https://catram-packager-018.nextologies.com/2e8b917d076c5475/fc6af4fce72cfe60/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Houston TX)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300668,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/e87f1b0d1fb8464e/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Las Vegas NV)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300669,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/5eba563f4584baef/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Los Angeles CA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300670,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/cfcdd58ca01e6ce9/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Miami FL)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300671,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/40c49690511b4f14/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Minneapolis/St. Paul MN)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300672,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/9a673596bfcae6ba/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (New Orleans LA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300673,
+    "url": "https://catram-packager-018.nextologies.com/0bbcf6d6a85c81ca/45a975efb871cd32/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (New York NY)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300674,
+    "url": "https://catram-packager-018.nextologies.com/0bbcf6d6a85c81ca/04ff148259106fe4/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Philadelphia PA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300675,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/aa2c43fa71b4388d/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (San Diego CA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300676,
+    "url": "https://catram-packager-018.nextologies.com/db5cc2236f8d95f3/dc4c1534f621605d/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (San Francisco CA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300677,
+    "url": "https://catram-packager-018.nextologies.com/0bbcf6d6a85c81ca/5916d62c5bd920c0/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "LocalNow (Washington DC)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LocalNow_logo_2020.png/250px-LocalNow_logo_2020.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300678,
+    "url": "https://catram-packager-018.nextologies.com/6382dce7bdc0a0da/4deb7a83cbe7b8d8/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Locked on Atlanta",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300679,
+    "url": "https://lockedonsports-atlanta-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66fadba6d1a5c0f8ea0746b3_lockedonsports-atlanta-live/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Locked on College Sports",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300680,
+    "url": "https://lockedonsports-collegefootball-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66f5cbecebbf09a4b30b3e18_lockedonsports-collegefootball/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Locked on Los Angeles",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300681,
+    "url": "https://lockedonsports-losangeles-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66fae3bdc84b54939d0f5dc3_lockedonsports-losangeles-live/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Locked on NBA",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300682,
+    "url": "https://lockedonsports-nba-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66f5d246ebbf09a4b30b3e19_lockedonsports-nba-live/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Locked on NFL",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300683,
+    "url": "https://lockedonsports-nfl-live.sports.tv/v1/master/758627660e995d43cdf594915ca608eac6cd36d6/DSP_66f5a5e6d0c3a5f3ad07b6d4_lockedonsports-nfl-live/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Logos TV",
+    "logo": "https://i.postimg.cc/C1qWwQbm/logostv.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300684,
+    "url": "https://5a8308add0b31.streamlock.net/logoschannel.com/logostv.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Logos TV English",
+    "logo": "https://i.imgur.com/LDfEK81.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300685,
+    "url": "https://5aafcc5de91f1.streamlock.net/logoschannel.com/logoseng/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Lompoc TAP TV Channel 23",
+    "logo": "https://i.imgur.com/5mhYHtD.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300687,
+    "url": "https://livestream.telvue.com/lompoccmttv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Lompoc TAP TV Channel 24",
+    "logo": "https://i.imgur.com/5mhYHtD.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300688,
+    "url": "https://livestream.telvue.com/lompoccmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Lompoc TAP TV Channel 25",
+    "logo": "https://i.imgur.com/5mhYHtD.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300689,
+    "url": "https://livestream.telvue.com/lompoccmttv3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Love & Nature",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300692,
+    "url": "https://amg01515-amg01515c19-cw-us-2584.playouts.now.amagi.tv/playlist/amg01515-blueskyeentertainment-loovenatureus-cwus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Love Nature en Espanol",
+    "logo": "https://i.imgur.com/7uNdcWB.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300693,
+    "url": "https://amg01515-amg01515c17-xumo-us-2489.playouts.now.amagi.tv/bamus-lovenaturespanish-roku/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Love Nautre en Español",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300694,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01024-olympusat-lovenatureusspa-freetv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "M95 Televisión Marbella",
+    "logo": "https://i.imgur.com/RzAkP1V.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300697,
+    "url": "https://limited2.todostreaming.es/live/m95-livestream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MAASRANGA",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6TZF90ZkLIAxbL6M66zH3uUSkJLEUCdYNeiFAC7g6Pw&s=10.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300698,
+    "url": "https://mtv.sunplex.live/MAASRANGA/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Made in Hollywood",
+    "logo": "https://i.imgur.com/p16HNIM.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300701,
+    "url": "https://connection3-ent-nz.samsung.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Mafia",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300702,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-mafia/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Majestad Televisión",
+    "logo": "https://i.imgur.com/BJhrvtL.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300703,
+    "url": "https://livetv.305streamhd.com:3667/live/majestadtvlive.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Martin County MCTV (Martin County FL)",
+    "logo": "https://i.imgur.com/7VzlbLp.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300704,
+    "url": "https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/martin/G0074_002/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "mas Talk",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300705,
+    "url": "https://vod2live.univtec.com/manifest/89290956-94ab-4950-accb-a54bbd7e176f.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Maverick Black Cinema",
+    "logo": "https://images.fubo.tv/station_logos/maverick_black_cinema_c.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300706,
+    "servers": [
+      {
+        "url": "https://maverick-maverick-black-cinema-3-us.roku.wurl.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991336/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991336",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "MBC 1 USA",
+    "logo": "https://i.imgur.com/CiA3plN.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300707,
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-usa/fdac3a4fc0473f1f56e07ec1d63a4b7b/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MBC Drama USA",
+    "logo": "https://i.imgur.com/g5PWnqp.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300709,
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MBC Masr USA",
+    "logo": "https://i.imgur.com/o2elx0u.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300710,
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "McLeod's Daughters",
+    "logo": "https://i.imgur.com/q4BBDzw.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300711,
+    "url": "https://amg00627-amg00627c5-samsung-nz-2807.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mcleodsdaughters-samsungnz/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MCM",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300712,
+    "url": "http://194.143.148.28:8080/MCM/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Megogo live",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300713,
+    "url": "https://ext.cdn.nashnet.tv/228.0.2.214/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Mexiquense",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300714,
+    "url": "https://5e50264bd6766.streamlock.net/mexiquense/videomexiquense/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Miami Beach Tv (MBTV) (Miami Beach FL)",
+    "logo": "https://i.imgur.com/LyqFr9E.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300715,
+    "url": "https://edge-f.swagit.com/live/miamibeachfl/live-1-a/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Midnight Lust Music",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300716,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-midnightlustmusic/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Midpen Media Center Government etc Channel 26",
+    "logo": "https://i.imgur.com/aX1GkCD.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300720,
+    "url": "https://5c2974786200d.streamlock.net/live-chan26/ngrp:ch26_all/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Mijas 3.40TV",
+    "logo": "https://i.imgur.com/RH1zLLs.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300723,
+    "url": "https://streaming004.gestec-video.com/hls/MIJAS.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Milady television",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300724,
+    "url": "https://ext.cdn.nashnet.tv/228.0.1.45/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Miracle TV",
+    "logo": "https://i.imgur.com/pTn8Vc3.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300725,
+    "url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_030/Stream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Miramax Movie Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300726,
+    "url": "https://linear-798.frequency.stream/dist/tcltv/798/hls/master/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Monroe County Television MCTV (Monroe County FL)",
+    "logo": "https://i.imgur.com/YJfzdSu.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300727,
+    "url": "https://castus-vod-dev.s3.amazonaws.com/vod_clients/monroe/live/ch1/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Monster Jam",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300728,
+    "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-6615885e1eabecf2c9d56495.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Most Haunted",
+    "logo": "https://images.pluto.tv/channels/66d722d31878f200081c2c64/colorLogoPNG.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300730,
+    "url": "https://amg00426-lds-amg00426c17-samsung-gb-10157.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Movie Bangla",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla.jpg?x59782",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300731,
+    "url": "http://alvetv.com/moviebanglatv/8080/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MovieSphere",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300732,
+    "url": "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MovieSphere by Lionsgate",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300733,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951251/hls/playlist.m3u8?ads.xumo_channelId=99951251",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MPLS-TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300734,
+    "url": "https://webstream.speakmpls.com/hls/channel_2.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Mr Bean Live Action",
+    "logo": "https://d2yv6y0n3qsl5c.cloudfront.net/MBEANP/MrBeanLiveAction-LG_LOGO_800x200.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300736,
+    "url": "https://amg00627-amg00627c39-samsung-gb-5569.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MSG SportsZone",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300737,
+    "url": "https://dce277e4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfTVNHU3BvcnRzWm9uZV9ITFM/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MST3K (Mystery Science Theater 3000)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300738,
+    "url": "https://mst3k-ts-zype.amagi.tv/hls/amagi_hls_data_shoutfact-mst3k-ts-zype/CDN/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MTA3 Al-Arabia",
+    "logo": "https://i.imgur.com/m3PEldJ.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300739,
+    "url": "https://chlivemta1.akamaized.net/hls/live/2010556/mta3alarabia/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MTA4 Africa",
+    "logo": "https://i.imgur.com/lmVeQQX.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300740,
+    "url": "https://chlivemta.akamaized.net/hls/live/2010555/mtaafrica1/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MTA5 Africa",
+    "logo": "https://i.imgur.com/9Cobb2i.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300741,
+    "url": "https://chlivemta.akamaized.net/hls/live/2010555/mtaafrica2/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MTA8 America",
+    "logo": "https://i.imgur.com/CF6X9wB.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300742,
+    "url": "https://chlivemta.akamaized.net/hls/live/2016718/mta8/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MTC",
+    "logo": "https://i.postimg.cc/yYSCmDZ5/mtc.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300743,
+    "url": "https://mtchls.wns.live/hls/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MTV (United Kingdom)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/MTV_2021_%28brand_version%29.svg/960px-MTV_2021_%28brand_version%29.svg.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300744,
+    "url": "http://85.237.89.70:9590/uk-s/MTV-Music/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Music Reload TV",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300745,
+    "url": "http://web.onair-radio.eu:1935/video/video/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MY TV",
+    "logo": "https://i.postimg.cc/HxGF4V2b/20250529_103226.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300747,
+    "url": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mytv-up-off.stream/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Mystery TV",
+    "logo": "https://i.imgur.com/K4gwstM.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300748,
+    "url": "https://aenetworks-mysterytv-rakuten.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Mythbusters",
+    "logo": "https://i.imgur.com/wzzjvcH.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300749,
+    "url": "https://d2bog959vw5xq.cloudfront.net/playlist/amg00627-banijayfast-mythbusters-samsungau/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MyTime Movie Network",
+    "logo": "https://i.imgur.com/HYgxPVQ.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300750,
+    "url": "https://mytime-tcl.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MyTime Movie Network (United Kingdom)",
+    "logo": "https://i.imgur.com/pw4NZK1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300751,
+    "url": "https://appletree-mytimeuk-rakuten.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MyTime Movie Network en Español",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300752,
+    "url": "https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "MyTime movie network Spain",
+    "logo": "https://i.imgur.com/pw4NZK1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300753,
+    "url": "https://appletree-mytimespain-rakuten.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "myTV San Antonio TX (KCWX-TV)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300754,
+    "url": "http://65.36.6.216:1935/live/kcwx.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Más Retos",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300755,
+    "url": "https://vod2live.univtec.com/manifest/ffdcd545-207f-4df8-88fa-65be669aa60b.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Nashua GTV Channel 16 Nashua NH",
+    "logo": "https://i.imgur.com/iv9Vfcb.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300757,
+    "url": "https://livestream.telvue.com/nashuanh3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "National Lampoon Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300758,
+    "url": "https://linear-758.frequency.stream/dist/tcltv/758/hls/master/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NBC 10 Providence MA",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/WJAR_LOGO_NBC10_Solid_Calls_vert_blu.png/512px-WJAR_LOGO_NBC10_Solid_Calls_vert_blu.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300761,
+    "url": "https://pubads.g.doubleclick.net/ssai/event/kpannrCBQ5KwdV3Hag3Wog/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NBC Comedy Vault",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300762,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951244/hls/master.m3u8?ads.xumo_channelId=99951244",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NBC Dateline 24/7",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300763,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99991626/hls/master.m3u8?ads.xumo_channelId=99991626",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NBC LX Home",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300764,
+    "url": "http://nbculocallive.akamaized.net/hls/live/2037096/lx/use1.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NECAT Network Access Nashville (Nashville TN)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300767,
+    "url": "https://pegstudio.dyndns.tv/live-13/live/live.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NECAT Network IQTV Education (Nashville TN)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "education",
+    "group": "Education",
+    "country": "",
+    "lang": "",
+    "emoji": "📚",
+    "id": 300768,
+    "url": "https://pegstudio.dyndns.tv/live-12/live/live.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NECAT Network Music City Arts (Nashville TN)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300769,
+    "url": "https://pegstudio.dyndns.tv/live-11/live/live.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Negocios",
+    "logo": "https://pbs.twimg.com/profile_images/1321367703731523584/bNMmbetI_200x200.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300770,
+    "url": "https://streaming013.gestec-video.com/hls/negociostv.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "New Canaan Television 79 (NCTV79) (New Canaan CT)",
+    "logo": "https://i.imgur.com/64sZVF9.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300771,
+    "url": "https://livestream.telvue.com/nctv791/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "News 12 (New York NY)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7a/News_12_logo_2019.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300772,
+    "url": "https://5fcc2ee3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfTmV3czEyTmV3WW9ya19ITFM/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Newsmax 2",
+    "logo": "https://www.lyngsat.com/logo/tv/nn/newsmax-2-us-ug.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300774,
+    "servers": [
+      {
+        "url": "https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8"
+      },
+      {
+        "url": "https://n2ctsota.akamaized.net/hls/live/2113130/Live_1/index.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Newsmax TV",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Newsmax_logo.svg/512px-Newsmax_logo.svg.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300775,
+    "url": "https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NHK World",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/NHK_World.svg/800px-NHK_World.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300776,
+    "url": "https://nhk.lls.pbs.org/index_1080p.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Nickelodeon (United Kingdom)",
+    "logo": "https://i.imgur.com/E84jnP8.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300778,
+    "url": "http://85.237.89.70:9590/uk-s/Nickelodeon/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Nickelodeon Deutschland",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/germany/nick-de.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300779,
+    "url": "http://90.183.52.46:4000/play/a046/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NikNik-TV",
+    "logo": "",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300780,
+    "url": "https://hostrec.ru/live/wic2AtEFCLwsZcUkAgtZcjlYgjc.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Nolly Africa",
+    "logo": "https://i.imgur.com/IxtGpti.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300782,
+    "url": "https://amg02784-amg02784c2-amgplt0002.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg02784-amg02784c2-amgplt0002/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Noor TV (United Kingdom)",
+    "logo": "https://i.imgur.com/DlKgIuQ.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300783,
+    "url": "https://sscsott.com/srt/noortvuk/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Noroeste TV",
+    "logo": "https://i.imgur.com/s6V8rQd.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300784,
+    "url": "https://cloudvideo.servers10.com:8081/8032/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NORTEvisión",
+    "logo": "https://i.imgur.com/C5SYw7B.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300785,
+    "url": "http://amaru.dyndns.org:8870/0.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "North Miami Beach TV (NMBTV) (North Miami Beach FL)",
+    "logo": "https://i.imgur.com/HTNoNnh.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300786,
+    "url": "https://cdn3.wowza.com/5/cXdyRHF0Z3kxN0k2/citynmb/G2044_002/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Nosey",
+    "logo": "https://i.imgur.com/i5doCQK.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300787,
+    "servers": [
+      {
+        "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00514-noseybaxterllc-noseyintlnz-samsungnz/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991366/hls/playlist.m3u8?ads.xumo_channelId=99991366",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Noticias Telemundo Ahora",
+    "logo": "https://www.wola.org/wp-content/uploads/2019/10/Telemundo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300788,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951321/hls/master.m3u8?ads.xumo_channelId=99951321",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Noticias Venevisión",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300789,
+    "url": "https://dai.google.com/linear/hls/event/j-Z_2JOSSByv4z2OibrTfw/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NOTV (New Orleans Television)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300790,
+    "url": "https://5ed325193d4e1.streamlock.net:444/LiveTV/NOTVHD/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Now 70's",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/NOW_70s.png/200px-NOW_70s.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300792,
+    "url": "https://lightning-now70s-samsungnz.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Now 70s Music",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300793,
+    "url": "https://lightningnow70-samsungau.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Now 80's",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300794,
+    "url": "https://lightning-now80s-samsungnz.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Now 80s Music",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300795,
+    "url": "https://lightningnow80-samsungau.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NOW Rock",
+    "logo": "https://i.imgur.com/GuM4GnX.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300797,
+    "url": "https://lightning-now90s-samsungnz.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Now Rock Music",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300798,
+    "url": "https://lightningnow90-samsungau.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NRB TV",
+    "logo": "https://i.imgur.com/2PL1Au7.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300799,
+    "url": "https://tgn2.bozztv.com/nrbtv/nrbtv-live/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NTD News",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300800,
+    "url": "https://amg17596-amg17596c1-ntdtv-worldwide-3276.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-ntdtvworldwide/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NTD TV",
+    "logo": "https://i.postimg.cc/XYGstDdJ/ntdtv.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300801,
+    "url": "https://amg17596-ntdtv-amg17596c1-rakuten-gb-6741.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-rakutengb/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "NTD TV (New Tang Dynasty Television)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300802,
+    "url": "https://ntd02.akamaized.net/NTD-UK/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "OAN",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/84/One_America_News_Network_logo.svg/512px-One_America_News_Network_logo.svg.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300803,
+    "url": "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "OAN Encore",
+    "logo": "https://i.imgur.com/9S4ZbPL.jpg",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300804,
+    "url": "https://a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "OANPlus",
+    "logo": "https://i.imgur.com/0xW69iu.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300805,
+    "url": "https://oan-plus-tcl.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "OCN TV",
+    "logo": "https://i.imgur.com/iSB5Obl.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300808,
+    "url": "https://5d12bc59c4748.streamlock.net/redirect/ocnbroadcasting.com/ocnbroadcasting2?type=m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Olelo Community Media Channel 49",
+    "logo": "https://i.imgur.com/4C5Xp8M.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300809,
+    "url": "https://cdn3.wowza.com/5/V2Y2VmhqMEFDTUkx/olelo/G0125_009/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Olelo Community Media Channel 54",
+    "logo": "https://i.imgur.com/8BG31QL.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300811,
+    "url": "https://cdn3.wowza.com/5/V2Y2VmhqMEFDTUkx/olelo/G0125_012/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Olelo Community Media Channel 55",
+    "logo": "https://i.imgur.com/0qe2R8b.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300812,
+    "url": "https://cdn3.wowza.com/5/V2Y2VmhqMEFDTUkx/olelo/G0125_013/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "On Air TV",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300814,
+    "url": "http://web.onair-radio.eu:1935/Alpha-Host/Alpha-Host/chunklist_w1284330867.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Onda Valencia",
+    "logo": "https://i.imgur.com/6HxLUQd.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300815,
+    "url": "https://cloudvideo.servers10.com:8081/8116/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ONNJ (On New Jersey)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300816,
+    "url": "https://amg01561-amg01561c1-onnj-us-2695.playouts.now.amagi.tv/playlist/amg01561-onnewjerseyfast-onnewjersey-onnjus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ontario Public Access Channel",
+    "logo": "https://i.imgur.com/jg0cFDd.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300817,
+    "url": "https://cdn3.wowza.com/5/dk84U1p2UUdoMGxT/ontarioca/G2446_002/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Orange County Vision TV (Orange County FL)",
+    "logo": "https://i.imgur.com/XnxPIqn.png",
+    "cat": "education",
+    "group": "Education",
+    "country": "",
+    "lang": "",
+    "emoji": "📚",
+    "id": 300819,
+    "url": "https://otv3.ocfl.net/VisionTV/smil:VisionTV.smil/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Orange Government Access TV (Orange CT)",
+    "logo": "https://i.imgur.com/hyPTfxA.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300820,
+    "url": "https://livestream.telvue.com/ogat1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Outdoor America",
+    "logo": "https://i.imgur.com/UKfimFD.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300821,
+    "url": "https://linear-600.frequency.stream/dist/xumo/600/hls/master/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Outside TV",
+    "logo": "https://i.imgur.com/0UMmG41.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300822,
+    "url": "https://outsidetv-firetv.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Outside TV+",
+    "logo": "https://images.seeklogo.com/logo-png/50/1/outside-tv-logo-png_seeklogo-509597.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300823,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/outsidetv-outsidetvplus-oando/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "OVAA TV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300824,
+    "url": "http://vod.tuva.ru/ovaa/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Oxygen True Crime Archives",
+    "logo": "https://images-cdn2.welcomesoftware.com/assets/Oxygen+True+Crime+Archives.jpg/Zz00ZjdkYzZlYzE1YTAxMWYwYWE4ZmRlZmMxMGU0ZTE1NQ==?width=768&height=430",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300825,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951234/hls/master.m3u8?ads.xumo_channelId=99951234",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pacific Coast TV MWSD Channel 26",
+    "logo": "https://i.imgur.com/xJSya25.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300827,
+    "url": "https://livestream.telvue.com/pacificaca2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Palm Springs Community Television (Palm Springs CA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300830,
+    "url": "http://edge-f.swagit.com/live/palmspringsca/live-1-a/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Panjab TV",
+    "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/10000/10000/skychb1041.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300831,
+    "url": "https://panjabtv.akamaized.net/panjabtv/panjabtvhlsout/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Paraiso TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300832,
+    "url": "https://stream.eleden.com/livewtpm/ngrp:livewtpm_all/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pars TV",
+    "logo": "https://i.imgur.com/RQ5DzEE.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300833,
+    "url": "https://parshls.wns.live/hls/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pasco TV (Pasco County FL)",
+    "logo": "https://i.imgur.com/CM91sME.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300834,
+    "url": "https://cpcdn.azureedge.net/PASCOCOFLLIVE1/PASCOCOFLLIVE1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Payam-e-Afghan TV",
+    "logo": "https://i.imgur.com/t9wYYY9.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300835,
+    "url": "https://g5nl6xx5lpq6-hls-live.5centscdn.com/live1234/2621b29e501b445fabf227b086123b70.sdp/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Payame Aramesh TV",
+    "logo": "https://i.imgur.com/WaPr0t0.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300836,
+    "url": "https://hls.keshishhamid.live/hls/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Payvand TV",
+    "logo": "https://i.imgur.com/A4gqEmG.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300837,
+    "url": "https://bozztv.com/cus01/ucur1/Payvand/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBC Tapesh TV",
+    "logo": "https://i.imgur.com/50JzsmH.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300838,
+    "url": "https://iptv.tapesh.tv/tapesh/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBS Antiques Roadshow",
+    "logo": "https://i.imgur.com/U9CYaok.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300841,
+    "url": "https://amg02333-pbs-amg02333c8-firetv-us-4239.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBS Kids",
+    "logo": "https://i.imgur.com/q4cUQKW.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300842,
+    "url": "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBS Kids (Alaska)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/2048px-PBS_Kids_logo_%282022%29.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300843,
+    "servers": [
+      {
+        "url": "https://livestream.pbskids.org/out/v1/94b88ad58fc14f84a9382341f1c00b82/akst_2.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://livestream.pbskids.org/out/v1/94b88ad58fc14f84a9382341f1c00b82/akst.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "PBS Kids (Eastern)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/2048px-PBS_Kids_logo_%282022%29.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300844,
+    "url": "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est_2.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBS Kids (Hawaii)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/2048px-PBS_Kids_logo_%282022%29.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300845,
+    "servers": [
+      {
+        "url": "https://livestream.pbskids.org/out/v1/aa31792fee094b24b09045483f04d150/hast_2.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://livestream.pbskids.org/out/v1/aa31792fee094b24b09045483f04d150/hast.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "PBS Kids (Mountain)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/2048px-PBS_Kids_logo_%282022%29.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300846,
+    "servers": [
+      {
+        "url": "https://livestream.pbskids.org/out/v1/3fe3030a2c8045a3932f4289d9eba3e6/mst_2.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://livestream.pbskids.org/out/v1/3fe3030a2c8045a3932f4289d9eba3e6/mst.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "PBS Kids (Pacific)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/2048px-PBS_Kids_logo_%282022%29.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300847,
+    "servers": [
+      {
+        "url": "https://livestream.pbskids.org/out/v1/11f2e6b73eaa4887b3746cb863960e79/pst_2.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://livestream.pbskids.org/out/v1/11f2e6b73eaa4887b3746cb863960e79/pst.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "PBS Kids (Rocky Mountain)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/2048px-PBS_Kids_logo_%282022%29.svg.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300848,
+    "url": "https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBS MPT Baltimore MD (WMPB)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/89/PBS_logo_2019.svg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300849,
+    "url": "https://2-fss-2.streamhoster.com/pl_138/amlst:201814-1291584/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBS Nature",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/8/87/Nature_logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300850,
+    "servers": [
+      {
+        "url": "https://d2irko5f9gt1c5.cloudfront.net/10008/99951195/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951195",
+        "proxy": true
+      },
+      {
+        "url": "https://amg02333-pbs-amg02333c11-firetv-us-4242.playouts.now.amagi.tv/playlist.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "PBS Retro",
+    "logo": "https://provider-static.plex.tv/epg/cms/production/25055f8d-39da-447f-95d9-da91fb1ce2f9/PBS_Retro_Dark_Logo_1500x1000_-_Antonio_de_la_Torre__Tony_.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300851,
+    "url": "https://amg02333-pbs-amg02333c6-lg-us-3175.playouts.now.amagi.tv/playlist/amg02333-pbsdistributionfast-pbsretro-lgus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBS World",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/World_Channel_2023.svg/1920px-World_Channel_2023.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300852,
+    "url": "https://world.lls.pbs.org/index_1080p.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PBTV Pickleball TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300853,
+    "url": "https://amg01444-tennischannel-amg01444c3-tennischannel-us-1912.playouts.now.amagi.tv/playlist/amg01444-tennischannelfast-pickleball-tennischannelus/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PCTV (Piscataway Community Television) (Piscataway NJ)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300854,
+    "url": "https://livestream.telvue.com/piscatawaynj1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "People are Awesome",
+    "logo": "https://i.imgur.com/MsIx7Ax.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300855,
+    "servers": [
+      {
+        "url": "https://jukin-peopleareawesome-2-ca.samsung.wurl.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://965a56fdfe3c40cd9b73c49a0cde620b.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-eu_PeopleAreAwesome-1/playlist.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Persiana Music",
+    "logo": "https://vipotv.com/wp-content/uploads/2020/09/Persiana-Music-min.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300856,
+    "url": "https://musichls.persiana.live/hls/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Persiana Nostalgia",
+    "logo": "https://vipotv.com/wp-content/uploads/2020/10/Persiana-Nostalgia.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300857,
+    "url": "https://noshls.persiana.live/hls/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PERSIANA SONNATI TV",
+    "logo": "https://www.coolstreaming.us/img/ch/image63665874675.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300858,
+    "url": "https://sonhls.persiana.live/hls/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PFL MMA",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300859,
+    "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-643f0ecd76de2b4015ae6c01.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PhillyCAM (Philadelphia PA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300861,
+    "url": "https://livestream.telvue.com/phillycam1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PHLgovTV City of Philadelphia (Philadelphia PA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300862,
+    "url": "https://livestream.telvue.com/ctyphiladelphia1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PHXTV",
+    "logo": "https://i.imgur.com/RkTKR6x.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300863,
+    "url": "https://cdn3.wowza.com/5/bGZUOHp2TnhudnM2/phoenix/G1498_006/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PickleTV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300864,
+    "url": "https://fce26776.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U3BvcnRzVHJpYmFsLWV1X1BpY2tsZVRWX0hMUw/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pinole Community Television (PCTV) Channel 26 (Pinole CA)",
+    "logo": "https://i.imgur.com/3tMAQU7.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300865,
+    "url": "https://cdn3.wowza.com/5/cXdyRHF0Z3kxN0k2/pinole/G0032_004/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pinole Community Television (PCTV) Channel 28 (Pinole CA)",
+    "logo": "https://i.imgur.com/WahZg3L.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300866,
+    "url": "https://cdn3.wowza.com/5/cXdyRHF0Z3kxN0k2/pinole/G0032_002/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Poker Night TV",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300868,
+    "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-60afc726623f2f002c5bb49f.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pop",
+    "logo": "https://i.imgur.com/fGUlCY3.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300870,
+    "url": "https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-lggb/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pop World TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300872,
+    "url": "https://janus.xpbroadcasting.com:8443/hls/popworld.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Popular TV Cantabria",
+    "logo": "https://i.imgur.com/amgBFmH.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300873,
+    "url": "https://limited12.todostreaming.es/live/ptvcantabria-livestream.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Port St Lucie PSL TV (Port St Lucie FL)",
+    "logo": "https://i.imgur.com/kzdRmTN.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300874,
+    "url": "https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/psl/G0262_003/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Portlandia",
+    "logo": "https://i.imgur.com/I4KDvu9.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300875,
+    "url": "https://amc-portlandia-1-us.xumo.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Positiv",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300876,
+    "url": "https://cdn.jwplayer.com/v2/sites/fGLyccP5/media/FoWynVnP/ssai.m3u8?ad_config_id=wrVOL0T1&content_id=FoWynVnP&content_title=Positiv+TV&app_domain=https%3A%2F%2Fwatch.positiv.tv&app_bundle=PostivTV.web&custom_10=web&user_id=&site_id=38571&app_name=PostivTV&min_ad_duration=6&max_ad_duration=60&format=vast&ssai_enabled=1&ssai_vendor=jwplayer&livestream=1&content_genre=Entertainment&content_channel=PostivTV&content_network=PostivTV&height=1080&width=1920&content_cat=IAB1&page_url=https%3A%2F%2Fwatch.positiv.tv%2Fp%2FYVBF54l8%3Fchannel%3DFoWynVnP%26play%3D1&device_type=2",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Potta-Divine TV USA",
+    "logo": "https://i.imgur.com/Yx0AnLW.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300877,
+    "url": "https://playout7multirtmp.tulix.tv/live21/Stream1/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Power Dance",
+    "logo": "https://cdn.powergroup.com.tr/image/360x360/powerapp/channels/v3/logo_2556.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300878,
+    "url": "https://listen.powerapp.com.tr/dance/dance.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Power Love",
+    "logo": "https://cdn.powergroup.com.tr/image/360x360/powerapp/channels/v3/logo_2559.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300879,
+    "url": "https://listen.powerapp.com.tr/plove/love.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Power Nation",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300880,
+    "url": "https://amg01258-amg01258c5-circle-worldwide-2862.playouts.now.amagi.tv/playlist/amg01258-raycomsportsfast-powernationroku-circleworldwide/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Power Türk [TR]",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300882,
+    "url": "https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PowerTürk Akustik",
+    "logo": "https://cdn.powergroup.com.tr/image/360x360/powerapp/channels/v3/logo_2542.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300883,
+    "url": "https://listen.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PowerTürk Slow",
+    "logo": "https://cdn.powergroup.com.tr/image/360x360/powerapp/channels/v3/logo_2577.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300884,
+    "url": "https://listen.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PowerTürk Taptaze",
+    "logo": "https://cdn.powergroup.com.tr/image/360x360/powerapp/channels/v3/logo_2534.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300885,
+    "url": "https://listen.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Primocanale Sport",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300886,
+    "url": "https://msh0203.stream.seeweb.it/live/flv:stream2.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "PTV Sports",
+    "logo": "https://i.postimg.cc/SQPXBmS2/20261202-143605.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300887,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-PTVSports.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Punt 3 Vall Uixó",
+    "logo": "https://i.imgur.com/i9tsnhD.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300889,
+    "url": "https://bit.controlstreams.com:5443/LiveApp/streams/punt3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Pursuit UP",
+    "logo": "https://i.imgur.com/5Vzwqts.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300890,
+    "url": "https://linear-205.frequency.stream/dist/glewedtv/205/hls/master/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/QVC_logo_2019.svg/512px-QVC_logo_2019.svg.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300891,
+    "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc1us/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300892,
+    "url": "https://qvcuk-live.akamaized.net/hls/live/2097112/qvc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC 2",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300893,
+    "url": "http://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc2us/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC 3",
+    "logo": "https://i.imgur.com/edswdOO.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300894,
+    "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc3us/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC 8 (The Retail Therapy Channel)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300895,
+    "url": "http://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc8us/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC Beauty (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300896,
+    "url": "https://qvcuk-live.akamaized.net/hls/live/2097112/qby/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC Extra (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300897,
+    "url": "https://qvcuk-live.akamaized.net/hls/live/2097112/qex/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "QVC Style (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300898,
+    "url": "https://qvcuk-live.akamaized.net/hls/live/2097112/qst/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Racing America",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300902,
+    "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-61a945156547ba4d6d238dc9.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Radiant TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300903,
+    "url": "https://rpn.bozztv.com/radiant/radiant/radiant/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Radio Carnaval TV",
+    "logo": "https://www.radiocarnaval.net/wp-content/uploads/2023/03/logocabecera3.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300904,
+    "url": "https://eu1.servers10.com:8081/8116/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Radio Ibiza TV",
+    "logo": "https://radioibiza.it/wp-content/uploads/2021/09/cropped-logo_header.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300905,
+    "url": "https://5929b138b139d.streamlock.net/RadioIbizaTV/livestream/chunklist_w1014685428.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Radio Love FM",
+    "logo": "https://www.lovefm.it/themes/default/assets/img_c/logo320.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300906,
+    "url": "https://56b50ada2d659.streamlock.net/LoveFM/livestream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RADIO PADOVA TV",
+    "logo": "https://www.coolstreaming.us/img/ch/ima35817922978.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300907,
+    "url": "https://58d921499d3d3.streamlock.net/RadioPadova/livestream/chunklist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RADIO STUDIO ONE VISUAL TV",
+    "logo": "https://www.coolstreaming.us/img/ch/image70939143654.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300908,
+    "url": "https://cp1.server89.com:19360/radiostudioonelive/radiostudioonelive.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Radio Televisión Mogán",
+    "logo": "https://i.imgur.com/oefjONS.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300909,
+    "url": "https://cloudvideo.servers10.com:8081/8028/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Radio y Televisión Martí",
+    "logo": "https://i.imgur.com/J2ZMa4g.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300910,
+    "url": "https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RADIO ZETA TV",
+    "logo": "https://www.coolstreaming.us/img/ch/image65240141377.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300911,
+    "url": "https://streamcdnb1-dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S9346184/XEx1LqlYbNic/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Rancho Cucamonga RCTV3 (Rancho Cucamonga CA)",
+    "logo": "https://i.imgur.com/TvFKG35.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300912,
+    "url": "https://reflect-cityofrc.cablecast.tv/live-6/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RCG",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300913,
+    "url": "https://video1.getstreamhosting.com:1936/8172/8172/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RCN Más",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300914,
+    "url": "https://rcntv-rcnmas-1-us.roku.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Real America's Voice",
+    "logo": "https://i.imgur.com/l7tmTjX.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300915,
+    "url": "https://d2jiqiw4g5lj5k.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/AmericasVoiceChannel-prod/AVSamsung/AVSamsung.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Real Wild",
+    "logo": "https://i.imgur.com/T9HHmAO.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300916,
+    "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwildnz-samsungnz/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Red Bull TV UK",
+    "logo": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300919,
+    "url": "https://1a3566cb46914c5499fbc86fbc4ac87e.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-932-WORBUKENFAST-WHALETVPLUS/932/whaletvplus/hls/master/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Redseat The First",
+    "logo": "https://i.imgur.com/t794qkT.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300920,
+    "url": "https://a-cdn.klowdtv.com/live2/thefirst_720p/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "REELZ Famous and Infamous",
+    "logo": "https://m.media-amazon.com/images/I/71GE1KWeaWL.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300921,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991368/hls/playlist.m3u8?ads.xumo_channelId=99991368",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Region",
+    "logo": "https://i.postimg.cc/qBLsmz8P/1.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300922,
+    "url": "http://31.192.249.68:8080/4.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Relaxon",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00307.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300923,
+    "url": "http://iptv.prosto.tv:7000/ch317/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Reload Radio Music Power",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300924,
+    "url": "http://web.onair-radio.eu:1935/video/video/chunklist_w1235825277.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Retro TV",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300925,
+    "url": "https://stream.mediawork.cz/retrotv/retrotvHQ1/chunklist_w2024688549.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RetroCrush",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300926,
+    "servers": [
+      {
+        "url": "https://cineverse.g-mana.live/media/ac7cff3c-5bc3-4745-ac4d-56aadb586d00/mainManifest.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://cineverse.g-mana.live/media/ac7cff3c-5bc3-4745-ac4d-56aadb586d00/profile/1/profileManifest.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Retrovision",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300927,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rvision/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Retrovision Motor",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300928,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rvisionmotor/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Retrovision Movies",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300929,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rvisionmovies/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Retrovision Кинопанорама",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300930,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rvisionkinopanorama/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Reuters",
+    "logo": "https://i.imgur.com/6eQ2nCJ.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300931,
+    "url": "https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Reuters TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300932,
+    "url": "https://amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv/reuters-reuters-hls/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Revry LatinX",
+    "logo": "https://admin.worldlivetv.stream/upload/files/thumbnail/vuth_1676133370_91639_20154.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 300934,
+    "url": "https://linear-142.frequency.stream/dist/24i/142/hls/master/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ribera TV",
+    "logo": "https://i.imgur.com/mPvSubP.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300936,
+    "url": "https://common01.todostreaming.es/live/ribera-livestream.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Rifle Community TV RCTV (Rifle CO)",
+    "logo": "https://i.imgur.com/DWwequ0.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300937,
+    "url": "https://livestream.telvue.com/riflecmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Right Now TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300938,
+    "servers": [
+      {
+        "url": "https://2-fss-1.streamhoster.com/pl_154/205448-2145652-1/playlist.m3u8"
+      },
+      {
+        "url": "https://a-cdn.klowdtv.com/live2/rightnowtv_720p/playlist.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "RNE para todos",
+    "logo": "https://graph.facebook.com/radionacionalrne/picture?width=200&height=200",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300939,
+    "url": "https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Roar",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300940,
+    "url": "https://fast-channels.sinclairstoryline.com/TBD/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Rovr Pets",
+    "logo": "https://mma.prnewswire.com/media/1930260/Rovr_Pets_logo.jpg?p=publish",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 300943,
+    "url": "https://amg00111-amg00111c3-cw-us-3035.playouts.now.amagi.tv/playlist/amg00111-hearstmediafast-rovrpets-cwus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RT News",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300944,
+    "url": "https://rt-glb.rttv.com/dvr/rtnews/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RT Noticias",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300945,
+    "url": "https://rt-esp.rttv.com/live/rtesp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RTV Marbella",
+    "logo": "https://i.imgur.com/o9Ro8TR.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300947,
+    "url": "https://streaming.rtvmarbella.tv/hls/streamingweb.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "RTV Vida",
+    "logo": "https://i.imgur.com/EqUfEAh.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300948,
+    "url": "https://vidartv2.todostreaming.es/live/radiovida-emisiontvhd.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Runtime Espanol",
+    "logo": "https://i.imgur.com/OMQq19N.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 300949,
+    "url": "https://run-rt-uh-roku.otteravision.com/run/rt_uh/rt_uh.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ràdio Bocairent TV",
+    "logo": "https://i.imgur.com/MzUQtrl.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300951,
+    "url": "http://185.81.77.4/BocairentTV/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "S1",
+    "logo": "https://www.jagobd.com/wp-content/uploads/2015/10/BoishakhiTV-150x1501.jpg?x59782",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300952,
+    "url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Safeer TV",
+    "logo": "https://image.roku.com/developer_channels/prod/8389e15af8fe49ac7c36d201c24ebf62fbe5b22897c2879ca26ae936e0ed308d.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300953,
+    "url": "https://cdn3.wowza.com/1/YStGZlJRdktzZkdK/VXROZWNW/hls/live/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Salem News Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300954,
+    "servers": [
+      {
+        "url": "https://amg00732-salemmediagroup-salemnews-klowdtv-79zyj.amagi.tv/playlist/amg00732-salemmediagroup-salemnews-klowdtv/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00732-salemmediagroup-snc-ono/playlist.m3u8?did=a65b8785-624b-45be-ad63-52b7b67e8b76&ua=Mozilla%2F5.0+%28Windows+NT+10.0%3B+Win64%3B+x64%29+AppleWebKit%2F537.36+%28KHTML%2C+like+Gecko%29+Chrome%2F133.0.0.0+Safari%2F537.36&video_id=612cebf8027e2a0001f6ef2f&coppa=0&dnt=0&gdpr=0&gdpr_consent=&ifa_type=&lmt=0&pod_max_dur=120&domain=salemnewschannel.com&us_privacy=1YN-&paln=[paln]&ua=Mozilla%2F5.0+%28Windows+NT+10.0%3B+Win64%3B+x64%29+AppleWebKit%2F537.36+%28KHTML%2C+like+Gecko%29+Chrome%2F133.0.0.0+Safari%2F537.36&site_page=https%3A%2F%2Fsalemnewschannel.com%2F&site_url=salemnewschannel.com&player_width=790&player_height=0",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Salvación TV (Puerto Rico)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300955,
+    "url": "https://stream.eleden.com/livesalvatv/ngrp:livesalvatv_all/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Sangat TV",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/c/c3/Sangat_TV_logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300956,
+    "url": "https://mumt06.tangotv.in/qYyB8fXVSANGATTV/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SANGSAD BANGLADESH",
+    "logo": "https://www.btvlive.gov.bd/_next/image?url=https%3A%2F%2Fd38ll44lbmt52p.cloudfront.net%2Fcms%2Fchannel_poster%2F1676193184888_2.png&w=1080&q=75",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300957,
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sangsad_tv_720/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Sanskar UK",
+    "logo": "https://i.imgur.com/AU5vSPF.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300958,
+    "url": "https://d34z4embz0hjf6.cloudfront.net/out/v1/7ac2789ff9a544a49337d1ffc54ce61c/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Santa Maria Community Television Government Channel",
+    "logo": "https://i.imgur.com/J2SKPoY.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300960,
+    "url": "https://livestream.telvue.com/santamariactv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Santa Maria Community Television Public Access Channel",
+    "logo": "https://i.imgur.com/5jBOsTc.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300961,
+    "url": "https://livestream.telvue.com/santamariactv3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Saudi Quran TV",
+    "logo": "https://i.postimg.cc/8553wC1r/20260811-172504.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 300963,
+    "url": "http://m.live.net.sa:1935/live/quran/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SC Currents",
+    "logo": "https://i.imgur.com/8FZsNyK.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300964,
+    "url": "https://reflect-communitytv.cablecast.tv/live-5/live/stream-3/live.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Scientology Network",
+    "logo": "https://i.imgur.com/HOYF8NA.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300965,
+    "url": "https://stream6.scientology.org/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Scream Box TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300966,
+    "url": "https://cineverse.g-mana.live/media/1d38c3be-9216-40e7-8b4d-7c51a882e002/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Scream! Factory TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300967,
+    "url": "https://linear-730.frequency.stream/dist/dice/730/hls/master/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SCVTV (Santa Clarita CA)",
+    "logo": "https://i.imgur.com/qEsZbZz.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300968,
+    "url": "https://reflect-scvtv.cablecast.tv/live-2/live/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Seattle Channel (Seattle WA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300969,
+    "url": "https://cdn3.wowza.com/1/UFE5VjR0eVBzSkhP/YzVaUHpi/hls/live/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Server 2 (EN)",
+    "logo": "https://yt3.googleusercontent.com/TyNbisxuIwzUBjjNkUg8mOqR9_L2eKYShayM5A-kjpFeb0p47QCail4wuUn5KfCbDmB8yQ8RnD4=s900-c-k-c0x00ffffff-no-rj",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300972,
+    "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SFGovTV San Francisco The Government Channel",
+    "logo": "https://i.imgur.com/uYXuwmV.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300975,
+    "url": "https://cdn3.wowza.com/5/ZFdxUW9BQWt2UWRL/sanfrancisco/G0051_048/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SFGovTV2 San Francisco The City Channel",
+    "logo": "https://i.imgur.com/SOk5m5B.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300976,
+    "url": "https://cdn3.wowza.com/5/ZFdxUW9BQWt2UWRL/sanfrancisco/G0051_050/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Shout! Factory TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300977,
+    "url": "https://amg00163-shoutfactory-shoutfactorytv-zype-psuhs.amagi.tv/playlist/amg00163-shoutfactory-shoutfactorytv-zype/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SIPSE TV 8.1",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300978,
+    "url": "https://webprod.sipse.com.mx:8080/show/merida.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SIPSE TVCUN 8.1",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300979,
+    "url": "https://webprod.sipse.com.mx:8080/show/tvcun.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SKY Folk TV",
+    "logo": "https://sat.kharkiv.ua/images/Strani/evropa/north%20macedonia/sky%20folk%20tv.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300981,
+    "url": "http://eu.live.skyfolk.mk/live.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Sky Kids",
+    "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1147.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 300982,
+    "url": "http://85.237.89.70:9590/uk-s/Sky-Kids-HD/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SKY SPORTS CRICKET",
+    "logo": "https://i.postimg.cc/RZFccgZ6/20261202-142524.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 300983,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SkySCric.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SLO County Channel 21",
+    "logo": "https://i.imgur.com/CyQ472C.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300984,
+    "url": "https://agp-nimble.streamguys1.com/SLOC/SLOC/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SMRT",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300985,
+    "url": "https://s5.mexside.net:1936/enlinea/enlinea/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Sochi Live",
+    "logo": "https://www.cableman.ru/sites/default/files/sochi_live.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300987,
+    "url": "http://serv30.vintera.tv:8081/sochi/sochi_stream/chunks.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Somos Novelas",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300988,
+    "url": "https://amg00375-amg00375c10-fuse-us-3222.playouts.now.amagi.tv/playlist/amg00375-fusemediafast-somosnovelas-fuseus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Sound View Community Media Education",
+    "logo": "https://i.imgur.com/3gASzGc.png",
+    "cat": "education",
+    "group": "Education",
+    "country": "",
+    "lang": "",
+    "emoji": "📚",
+    "id": 300989,
+    "url": "https://livestream.telvue.com/soundviewcmt2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Sound View Community Media Government",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300990,
+    "url": "https://livestream.telvue.com/soundviewcmt3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Sound View Community Media Local Public",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300991,
+    "url": "https://livestream.telvue.com/soundviewcmt1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Space Stream",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00297.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 300992,
+    "url": "http://iptv.prosto.tv:7000/ch314/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Spark TV (United Kingdom)",
+    "logo": "https://i.imgur.com/svc98Kg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300993,
+    "url": "https://candlelightmedia-sparklightlove-4-us.roku.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Spectrum News+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 300994,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?ads.xumo_channelId=99951337",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Spirit TV",
+    "logo": "https://i.imgur.com/yCp6vXz.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 300995,
+    "servers": [
+      {
+        "url": "https://cdnlive.myspirit.tv/LS-ATL-43240-2/index.m3u8"
+      },
+      {
+        "url": "https://cdnlive.myspirit.tv/LS-ATL-43240-2/tracks-v1a1/mono.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "St. Johns County Government GTV (St. Johns County FL)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300998,
+    "url": "https://edge-f.swagit.com/live/stjohnscountyfl/live-1-a/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "St. Pete TV (SPTV) (St Petersburg FL)",
+    "logo": "https://i.imgur.com/fl8I3cg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 300999,
+    "url": "https://cdn3.wowza.com/5/RXJNMFI3VlVkOEFP/stpete/G0187_003/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Star News",
+    "logo": "https://tstatic.akash-go.com/cms-ui/images/custom-content/1770189826301.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301002,
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/star_news_hd_720/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Starz Comedy USA",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/united-states/starz-comedy-us.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "en",
+    "emoji": "🎥",
+    "id": 301005,
+    "url": "http://23.237.104.106:8080/USA_STARZ_COMEDY/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Classica",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301007,
+    "url": "https://lotus.stingray.com/manifest/classica-cla008-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray CMusic",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301008,
+    "url": "https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Cristian Pop & Rock",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301009,
+    "url": "https://lotus.stingray.com/manifest/ose-144ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Euro Hits",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301011,
+    "url": "https://lotus.stingray.com/manifest/ose-214ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Exitos Regional Mexicanos",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301012,
+    "url": "https://lotus.stingray.com/manifest/ose-226ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Greatest Hits",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301013,
+    "url": "https://lotus.stingray.com/manifest/ose-455ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Hits Brasiletros",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301014,
+    "url": "https://lotus.stingray.com/manifest/ose-212ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Holidayscapes",
+    "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD3500038R6_20240520T212838SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301015,
+    "url": "https://d10cyxntpn0bwm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-udbgiwo3vva3o/master.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=1YNY&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.service_id=USBD3500038R6",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Karaoke",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301016,
+    "url": "https://lotus.stingray.com/manifest/karaoke-kar000-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray MPB",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301017,
+    "url": "https://lotus.stingray.com/manifest/ose-204ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Alternative",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301018,
+    "url": "https://lotus.stingray.com/manifest/ose-102ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Country Greats",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301020,
+    "url": "https://lotus.stingray.com/manifest/ose-109ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Exitos El Momento",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301022,
+    "url": "https://lotus.stingray.com/manifest/ose-190ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Flashback 70's",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301023,
+    "url": "https://lotus.stingray.com/manifest/ose-115ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Greatest Hits",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301024,
+    "url": "https://lotus.stingray.com/manifest/ose-155ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Hip-Hop & R&B",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301025,
+    "url": "https://lotus.stingray.com/manifest/ose-133ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Hits List",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301026,
+    "url": "https://lotus.stingray.com/manifest/ose-107ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Hot Country",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301027,
+    "url": "https://lotus.stingray.com/manifest/ose-108ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Nothin; but 90's",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301028,
+    "url": "https://lotus.stingray.com/manifest/ose-142ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Remember the 80's",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301029,
+    "url": "https://lotus.stingray.com/manifest/ose-128ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Romance Latino",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301030,
+    "url": "https://lotus.stingray.com/manifest/ose-202ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Smooth Jazz",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301031,
+    "url": "https://lotus.stingray.com/manifest/ose-140ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Music Soul Storm",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301032,
+    "url": "https://lotus.stingray.com/manifest/ose-134ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Pop Adult",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301034,
+    "url": "https://lotus.stingray.com/manifest/ose-104ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Pop Mexicano 80S",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301035,
+    "url": "https://lotus.stingray.com/manifest/ose-218ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Reggaeton",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301037,
+    "url": "https://lotus.stingray.com/manifest/ose-176ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Soft Hits",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301038,
+    "url": "https://lotus.stingray.com/manifest/ose-237ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Spa",
+    "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD3500013DG_20240520T212850SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301039,
+    "url": "https://d9rd4243pcy92.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-e4dxftqz7hlvi/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=1YNY&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.service_id=USBD3500013DG",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Thai Pop",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301040,
+    "url": "https://lotus.stingray.com/manifest/ose-314ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Y2K",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301044,
+    "url": "https://lotus.stingray.com/manifest/ose-232ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stingray Época Dorada Delcine Mexicano",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301045,
+    "url": "https://lotus.stingray.com/manifest/ose-219ads-montreal/samsungtvplus/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Story Television",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/e/e1/Story_television_logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301046,
+    "url": "https://2-fss-1.streamhoster.com/pl_122/206858-4412976-1/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Stream City",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00318.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301047,
+    "url": "http://iptv.prosto.tv:7000/ch321/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Strongman Champions",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301048,
+    "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-644b13a3a1c0a5b2024c8403.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "SUMtv Latino",
+    "logo": "https://i.imgur.com/W8RLk5w.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301050,
+    "url": "https://bozztv.com/uni10rtmp/ssstv2-cdn/smil:ssstv2web.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Super Six",
+    "logo": "https://i.postimg.cc/htkDhkfS/image.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301052,
+    "url": "https://5db313b643fd8.streamlock.net:443/SUPERSIXLombardia/SUPERSIXLombardia/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Swamiji TV American",
+    "logo": "https://i.imgur.com/nrLcuzs.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301053,
+    "url": "https://stream.swamiji.tv/YogaIPTV/smil:YogaStreamUS.smil/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "T Sports",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThJeIJ7nGU2y9uCXWzA0ndZSf0wnDcW2buD1nOOOj1_r4C4KxSs85c9xCh&s=10",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301055,
+    "url": "http://103.209.196.22:84/feed1001/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "T2 Tennis",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301056,
+    "url": "https://amg01444-tennischannel-amg01444c2-lg-us-959.playouts.now.amagi.tv/playlist/amg01444-tennischannelfast-tennischannelus-lgus/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Takbeer TV",
+    "logo": "https://i.imgur.com/Cvnps2J.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301057,
+    "url": "https://cd198.anystream.uk:9092/iqapp/t5kb86tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TalkTV",
+    "logo": "https://i.imgur.com/KxHWpQB.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301059,
+    "url": "https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tarotéame",
+    "logo": "https://i.imgur.com/OgEeQzl.jpg",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301060,
+    "url": "https://5d2733224ac48.streamlock.net/taroteame/tarot_web/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Taste Made Home",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301062,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadehome24i-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TBN",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301065,
+    "url": "https://d2irko5f9gt1c5.cloudfront.net/10008/99991708/hls/playlist.m3u8?ads.xumo_channelId=99991708",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TBN Armenia",
+    "logo": "https://i.imgur.com/U5XsT3j.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301066,
+    "url": "https://164475.gvideo.io/mpegts/164475_650646/master_mpegts.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TBN BALTIA",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301067,
+    "url": "http://dc.tbnbaltia.eu:8088/web/tracks-v1a1/rewind-21600.ts.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TBN España",
+    "logo": "https://i.imgur.com/oGvsUH9.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301068,
+    "url": "https://edge.xn--tbnespaa-j3a.es/LiveApp/streams/tbnlive.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TBN Pacific",
+    "logo": "https://i.imgur.com/yWJTxKk.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301069,
+    "url": "https://broadcast.tbnpacific.org.au:4430/stream/TBNPacificTV/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TBN UK",
+    "logo": "https://i.imgur.com/vFllwLd.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301070,
+    "url": "https://live-tbn-ssai.simplestreamcdn.com/v1/master/774d979dd66704abea7c5b62cb34c6815fda0d35/tbn-live/manifest.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TBN Україна",
+    "logo": "https://i.imgur.com/PhbrGyM.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301071,
+    "url": "https://5d23269b3ec0c.streamlock.net/WEB_Ukraine24/ngrp:Ukraine24.stream-adaptive/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Techno Warehouse",
+    "logo": "https://www.dancetv.net/img/DTlogo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301072,
+    "servers": [
+      {
+        "url": "https://m2b2.worldcast.tv:7443/dancetelevisionfour/2/dancetelevisionfour.m3u8"
+      },
+      {
+        "url": "https://m2b2.worldcast.tv:7443/dancetelevisionthree/dancetelevisionthree.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Tele Boston",
+    "logo": "https://i.imgur.com/xeTtup8.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301073,
+    "url": "https://tv2.fastcast4u.com:3238/live/radiotelebostonlive.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tele Elx",
+    "logo": "https://i.imgur.com/w5NTWpl.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301074,
+    "url": "https://tvdirecto.teleelx.es/stream/teleelx.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tele Safor",
+    "logo": "https://i.imgur.com/EowJfr0.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301075,
+    "url": "https://video.telesafor.com/hls/video.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Telediario (Spain)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301076,
+    "url": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Telediario Canal 6",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301077,
+    "url": "https://mdstrm.com/live-stream-playlist/5f2d9d6ff17144074bd8a284.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Teleganés",
+    "logo": "https://i.imgur.com/BXyplMX.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301078,
+    "url": "https://nlb2-live.emitstream.com/hls/5z6oj7ziwxzfnj78vg2m/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Telemundo Acción",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301080,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99991748/hls/master.m3u8?ads.xumo_channelId=99991748",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Telenorte (Puerto Rico)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301081,
+    "url": "https://627bb251f23c7.streamlock.net:444/TopRadioTV/TopRadioTV/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Televisa Novelas",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301083,
+    "url": "https://televisa-televisa-1-it.samsung.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Televisión Aranda",
+    "logo": "https://i.imgur.com/FwIIdKG.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301084,
+    "url": "https://cloud.streamingconnect.tv/hls/telearanda/telearanda.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Televisión Canaria Ⓨ",
+    "logo": "https://i.imgur.com/68LNS8e.png",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301085,
+    "url": "https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Temecula TV (Temecula CA)",
+    "logo": "https://i.imgur.com/El16S4C.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301086,
+    "url": "https://reflect-temecula.cablecast.tv/live-2/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tempe Channel 11",
+    "logo": "https://i.imgur.com/KMeHRV3.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301087,
+    "url": "https://cdn3.wowza.com/5/cFh0V0QwUVc4SDl2/tempe/G0355_003/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tennis Channel - Deportivos",
+    "logo": "https://cdn6.aptoide.com/imgs/f/b/6/fb6e1c4987eae68aa7e5317b75e6e06f_icon.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301089,
+    "url": "https://amg01444-tennischannelth-tennischannelspain-orangees-gpx6v.amagi.tv/playlist/amg01444-tennischannelth-tennischannelspain-orangees/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tennis Plus",
+    "logo": "https://cdn6.aptoide.com/imgs/f/b/6/fb6e1c4987eae68aa7e5317b75e6e06f_icon.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301090,
+    "servers": [
+      {
+        "url": "https://amg01935-amg01935c1-amgplt0020.playout.now3.amagi.tv/playlist/amg01935-amg01935c1-amgplt0020/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-6761f91555e174e95ccc4e4c.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Teve Vida Network",
+    "logo": "https://i.imgur.com/lCpf5P1.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301092,
+    "url": "https://5bf8041cb3fed.streamlock.net/Tevevida/Tevevida/.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Archive",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301093,
+    "url": "https://cineverse.g-mana.live/media/09899328-5b22-4d3e-ba1e-111856798c99/playlist_3.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Cowboy Channel #2",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301095,
+    "url": "https://amg17292-amg17292c1-freelivesports-emea-6961.playouts.now.amagi.tv/playlist/amg17292-tetonridgellc-tetonridgefast-freelivesportsemea/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The First",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301097,
+    "url": "https://thefirst-oando.amagi.tv/hls/amagi_hls_data_thefirstd-thefirst-oando/CDN/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The First TV",
+    "logo": "https://i.imgur.com/rOSlp93.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301098,
+    "url": "https://thefirst-oando.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The National News Desk",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301100,
+    "url": "https://dai.google.com/linear/hls/event/VnZY5jBuRymXMn2_604j8Q/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Nest",
+    "logo": "https://iili.io/JGqD21e.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 301101,
+    "url": "https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Now Network",
+    "logo": "https://i.imgur.com/Wp6d0F8.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301102,
+    "url": "https://mediaprod1.nowcast.cc:5443/LiveApp/streams/anZPy7eaVWLyDMZB1697488814699.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Pet Collective",
+    "logo": "https://i.imgur.com/F4hEPMK.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301103,
+    "servers": [
+      {
+        "url": "https://the-pet-collective-international-es.samsung.wurl.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://the-pet-collective-international-nl.samsung.wurl.tv/playlist.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "The Pet Collective UK",
+    "logo": "https://i.imgur.com/yH7n2dF.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301104,
+    "url": "https://the-pet-collective-international-gb.samsung.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Real Disaster Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 301105,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951262/hls/playlist.m3u8?ads.xumo_channelId=99951262",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Southern Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301106,
+    "url": "https://selu-tv.cablecast.tv/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Weather Channel+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301107,
+    "url": "https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Word Network",
+    "logo": "https://i.imgur.com/ltFBrrj.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301108,
+    "url": "https://clouditize.piksel.tech/hls/live/2043070/ClouditizeStream1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The World Poker Tour",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301109,
+    "url": "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-656fa24bdbcce28c3a417415.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "The Young Turks",
+    "logo": "https://i.imgur.com/XDNXJCl.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301110,
+    "servers": [
+      {
+        "url": "https://amg01220-amg01220c1-firetv-us-5111.playouts.now.amagi.tv/playlist.m3u8"
+      },
+      {
+        "url": "https://tyt-samsungus.amagi.tv/playlist.m3u8"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "theGrio+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301111,
+    "url": "https://amg00876-allenmedia-griocp-ono-m3jdy.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "This is Bulgaria",
+    "logo": "https://hd.traveltv.bg/wp-content/uploads/sites/3/2018/12/ThisIsBG.HDTV_.TV_-500x73.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301112,
+    "url": "https://streamer103.neterra.tv/thisisbulgaria/thisisbulgaria_HD.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Timeline",
+    "logo": "https://i.imgur.com/PZRQvFv.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301113,
+    "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-timelinenz-samsungnz/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tin TV",
+    "logo": "https://i.imgur.com/hMqGs94.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301114,
+    "url": "https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TJC (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301116,
+    "url": "https://cdn-shop-lc-01.akamaized.net/Content/HLS_HLS/Live/channel(TJCOTT)/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TLN Media Chicago",
+    "logo": "https://www.lyngsat.com/logo/tv/tt/tln-media-us.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301117,
+    "url": "https://fuel-streaming-prod01.fuelmedia.io/v1/sem/cb165faa-41c9-42ad-83ee-ad5ca9fb927c.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TLN Media San Francisco",
+    "logo": "https://www.lyngsat.com/logo/tv/tt/tln-media-us.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301118,
+    "url": "https://fuel-streaming-prod01.fuelmedia.io/v1/sem/b29d27bb-88af-42d1-937a-5bdf76b71c17.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TNA Wrestling Channel",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301119,
+    "url": "https://amg00966-amg00966c1-freelivesports-emea-7712.playouts.now.amagi.tv/playlist/amg00966-anthem-tnawrestling-freelivesportsemea/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Today All Day",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301120,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99991245/hls/master.m3u8?ads.xumo_channelId=99991245",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Top Gear",
+    "logo": "https://i.imgur.com/S6Su6QH.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301124,
+    "url": "https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Totalmusic",
+    "logo": "https://static.elektamedia.com/ch/tmc_main.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301125,
+    "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic/SA_LIVE_hls_enc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Totalmusic 2000s",
+    "logo": "https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeLogo/default-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301126,
+    "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_00s/SA_LIVE_hls_enc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Totalmusic 80s",
+    "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301127,
+    "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Totalmusic Concerts",
+    "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301128,
+    "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Totalmusic Dance",
+    "logo": "https://static.elektamedia.com/ch/tmc_dance.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301129,
+    "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Trace UK",
+    "logo": "https://a.jsrdn.com/hls/23073/trace-uk/logo_20240627_183320_70.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301130,
+    "url": "https://channels.trace.plus/Traceprod/UK_FAST_hd/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Trace Urban",
+    "logo": "https://dvb.by/sources/logos/1607s.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301131,
+    "url": "https://lightning-traceurban-samsungau.amagi.tv/playlist1080p.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TRANCE IS STAR RADIO",
+    "logo": "https://i.postimg.cc/vTYFgPBB/LOGO23-RADIO.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301133,
+    "url": "https://myradio24.org/tisradio_video.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TRC",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301135,
+    "url": "https://5f1af61612fb5.streamlock.net/trc/videotrc/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tri-Valley Community Television (TV30) (Pleasanton CA)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301136,
+    "url": "https://cdn3.wowza.com/1/bmxXL2ZyckdCOHUx/dldvc0pm/hls/live/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tribeca Channel",
+    "logo": "https://i.imgur.com/JCpFAll.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301137,
+    "url": "https://amg02507-giantpictures-tribeca-xumo-ey2b7.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "True Crime Now",
+    "logo": "https://i.imgur.com/Y6Hix17.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301140,
+    "url": "https://amg00376-magellan-amg00376c11-rakuten-us-1700.playouts.now.amagi.tv/playlist/amg00376-magellantv-truecrimenowww-rakutenus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "True History",
+    "logo": "https://i.imgur.com/1BHDGXx.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 301141,
+    "url": "https://linear-188.frequency.stream/dist/glewedtv/188/hls/master/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TSN The Ocho (Canada)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301142,
+    "url": "https://d3pnbvng3bx2nj.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rds8g35qfqrnv/TSN_The_Ocho.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TSTV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301143,
+    "url": "https://reflector.watchtstv.com/hls/livestream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TUDN USA",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301144,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/tudn/tudn.isml/hls/tudn.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Turkmen Sport",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301145,
+    "url": "http://217.174.225.146/hls/ch004_720/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV 4.1",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301147,
+    "url": "https://5f1af61612fb5.streamlock.net/tv4/smil:tv4.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV 4.3",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301148,
+    "url": "https://5f1af61612fb5.streamlock.net/tv43gto/smil:tv43gto.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV Artequatre",
+    "logo": "https://i.imgur.com/aobkgrS.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301149,
+    "url": "https://streaming007.gestec-video.com/hls/artequatreTVA.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Tv Brics",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301150,
+    "url": "http://brics.bonus-tv.ru/cdn/brics/russian/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV Cuatro 4.1",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301151,
+    "url": "https://5f1af61612fb5.streamlock.net/tv4/tv4.smil/.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV Hispanic",
+    "logo": "https://i.imgur.com/eThe0io.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301152,
+    "url": "https://livetv.305streamhd.com:3504/live/tvhispaniclive.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV Panou",
+    "logo": "https://i.imgur.com/zee6sWn.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301153,
+    "url": "http://tvpanoucom.srfms.com:1935/tvpanoucom/livestream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV QUISQUEYA",
+    "logo": "https://i.imgur.com/G7X4LQI.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301154,
+    "url": "https://cloud5.livescast.com:19360/canaltvquisqueya/canaltvquisqueya.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV Sabadell-Vallès",
+    "logo": "https://i.imgur.com/fSTsGbG.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301155,
+    "url": "https://ingest1-video.streaming-pro.com/canaltaronja/sabadell/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV XCPBC-TDT TV Mar La Paz",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301156,
+    "url": "https://5fc584f3f19c9.streamlock.net/tvmarlapaz/smil:tvmarlapaz.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV ГУБЕРНИЯ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301157,
+    "url": "https://s68149.cdn.ngenix.net/s68149-media-origin/lvs/tvgub/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV3Cat Ⓖ",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/TV3CAT.svg/500px-TV3CAT.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "ES",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301158,
+    "url": "https://directes3-tv-int.3catdirectes.cat/live-content/tvi-hls/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TV4",
+    "logo": "https://i.imgur.com/CRvQ6sF.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301159,
+    "url": "https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/bullheadcity/G0860_002/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TVM Channel",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301160,
+    "url": "http://cdn-01.bonus-tv.ru:80/tvm_edge/tracks-v1a1/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TVP Culiacán",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301162,
+    "url": "https://5ca3e84a76d30.streamlock.net/gpacifico1/smil:gpculiacan.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TVP Mazatlán",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301164,
+    "url": "https://5ca3e84a76d30.streamlock.net/gpacifico4/smil:mazatlan.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TVP Obregón",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301165,
+    "url": "https://5ca3e84a76d30.streamlock.net/gpacifico3/obregon.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "TVSConsumerDirect",
+    "logo": "https://www.watchyour.tv/channels/logo/tvs-consumer-direct.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301166,
+    "url": "https://rpn.bozztv.com/gusa/gusa-ConsumerDirect/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "UA:Перший",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301167,
+    "url": "https://ext.cdn.nashnet.tv/228.0.2.45/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "UFC TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301169,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951134/hls/playlist.m3u8?ads.xumo_channelId=99951134",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Undercover Boss Global",
+    "logo": "https://i.imgur.com/O9lwu23.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301172,
+    "url": "https://all3media-international-undercoverboss-1-au.samsung.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Universal Action",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301173,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951254/hls/master.m3u8?ads.xumo_channelId=99951254",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Universal Crime",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301174,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951245/hls/master.m3u8?ads.xumo_channelId=99951245",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Universal Monsters",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301175,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951264/hls/master.m3u8?ads.xumo_channelId=99951264",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Universal Movies",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301176,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99991621/hls/master.m3u8?ads.xumo_channelId=99991621",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Universal Westerns",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301177,
+    "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951255/hls/master.m3u8?ads.xumo_channelId=99951255&",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Urola Telebista",
+    "logo": "https://i.imgur.com/V23bltn.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301178,
+    "url": "https://5940924978228.streamlock.net/j_Directo2/mp4:j_Directo2/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "USA Today News",
+    "logo": "https://i.imgur.com/37K0AZX.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301179,
+    "url": "https://usatodaynews-xumo.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Utsav Plus",
+    "logo": "https://i.imgur.com/TERVtWT.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301180,
+    "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/UtsavPlus.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "V2BEAT TV (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301181,
+    "url": "https://abr.de1se01.v2beat.live/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "V2Beat TV Live",
+    "logo": "https://www.vibee.tv/wp-content/uploads/2020/09/logo_v2beat_page_small_rev.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301182,
+    "url": "https://abr.de1se01.v2beat.live/live/live6/chunks.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vantage Music UK",
+    "logo": "https://vantagetv.ee/vantage_music.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301183,
+    "url": "https://hls.vantagetv.co.uk/vmusicuk_stream/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "VB Российские сериалы",
+    "logo": "https://i.postimg.cc/rmwZVDMW/1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301184,
+    "url": "https://183.giatvcdn.com/ssh101/ssh101/russerials/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "VBS TV",
+    "logo": "https://i.imgur.com/OkslYzP.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301185,
+    "url": "https://tgn.bozztv.com/vbstvcdn/vbstv/ngrp:vbstv_all/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Velayat TV",
+    "logo": "https://i.imgur.com/bRQSzhs.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301186,
+    "url": "https://nl.livekadeh.com/hls2/velayattv.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Venevisión Internacional",
+    "logo": "https://i.imgur.com/vtGED07.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301187,
+    "servers": [
+      {
+        "url": "https://vod2live.univtec.com/manifest/4c41c0d8-e2e4-43cc-bd43-79afe715e1b3.m3u8"
+      },
+      {
+        "url": "https://pubads.g.doubleclick.net/ssai/event/4EZVJznARm6vHvBUVjnYsw/master.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Vevo '70s & '80s",
+    "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD1900009UD_20250107T030827SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301188,
+    "url": "https://jmp2.uk/stvp-GBBD1900009UD",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vevo '90s & '00s",
+    "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBC210000200_20241022T043924SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301189,
+    "url": "https://jmp2.uk/stvp-ITBC210000200",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vevo Hip Hop & R&B",
+    "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD2300001C0_20250107T030829SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301190,
+    "url": "https://jmp2.uk/stvp-GBBD2300001C0",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vevo Latino",
+    "logo": "https://i.imgur.com/D7SwmuB.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301191,
+    "url": "https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vevo Pop",
+    "logo": "https://i.imgur.com/dZHktKR.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301192,
+    "servers": [
+      {
+        "url": "https://amg00056-amg00056c9-rakuten-fr-3243.playouts.now.amagi.tv/playlist/amg00056-vevotvfast-vevopopfr-rakutenfr/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://jmp2.uk/stvp-ITBC2100001G9",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Vevo Rétro",
+    "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD1900013CB_20250513T005804SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301193,
+    "url": "https://jmp2.uk/stvp-FRBD1900013CB",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vevo Schlager Pop",
+    "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/DEBC21000022L_20250107T024438SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301194,
+    "url": "https://jmp2.uk/stvp-DEBC21000022L",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "VH1 Music",
+    "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/VH1_HD.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301195,
+    "url": "https://streams2.sofast.tv/ptnr-yupptv/title-KIDDO-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/5bcf9d24-04f2-401d-a93f-7af54f29461a/manifest.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vice TV",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Vice_TV_logo.svg/512px-Vice_TV_logo.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301197,
+    "url": "https://vicetv-vicefast1-firetv.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Village of Hastings-On-Hudson NY (WHOH-TV)",
+    "logo": "https://i.imgur.com/jTD9nLE.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301198,
+    "url": "https://stream.swagit.com/live-edge/hastingsonhudsonny/smil:std-4x3-1-a/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vision Global TV",
+    "logo": "https://i.imgur.com/3FaNbYD.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301199,
+    "url": "https://vdopanel.jlahozconsulting.com:3407/hybrid/play.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Visión Televisión",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301200,
+    "url": "https://cloudvideo.servers10.com:8081/8016/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "VOA Persian",
+    "logo": "https://i.imgur.com/TmqComb.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301201,
+    "url": "https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "VOA TV Africa",
+    "logo": "https://i.imgur.com/rtRnlqN.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301202,
+    "url": "https://voa-ingest.akamaized.net/hls/live/2033874/tvmc06/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "VOTV",
+    "logo": "https://i.imgur.com/1g2Z64L.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301203,
+    "url": "https://ingest2-video.streaming-pro.com/votv/streaming_web/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "VSiN",
+    "logo": "https://i.imgur.com/C4wIRxg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301204,
+    "url": "https://vsin-sgrewind.streamguys1.com/scte/live-2k/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Vuemme TV",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301205,
+    "url": "http://5db313b643fd8.streamlock.net:1935/HITTV/HITTV/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "W14DK-D 14.2 NEWSNET",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/98/NewsNetLogo2022.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301206,
+    "url": "https://2-fss-2.streamhoster.com/pl_118/204972-1954106-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "W14DK-D 14.5 All Sports Television Network",
+    "logo": "https://i.imgur.com/D4mZ8ll.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301207,
+    "url": "https://2-fss-2.streamhoster.com/pl_118/204972-2205186-1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WACX-TV 55.1 SuperChannel Orlando (Orlando FL)",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/0/05/SuperChannel_2021.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301208,
+    "url": "https://632c1f303ef2e.streamlock.net/live/live/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WAGA-TV FOX 5 24/7 News (Atlanta GA)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301209,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox5atlantawaga-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WatchMojo",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 301210,
+    "url": "https://3649884182d1462a9cada0264c1a0d57.mediatailor.us-east-1.amazonaws.com/v1/master/f4e8c53a8367a5b58e20ce054ea3ce25a3e904d3/TeleUp_WatchMojo/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WaterBear",
+    "logo": "https://framerusercontent.com/images/41VQQ7F0fYlp1MX1N4Ixog5QnPI.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 301211,
+    "url": "https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Waypoint TV",
+    "logo": "https://i.imgur.com/9vvlJN9.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301212,
+    "url": "https://waypoint-waypointtv-firetv.amagi.tv/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WBBM-TV CBS 2 24/7 News (Chicago IL)",
+    "logo": "https://1000logos.net/wp-content/uploads/2016/11/CBS-Logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301213,
+    "url": "http://dai.google.com/linear/hls/event/_xQBtL7ZSEClkNebaXzn8w/master.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WCBI (Columbus MI)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/512px-CBS_logo_%282020%29.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301214,
+    "url": "https://townnews.g-mana.live/media/4efc62fa-ad0b-445c-a839-4d1e7636988e/main.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WCCA 194 Worcester MA (WCCA-TV)",
+    "logo": "https://i.imgur.com/XJGY8iv.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301215,
+    "url": "https://worcester.vod.castus.tv/live/ch1.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WCOT 13 (Tallahassee FL)",
+    "logo": "https://i.imgur.com/WMUBDzY.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301216,
+    "url": "https://stream.talgov.net/WCOT/smil:WCOT.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "wedotv Movies UK",
+    "logo": "https://i.imgur.com/GYw6dpI.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301218,
+    "url": "https://videosolu-w4freemovies-samsunguk-jpmp3.amagi.tv/playlist/videosolu-w4freemovies-samsunguk/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WELU-DT1 CTNi 34 (Puerto Rico)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301220,
+    "url": "https://video1.getstreamhosting.com:1936/8226/8226/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "West Hollywood WeHoTV (West Hollywood CA)",
+    "logo": "https://i.imgur.com/p3L2vSL.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301221,
+    "url": "https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Western+",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301222,
+    "url": "https://amg02042-ottstudio-amg02042c8-ottstudios-northamerica-1896.playouts.now.amagi.tv/playlist/amg02042-ottstudiofast-westernsplus-ottstudiosnorthamerica/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WETA-DT PBS Metro 26.5 (Washington DC)",
+    "logo": "https://weta.org/sites/default/files/styles/530x350/public/2022-01/weta-metro_1900x1900.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301223,
+    "url": "https://wetadt5.lls.pbs.org/wetadt5-cmaf-hls.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WETA-DT WETA UK 26.2 (Washington DC)",
+    "logo": "https://weta.org/sites/default/files/styles/530x350/public/2022-01/weta-uk_1900x1900.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301224,
+    "url": "https://wetadt2.lls.pbs.org/wetadt2-cmaf-hls.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WFLD-TV FOX 32 24/7 News (Chicago IL)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301225,
+    "url": "https://amg00488-foxdigital-amg00488c4-vizio-us-900.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox32chicagowfld-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WFTV-TV ABC 9 24/7 News (Orlando FL)",
+    "logo": "https://1000logos.net/wp-content/uploads/2021/10/ABC-logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301226,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wftvnow-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WFTV-TV ABC 9 Weather 24/7 (Orlando FL)",
+    "logo": "https://1000logos.net/wp-content/uploads/2021/10/ABC-logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301227,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wftvweather-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WFUT-TV/WFTY-DT UniMás 67 (New York NY)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Logo_UniM%C3%A1s.svg/196px-Logo_UniM%C3%A1s.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301228,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/wfut/wfut.isml/hls/wfut.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WHBQ-DT1",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301230,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-whbqbreaking-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WHIO-DT1",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/512px-CBS_logo_%282020%29.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301231,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-whiobreaking-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WHPS Detroit",
+    "logo": "https://i.imgur.com/KW1iQ5W.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301234,
+    "url": "https://f-tx-edge-87.christianworldmedia.com/313watkins/mp4:313watkins/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Wild Earth",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 301235,
+    "url": "https://dtqutq7lmcchv.cloudfront.net/10001/99991628/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99991628",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WILLOW CRICKET",
+    "logo": "https://i.postimg.cc/7Y54P6dQ/20261201-235304.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301236,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-Willow1.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WILLOW CRICKET 2",
+    "logo": "https://i.postimg.cc/Qx22Xqpm/20261201-235022.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301237,
+    "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-Willow2.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Willow Sports (Austrailia)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301238,
+    "url": "https://amg01269-amg01269c1-willowtv-us-5479.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-willowtvus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Willow Sports (UK)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301239,
+    "url": "https://amg01269-amg01269c1-sportstribal-emea-5204.playouts.now.amagi.tv/playlist/amg01269-willowtvfast-willowplus-sportstribalemea/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Wired2Fish",
+    "logo": "https://i.imgur.com/zAtt7oq.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301240,
+    "servers": [
+      {
+        "url": "https://wire2fish-klowdtv.amagi.tv/playlist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-608a2c722957c9002c6a617b.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "WJAN-CD América TeVé 41 (Miami FL)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301241,
+    "url": "https://tgn2.bozztv.com/americateve/americateve1/americateve--1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WJAX-DT1",
+    "logo": "https://i.imgur.com/TBjVU9L.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301242,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wjaxbreaking-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WJBK-TV FOX 2 24/7 News (Detroit MI)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301243,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox2detroitwjbk-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WKAQ-DT Punto 2 2.2 (San Juan PR)",
+    "logo": "https://dishcaribbean.com/img/upload/punto2-color-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301245,
+    "url": "https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream2/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WKAQ-TV Telemundo 2.1 (San Juan PR)",
+    "logo": "https://www.wola.org/wp-content/uploads/2019/10/Telemundo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301246,
+    "url": "https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WLMB",
+    "logo": "https://i.imgur.com/KeELZ1Y.png",
+    "cat": "devotional",
+    "group": "Devotional",
+    "country": "",
+    "lang": "",
+    "emoji": "🙏",
+    "id": 301247,
+    "url": "https://rpn.bozztv.com/wlmb/wlmb/wlmb/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WLNG Radio",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301248,
+    "url": "http://wlngstudiowebcam.srfms.com:1935/wlngstudiowebcam/livestream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WLTV-TV Univision 23 (Miami FL)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Logo_Univision_2019.svg/800px-Logo_Univision_2019.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301249,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/wltv/wltv.isml/hls/wltv.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WMGT-TV News (Macon GA)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/NBC_logo_2022_%28vertical%29.svg/512px-NBC_logo_2022_%28vertical%29.svg.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301250,
+    "url": "https://townnews.g-mana.live/media/e6909128-cd42-4690-8340-4b8a49455666/main.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WMPB-TV MPT PBS 67 (Baltimore MD)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/PBS_logo_2019.svg/1200px-PBS_logo_2019.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301251,
+    "url": "http://2-fss-2.streamhoster.com/pl_138/amlst%3a201814-1291584/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WNYW-TV FOX 5 24/7 News (New York NY)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301253,
+    "url": "https://amg00488-foxdigital-amg00488c7-vizio-us-903.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox5newyorkwnyw-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WOFL-TV FOX 35 24/7 News (Orlando FL)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301254,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox35orlandowofl-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Women's Sports Network",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301255,
+    "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-630fa9e577ec3866def38fa2.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WORLD",
+    "logo": "https://avatars.mds.yandex.net/get-pdb/3946622/f25f8a24-de20-4c9e-8f05-98db50810075/orig",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301257,
+    "url": "http://185.57.68.33/232/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "World Billiards TV",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301258,
+    "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-68b9f334fc12601028c5651e.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "World Harvest TV",
+    "logo": "https://i.imgur.com/xtbkDDN.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301260,
+    "url": "https://597865f6e4114.streamlock.net/live/leseaorigin.stream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WPT en Español",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301262,
+    "url": "https://amg00218-wptenterprises-amg00218c2-sportstribal-emea-1901.playouts.now.amagi.tv/playlist/amg00218-wptenterprisesfast-worldpokertourespanol-sportstribalemea/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WPXI-DT1",
+    "logo": "https://i.imgur.com/MNSBpDW.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301263,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wpxibreaking-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WRUA-DT1 Tiva TV 34 (Puerto Rico)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301264,
+    "url": "https://fl496518-exthls-p1.flovp.com/fl496518/live/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WSB-DT1",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/38/WSB-TV_2_logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301265,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wsbbreakingnews-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WSOC-DT1",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/27/WWAY_logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301266,
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wsocbreaking-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WSOC-TV ABC 9 24/7 News (Charlotte NC)",
+    "logo": "https://1000logos.net/wp-content/uploads/2021/10/ABC-logo-500x281.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301267,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wsocnow-ono/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WTTG-TV FOX 5 24/7 News (Washington DC)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301268,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox5dcwttg-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WTVQ ABC 36 News (Lexington KY)",
+    "logo": "https://i.imgur.com/XIoBeja.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301269,
+    "url": "https://townnews.g-mana.live/media/14d1fd2c-0548-4803-80ad-6657831a7981/main.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WTVT-TV FOX 13 24/7 News (Tampa Bay FL)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301270,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox13tampabaywtvt-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WTXF-TV FOX 29 24/7 News (Philadelphia PA)",
+    "logo": "https://wp-cdn.milocloud.com/cap-equity-wp/wp-content/uploads/2020/04/08180526/ox-logo-fox-tv-logo-png.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301271,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-fox29philadelphiawtx-vizious/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WVCU-LP Concord University Radio The Cure 97.7",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/0/0f/WVCU-LP_2015.PNG",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301272,
+    "url": "https://video1.getstreamhosting.com:1936/8152/8152/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WWE Live",
+    "logo": "https://i.ibb.co.com/MGFnY1w/20240907-001959.jpg",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301273,
+    "url": "https://dpv6ceilvhyrw.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7ufe851j0vqbg/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WWON TV CH 48",
+    "logo": "https://i.imgur.com/l4qHAq6.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301274,
+    "url": "https://tv2.fastcast4u.com:3943/stream/play.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WWXY-TV 19.3 (San Juan PR)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301275,
+    "url": "https://vip.livecastnet.com:3930/live/maranatharadiolive.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WWXY-TV Ind. 19.1 (San Juan PR)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301276,
+    "url": "https://2-fss-2.streamhoster.com/pl_138/amlst:201284-1347630/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WXTV-TV Univision 41 (New York NY)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Logo_Univision_2019.svg/800px-Logo_Univision_2019.svg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301277,
+    "url": "https://streaming-live-fcdn.api.prd.univisionnow.com/wxtv/wxtv.isml/hls/wxtv.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WXWZ-LD MásTV 23 (San Juan PR)",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301278,
+    "url": "https://5bf8041cb3fed.streamlock.net/mastvpr/mastvpr/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "WXXV-TV News (Biloxi MS)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Fox_Networks_Group_US_logo.svg/512px-Fox_Networks_Group_US_logo.svg.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301279,
+    "url": "https://townnews.g-mana.live/media/c8c354e0-672f-4368-a17d-a862ee98af4a/main.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "XHGV-TDT TVMás",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301280,
+    "url": "https://5ca9af4645e15.streamlock.net/rtv/videortv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "XHMNL-TDT TV Nuevo León Canal 28",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301281,
+    "url": "https://s5.mexside.net:1936/canal28/canal28/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "XITE Classic Country",
+    "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD3300011UT_20240716T002641SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301282,
+    "url": "https://d2xm7fwgbakh1x.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ltmgkaa20sgt9/XITE_Countrys_Finest.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.service_id=CABD1200023UJ",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "XITE Country Today",
+    "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD3300006O3_20240716T002639SQUARE.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301283,
+    "url": "https://d1m3fs719k0oep.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-tno3apyunf3ts/XITE_Country_Today.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.service_id=CABD120001993",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Xplore",
+    "logo": "https://i.imgur.com/WaGRlFO.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301284,
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00111-hearstmediaprod-xploreintlnl-samsungnl/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "XPTV US",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301285,
+    "url": "https://janus.xpbroadcasting.com:8443/hls/xptvUS.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "XPTV1",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301286,
+    "url": "https://janus.xpbroadcasting.com:8443/hls/xptv1.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "XPTV2",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301287,
+    "url": "https://janus.xpbroadcasting.com:8443/hls/xptv2.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Xumo Crime",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "documentary",
+    "group": "Documentary",
+    "country": "",
+    "lang": "",
+    "emoji": "🎞️",
+    "id": 301288,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991384/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991384",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Xumo Free Comedy TV",
+    "logo": "https://buddytv.netlify.app/img/no-logo.png",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301289,
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991105/hls/master.m3u8?ads.xumo_channelId=99991105",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Yahoo! Finance",
+    "logo": "https://i.imgur.com/43oHsHL.png",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301290,
+    "url": "https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "YouDotGov",
+    "logo": "https://i.imgur.com/4Mc7baR.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301291,
+    "url": "https://reflect-communitytv.cablecast.tv/live-3/live/stream-1/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Young Hollywood",
+    "logo": "https://i.imgur.com/X27MGHd.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301292,
+    "url": "https://amg00143-younghollywoodfast-amg00143c1-cineverse-us-946.playouts.now.amagi.tv/playlist/amg00143-younghollywoodfast-younghollywood-cineverseus/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Yu-Gi-Oh! en espanol",
+    "logo": "https://i.imgur.com/VH8RiHg.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301294,
+    "url": "https://amg01796-amg01796c18-rakuten-es-7491.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-yugiohees-rakutenes/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Yuma AZ CH 72",
+    "logo": "https://i.imgur.com/QsFBCWv.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301295,
+    "url": "https://livestream.telvue.com/yumaaz1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Yuma AZ CH 73",
+    "logo": "https://i.imgur.com/QsFBCWv.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301296,
+    "url": "https://livestream.telvue.com/yumaaz2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Yuma77",
+    "logo": "https://i.imgur.com/KBriwwj.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301297,
+    "url": "https://securestream10.champds.com/LIVE/YumaCoAZLIVE/YumaCoAZLIVE.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Óčko Expres",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301298,
+    "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko_expres/playlist/cze/live_hq.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ÓČKO HITY",
+    "logo": "https://i.postimg.cc/7LdPjqL2/914-ocko-hity.jpg",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301299,
+    "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko/playlist/cze/live_hq.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Óčko Star",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301300,
+    "url": "http://ocko-live.ssl.cdn.cra.cz/channels/ocko_gold/playlist/cze/live_hq.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Абаза ТВ",
+    "logo": "https://i.postimg.cc/Qd1GFD3R/image.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301301,
+    "url": "https://public.apsny.camera/tv_abaza_tv_to_site/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Аист",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301302,
+    "url": "https://live2-aisttv.cdnvideo.ru/aisttv2/aisttv.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Аквариум",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00348.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301303,
+    "url": "http://iptv.prosto.tv:7000/ch325/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Апостроф TV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301304,
+    "url": "https://ext.cdn.nashnet.tv/228.0.2.165/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Арктика 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301305,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/arhangelsk/arktika24-hd/track_105_12b117d7/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Армія ТБ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301306,
+    "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Архыз 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301307,
+    "url": "http://live.mediacdn.ru/sr1/arhis24/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Астрахань 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301308,
+    "url": "https://streaming.astrakhan.ru/astrakhan24/tracks-v2a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Бассейн",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00533.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301309,
+    "url": "http://iptv.prosto.tv:7000/ch345/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Башкортостан 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301310,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/ufa/bashkortostan24-hd/track_105_dd0cf289/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Белгород 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301311,
+    "url": "https://belnovosti.cdn.easyhoster.ru:8443/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Большая Азия",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301312,
+    "url": "https://live-bigasia.cdnvideo.ru/bigasia/bigasia.smil/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "БСТ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301313,
+    "url": "https://bsttv.bonus-tv.ru/cdn/bst/playlist_sdhigh.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "БСТ Братск",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301314,
+    "url": "https://bst.bratsk.ru/hls/bst2/sd/stream.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Вместе-РФ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301315,
+    "url": "http://cdn-01.bonus-tv.ru:80/vmesterf/tracks-v1a1/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Водопад",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00500.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301316,
+    "url": "http://iptv.prosto.tv:7000/ch329/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Волга",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301317,
+    "url": "http://tele2dvrnat01-02.cdnvideo.ru/stream/NAT_Volga/hls/1920x1080@4504/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Волгоград 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301318,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/volgograd/volgograd24-hd/track_105_1f3a2163/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Волжский Плюс",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301319,
+    "url": "http://flussonic.powernet.com.ru:8080/volplus/index.fmp4.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Восток 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301320,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/vladivostok/vostok24-hd/track_105_7cd61590/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Время",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301321,
+    "url": "http://45.11.139.43:8555/vremya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Всё ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301322,
+    "url": "https://s72169.cdn.ngenix.net/hls/CH_VSETVHD/variant.m3u8",
+    "ua": "ExoPlayer2/2.37",
+    "region": "global"
+  },
+  {
+    "name": "ГИС Самара",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301323,
+    "url": "https://tv.samaragis.ru/new/new/tracks-v1a1/0/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Горная долина",
+    "logo": "",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301324,
+    "url": "http://iptv.prosto.tv:7000/ch302/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Горы",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00514.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301325,
+    "url": "http://iptv.prosto.tv:7000/ch340/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Грозный",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301326,
+    "url": "https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/UUMLQVAYVlZyH14GRENQVV0G/2/1.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Джунгли",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00513.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301327,
+    "url": "http://iptv.prosto.tv:7000/ch339/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ДимГрад 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301328,
+    "url": "http://live-3.otcnet.ru/dimgrad/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ДнiпроTV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301329,
+    "url": "https://vcdn1.produck.company/out/ngrp:dtv_all/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Дожди",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00562.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301330,
+    "url": "http://iptv.prosto.tv:7000/ch304/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Дождь",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301331,
+    "url": "https://wl.tvrain.tv/transcode/ngrp:ses_all/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Дом кино",
+    "logo": "",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301332,
+    "url": "https://streaming.thestream.cyou/live/44.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Домашний",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301333,
+    "url": "https://streaming.televizor-24-tochka.ru/live/17-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Еспресо",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301334,
+    "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Еспресо TV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301335,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.191/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "ещё Сваты",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/eshe-svaty/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301336,
+    "url": "https://live.antenna-tv.com/eshe-svaty/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Железная дорога",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00544.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301337,
+    "url": "http://iptv.prosto.tv:7000/ch348/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "За!ТВ",
+    "logo": "https://televizor24tochka.ru/logo/100/zatv.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301338,
+    "url": "https://streaming.televizor-24-tochka.ru/live/25-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Загородная жизнь",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301339,
+    "url": "http://185.57.68.33/40/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Закон ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301340,
+    "url": "http://195.189.60.253/zakon_tv_hd/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Запад 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301341,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/kaliningrad/zapad24-hd/track_105_6ee52196/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Звезда",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301342,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/748-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      },
+      {
+        "url": "https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist_hdhigh.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Звезда (+4)",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301343,
+    "url": "http://vod.tuva.ru/zvezda/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Звезда Плюс",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301344,
+    "url": "https://tvzvezda.bonus-tv.ru/cdn/zvezdaplus/tracks-v1a1/mono.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Зима",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00491.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301345,
+    "url": "http://iptv.prosto.tv:7000/ch327/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ЗОВ ТВ",
+    "logo": "https://i.postimg.cc/P5MBds1G/1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301346,
+    "url": "https://183.giatvcdn.com/giatv/giatv-tvzovlivestream/tvzovlivestream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ЗОВ ТВ Black",
+    "logo": "https://i.postimg.cc/bY7XTRqB/1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301347,
+    "url": "https://183.giatvcdn.com/giatv/giatv-tvzovBlackstream/tvzovBlackstream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Зоо",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00314.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301348,
+    "url": "http://iptv.prosto.tv:7000/ch319/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Истоки Орёл",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301349,
+    "url": "https://istoki.tv//live/stream1/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кавказ 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301350,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/stavropol/kavkaz24-hd/track_102_93b61749/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Аниме",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-anime/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301351,
+    "url": "https://live.antenna-tv.com/kadr-anime/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Артхаус",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-arthaus/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301352,
+    "url": "https://live.antenna-tv.com/kadr-arthaus/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Боевик",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-boevik/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301353,
+    "url": "https://live.antenna-tv.com/kadr-boevik/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Болливуд",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-bollivud/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301354,
+    "url": "https://live.antenna-tv.com/kadr-bollivud/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Военное",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-voennoe/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301355,
+    "url": "https://live.antenna-tv.com/kadr-voennoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Детектив",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-detektiv/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301356,
+    "url": "https://live.antenna-tv.com/kadr-detektiv/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Док",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-dok/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301357,
+    "url": "https://live.antenna-tv.com/kadr-dok/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Кино",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-kino/picon.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301358,
+    "url": "https://live.antenna-tv.com/kadr-kino/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Комедия",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-komediya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301359,
+    "url": "https://live.antenna-tv.com/kadr-komediya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Культ",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-kult/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301360,
+    "url": "https://live.antenna-tv.com/kadr-kult/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Мелодрама",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-melodrama/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301361,
+    "url": "https://live.antenna-tv.com/kadr-melodrama/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Мир",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-mir/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301362,
+    "url": "https://live.antenna-tv.com/kadr-mir/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Мульт",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-mult/picon.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 301363,
+    "url": "https://live.antenna-tv.com/kadr-mult/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Наука",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-nauka/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301364,
+    "url": "https://live.antenna-tv.com/kadr-nauka/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Новинки",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-novinki/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301365,
+    "url": "https://live.antenna-tv.com/kadr-novinki/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Приключения",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-priklyucheniya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301366,
+    "url": "https://live.antenna-tv.com/kadr-priklyucheniya/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Природа",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-priroda/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301367,
+    "url": "https://live.antenna-tv.com/kadr-priroda/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Семья",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-semya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301368,
+    "url": "https://live.antenna-tv.com/kadr-semya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Советское",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-sovetskoe/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301369,
+    "url": "https://live.antenna-tv.com/kadr-sovetskoe/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Триллер",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-triller/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301370,
+    "url": "https://live.antenna-tv.com/kadr-triller/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Турция",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-turciya/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301371,
+    "url": "https://live.antenna-tv.com/kadr-turciya/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Ужасы",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-uzhasy/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301372,
+    "url": "https://live.antenna-tv.com/kadr-uzhasy/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Фантастика",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-fantastika/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301373,
+    "url": "https://live.antenna-tv.com/kadr-fantastika/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "КАДР Хиты",
+    "logo": "https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-hity/picon.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301374,
+    "url": "https://live.antenna-tv.com/kadr-hity/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Калейдоскоп ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301375,
+    "url": "http://cdn-01.bonus-tv.ru:80/Kaleidoskop_edge/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Камин",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00310.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301376,
+    "url": "http://iptv.prosto.tv:7000/ch318/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Капучино TV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301377,
+    "url": "http://ext.cdn.nashnet.tv/228.0.0.136/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Караван ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301378,
+    "url": "https://ext.cdn.nashnet.tv/228.0.2.30/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Карусель",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301379,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/232.m3u8"
+      },
+      {
+        "url": "https://streaming.thestream.cyou/live/232-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Катастрофы",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00295.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301380,
+    "url": "http://iptv.prosto.tv:7000/ch312/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кино 1 International",
+    "logo": "https://img.catcast.tv/uploads/25062020/logos/38617-5ef3d12196e3e.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301381,
+    "url": "https://kino-1.catcast.tv/content/38617/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 1",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301382,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba82/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 10",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301383,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-p/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 11",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301384,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-v/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 12",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301385,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-z/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 13",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301386,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba64/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 14",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301387,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba65/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 2",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301388,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-0/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 3",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301389,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-a/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 4",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301390,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-b/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 5",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301391,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-c/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 6",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301392,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-d/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 7",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301393,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-e/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 8",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301394,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-g/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Кинозалы 9",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301395,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-rfilrms-i/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Киномикс",
+    "logo": "",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301396,
+    "url": "http://93.170.254.17/Kinomiks/tracks-v1a1/mono.ts.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Київ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301397,
+    "url": "https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Київ UA",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301398,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.15/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Комната релакс",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00492.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301399,
+    "url": "http://iptv.prosto.tv:7000/ch328/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Красная Линия",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301400,
+    "url": "https://s55766.cdn.ngenix.net/s55766-media-origin/rline_high/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Краснодар",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301401,
+    "url": "https://live-tvkrasnodar.cdnvideo.ru/tvkrasnodar/tvkrasnodar.sdp/playlist.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Крик-ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301402,
+    "url": "http://hls-rictv.cdnvideo.ru/rictv/rictv-srt-stream/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Крым 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301404,
+    "url": "https://streaming.televizor-24-tochka.ru/live/28-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Курай TV",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301405,
+    "url": "https://bsttv.bonus-tv.ru/cdn/kurai/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Лен ТВ 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301406,
+    "url": "https://stream.smotrim.ru/hls/lentv24/playlist_5.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Лес",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00503.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301407,
+    "url": "http://iptv.prosto.tv:7000/ch330/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Луганск-24",
+    "logo": "https://televizor24tochka.ru/logo/100/lugansk-24.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301408,
+    "url": "https://streaming.televizor-24-tochka.ru/live/29-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Майдан",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301409,
+    "url": "http://live-maidantv.cdnvideo.ru/maidantv/maidantv.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Матур ТВ",
+    "logo": "https://matur-tv.ru/images/logo.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301410,
+    "url": "https://public.streaming.matur-tv.ru/hls/h264_aac/stream.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Матч Премьер",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301411,
+    "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Матч ТВ",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301412,
+    "url": "https://streaming.televizor-24-tochka.ru/live/6-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Маша и медведь",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301416,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba79/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "МИ - УКРАЇНА",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301417,
+    "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742680.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мир",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301418,
+    "url": "https://streaming.televizor-24-tochka.ru/live/22-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "МИР 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301419,
+    "url": "http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мир KZ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301420,
+    "url": "http://tvcdn01.esilnet.kz/tv/mir/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мистер Бин",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301422,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba45/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мода 1",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301423,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-t8/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мода 2",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301424,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-m6/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мода 3",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301425,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-m7/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мода 5",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301426,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-m9/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мордовия 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301427,
+    "url": "https://live-mordovia24.cdnvideo.ru/mordovia24/streamtr/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Москва 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301428,
+    "url": "https://stream.smotrim.ru/hls/moscow_24/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Моя Планета",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301429,
+    "url": "http://vod.tuva.ru/myplanet/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "МТВ Волгоград",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301430,
+    "url": "https://hls-volgograd1vtv.cdnvideo.ru/volgograd1vtv/volgograd1vtv.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "МТМ",
+    "logo": "https://tvmtm.online/wp-content/themes/tv-z/img/mtm-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301431,
+    "url": "https://stream.tvmtm.online/hls/live.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "МузСоюз",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301432,
+    "url": "https://hls-tvsoyuz.cdnvideo.ru/tvsoyuz2/muzsoyuz.6fw0-58xp-acts-esy0/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "МузТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301433,
+    "url": "https://streaming.thestream.cyou/live/618-req_offset_28000000-req_window_0-3k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 1 International",
+    "logo": "https://img.catcast.tv/uploads/25062020/logos/37745-5ef3d10ff0621.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301434,
+    "url": "https://kino-1.catcast.tv/content/37745/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 10",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301435,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-t5/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 11",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301436,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-m2/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 2",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301437,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-t2/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 2 International",
+    "logo": "https://img.catcast.tv/uploads/25062020/logos/37742-5ef3cf8ca433c.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301438,
+    "url": "https://kino-1.catcast.tv/content/37742/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 4",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301439,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-t4/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 6",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301440,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-monj/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 8",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301441,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba66/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка 9",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301442,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba-RogerWaters/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Музыка Кино International",
+    "logo": "https://img.catcast.tv/uploads/23012020/37739-5e2a007a3928b.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301443,
+    "url": "https://kino-1.catcast.tv/content/37739/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Мультфильмы",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 301444,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba80/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Надія",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301445,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.172/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Настоящее время",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301447,
+    "url": "https://rferl-ingest.akamaized.net/hls/live/2121657-b/tvmc05/playlist_1080.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Наталі",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301448,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.140/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Наука 2.0",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301449,
+    "url": "http://vod.tuva.ru/nauka2/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Наш Дом",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301450,
+    "url": "http://85.234.33.63/stream/c11.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НВК Саха",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301452,
+    "url": "https://live-saha.cdnvideo.ru/saha/saha/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Неизвестная Россия",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301453,
+    "url": "https://cdn.ntv.ru/unknown_russia/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "Нижний Новгород 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301454,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/nigniynovgorod/nigniynovgorod24-hd/track_105_a38f1be2/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ника ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301455,
+    "url": "https://live-nikatv.cdnvideo.ru/nikatv/nikatv.sdp/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ННТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301456,
+    "url": "http://live-nntv2.cdnvideo.ru/nntv2/cfd99gu0ai_nntv_tv/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Новое Телевидение",
+    "logo": "https://novoetv.kz/wp-content/uploads/2023/03/logo_novoetv_white.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301457,
+    "url": "https://live.zhanafm.kz:8181/memfs/fd715789-382f-4ec6-b4ba-d8e2fde59c7b.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Ночь",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00555.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301458,
+    "url": "http://iptv.prosto.tv:7000/ch349/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НСТ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301459,
+    "url": "http://vod.tuva.ru/nst/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301460,
+    "servers": [
+      {
+        "url": "https://cdn.ntv.ru/ntv0_hd/tracks-v1a1/playlist.m3u8",
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+        "proxy": true
+      },
+      {
+        "url": "https://cdn.ntv.ru/ntv-msk_hd/tracks-v1a1/playlist.m3u8",
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "НТВ +1",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301461,
+    "url": "https://cdn.ntv.ru/ntv1/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ +2",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301462,
+    "url": "https://cdn.ntv.ru/ntv2/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ +4",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301463,
+    "url": "https://cdn.ntv.ru/ntv4/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ +7",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301464,
+    "url": "https://cdn.ntv.ru/ntv7/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ Право",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301465,
+    "url": "https://cdn.ntv.ru/th_pravo/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериал",
+    "logo": "",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301466,
+    "url": "https://cdn.ntv.ru/th_serial/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериалы Балабол",
+    "logo": "https://cdn2-static.ntv.ru/home/schedule/2025/20251021/balabol_vse_vert.jpg",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301467,
+    "url": "https://cdn-dvr.ntv.ru/Balabol/tracks-v1a1/rewind-240.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериалы Невский",
+    "logo": "https://cdn2-static.ntv.ru/home/schedule/2025/20250926/nevs_black_live3.jpg",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301468,
+    "url": "https://cdn-dvr.ntv.ru/Nevskiy/tracks-v1a1/rewind-240.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериалы Первый отдел",
+    "logo": "https://cdn2-static.ntv.ru/home/schedule/2025/20250926/1st_otdel_vert_live.jpg",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301469,
+    "url": "https://cdn-dvr.ntv.ru/Perviy_otdel/tracks-v1a1/rewind-240.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериалы Пять минут тишины",
+    "logo": "https://cdn2-static.ntv.ru/home/schedule/2025/20251021/5minut_vert.jpg",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301470,
+    "url": "https://cdn-dvr.ntv.ru/5_minut_tishiny/tracks-v1a1/rewind-240.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериалы Пёс",
+    "logo": "https://cdn2-static.ntv.ru/home/schedule/2025/20250926/pes_live_vert.jpg",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301471,
+    "url": "https://cdn-dvr.ntv.ru/Pes/tracks-v1a1/rewind-240.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериалы Скорая помощь",
+    "logo": "https://cdn2-static.ntv.ru/home/schedule/2025/20250926/sp_vert_live8.jpg",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301472,
+    "url": "https://cdn-dvr.ntv.ru/Skoraja_pomosh/tracks-v1a1/rewind-240.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ Сериалы Шеф",
+    "logo": "https://cdn2-static.ntv.ru/home/schedule/2025/20250926/shef_vert_live_1.jpg",
+    "cat": "movies",
+    "group": "Movies",
+    "country": "",
+    "lang": "",
+    "emoji": "🎥",
+    "id": 301473,
+    "url": "https://cdn-dvr.ntv.ru/Shef/tracks-v1a1/rewind-240.ts.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТВ Стиль",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301474,
+    "url": "https://cdn.ntv.ru/th_style/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ Хит",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301475,
+    "url": "https://cdn.ntv.ru/th_hit/tracks-v1a1/playlist.m3u8",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0",
+    "proxy": true,
+    "region": "global"
+  },
+  {
+    "name": "НТВ-Мир",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301476,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/213.m3u8"
+      },
+      {
+        "url": "https://streaming.thestream.cyou/live/213-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "НТК",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301477,
+    "url": "https://stream.ntktv.ua/s/ntk/ntk.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТМ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301478,
+    "url": "https://live-ntm13.cdnvideo.ru/ntm13/smil:ntm13.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "НТРК Ингушетия",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301479,
+    "url": "https://ingushetia.mediacdn.ru/cdn/ingushetia/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Овертайм",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301480,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba55/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Огонь",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00504.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301481,
+    "url": "http://iptv.prosto.tv:7000/ch331/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Озеро",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00515.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301482,
+    "url": "http://iptv.prosto.tv:7000/ch341/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Орбiта",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301484,
+    "url": "http://ftp.orbita.dn.ua/hls/orbita.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Осетия Иристон",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301485,
+    "url": "http://185.46.48.18:80/iriston/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Осетия-Ирыстон",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301486,
+    "url": "https://catchup.videoline.ru/iriston/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ОСН",
+    "logo": "https://www.osnmedia.ru/wp-content/uploads/2022/10/logoWhite.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301487,
+    "url": "https://osnmedia.servicecdn.ru/streams/17603_88089/1080n/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ОТР",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301488,
+    "url": "https://streaming.televizor-24-tochka.ru/live/12-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Парк",
+    "logo": "",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301489,
+    "url": "http://iptv.prosto.tv:7000/ch350/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Пейзаж",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00522.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301490,
+    "url": "http://iptv.prosto.tv:7000/ch343/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Первый канал",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301491,
+    "url": "https://streaming.thestream.cyou/live/210.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Первый музыкальный",
+    "logo": "",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301492,
+    "url": "http://hz1.teleport.cc/HLS/HD.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ПЕРВЫЙ ТУЛЬСКИЙ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301493,
+    "url": "http://5.164.24.83/tula/1tv_hi/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Первый Туристический",
+    "logo": "https://1tourtv.ru/wp-content/uploads/2026/01/sayt-scaled.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301494,
+    "url": "http://91.186.196.185/hls/hotels/stream.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Первый Ярославский",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301495,
+    "url": "https://yaroslavl.mediacdn.ru/cdn/pervyaroslavsk/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Перший західний",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301496,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.162/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Пляж",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00505.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301497,
+    "url": "http://iptv.prosto.tv:7000/ch332/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Победа",
+    "logo": "",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301498,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/43.m3u8"
+      },
+      {
+        "url": "https://streaming.thestream.cyou/live/43-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Подводный мир",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00561.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301499,
+    "url": "http://iptv.prosto.tv:7000/ch305/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Прима",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301501,
+    "url": "http://tele2dvrnat01-02.cdnvideo.ru:80/stream/NAT_Prima/hls/1920x1080@4504/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Про Факт",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00301.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301503,
+    "url": "http://iptv.prosto.tv:7000/ch315/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Просвещение",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301504,
+    "url": "http://cdn-01.bonus-tv.ru:80/prosveschenie_edge/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Просто Украина",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00563.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301505,
+    "url": "http://iptv.prosto.tv:7000/ch303/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Прямий",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301506,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.122/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Пятница",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301507,
+    "url": "http://vod.tuva.ru/friday/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Пятый канал",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301508,
+    "url": "https://streaming.televizor-24-tochka.ru/live/8-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Рада",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301509,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.24/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Радость Моя",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301510,
+    "url": "https://radm.mediacdn.ru/cdn/radost/playlist_sdhigh.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Раменское ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301511,
+    "url": "https://e10-ll.facecast.net/rtv/0.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "РБК",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301512,
+    "url": "http://online.video.rbc.ru/online2/rbctv_1080p/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "РГВК Дагестан",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301513,
+    "url": "https://dagestan.mediacdn.ru/cdn/dagestan/playlist_hdhigh.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Река",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00512.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301514,
+    "url": "http://iptv.prosto.tv:7000/ch338/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Рен ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301515,
+    "servers": [
+      {
+        "url": "http://185.23.80.23:8080/REN/index.m3u8"
+      },
+      {
+        "url": "https://streaming.televizor-24-tochka.ru/live/14-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Россия 1",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301516,
+    "url": "https://live.smotrim.ru/vgtrk/0/russia1-hd/1080p.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Россия 24",
+    "logo": "",
+    "cat": "news",
+    "group": "News",
+    "country": "",
+    "lang": "",
+    "emoji": "📰",
+    "id": 301517,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/30.m3u8"
+      },
+      {
+        "url": "https://streaming.thestream.cyou/live/30-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      },
+      {
+        "url": "https://live.smotrim.ru/vgtrk/0/russia24-hd/1080p.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Россия К",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301518,
+    "servers": [
+      {
+        "url": "https://live.smotrim.ru/vgtrk/0/kultura-hd/track_105_319a299f/chunklist.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://streaming.televizor-24-tochka.ru/live/9-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Россия РТР",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301519,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/211.m3u8"
+      },
+      {
+        "url": "https://streaming.thestream.cyou/live/211-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Русский Роман",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301520,
+    "url": "http://vod.tuva.ru/rusroman/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Рыбалка",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00532.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301521,
+    "url": "http://iptv.prosto.tv:7000/ch344/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "С1 Сургут",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301522,
+    "url": "https://sitv.ru/vgtrk/stv.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Сад",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00537.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301523,
+    "url": "http://iptv.prosto.tv:7000/ch347/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Салям",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301524,
+    "url": "http://bsttv.bonus-tv.ru/cdn/salyam/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Самара 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301525,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/samara/samara24-hd/track_105_c67f9dc0/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Свет вокруг",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00598.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301526,
+    "url": "http://iptv.prosto.tv:7000/ch351/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Своё ТВ Ставрополь",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301527,
+    "url": "https://svoetv.mediacdn.ru/cdn/svoetv/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Сибирь 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301528,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/novosibirsk/sibir24-hd/track_105_2da7a401/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смайлик ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301529,
+    "url": "https://5d23269b3ec0c.streamlock.net/WEB_Smilik/ngrp:Smilik.stream-adaptive/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Горького",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301530,
+    "url": "https://stream.smotrim.ru/hls/fasttv07/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Детское",
+    "logo": "",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 301531,
+    "url": "https://stream.smotrim.ru/hls3/fasttv05/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% К одному",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301532,
+    "url": "https://stream.smotrim.ru/hls3/fasttv08/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Классика",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301533,
+    "url": "https://stream.smotrim.ru/hls3/fasttv03/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Любовь",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301534,
+    "url": "https://stream.smotrim.ru/hls3/fasttv01/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Мужское",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301535,
+    "url": "https://stream.smotrim.ru/hls3/fasttv02/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Праздник",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301536,
+    "url": "https://stream.smotrim.ru/hls3/fasttv04/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Ток-шоу",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301537,
+    "url": "https://stream.smotrim.ru/hls3/fasttv09/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Смотрим 100% Факты",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301538,
+    "url": "https://stream.smotrim.ru/hls3/fasttv06/playlist_3.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Соловьев Live",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301539,
+    "url": "https://stream.smotrim.ru/hls/solovievlive/playlist_5.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Сонце",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301540,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.165/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "СоюзМультфильм",
+    "logo": "https://i.postimg.cc/RCgvJhdQ/image.png",
+    "cat": "kids",
+    "group": "Kids",
+    "country": "",
+    "lang": "",
+    "emoji": "🧸",
+    "id": 301541,
+    "url": "http://194.26.229.213/souzmultfilm/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Спас",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301542,
+    "url": "https://streaming.televizor-24-tochka.ru/live/15-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Спорт",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301543,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba46/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Спортивный",
+    "logo": "",
+    "cat": "sports",
+    "group": "Sports",
+    "country": "",
+    "lang": "",
+    "emoji": "⚽",
+    "id": 301544,
+    "url": "http://live-3.otcnet.ru/sportivny/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "СТВ Беларусь",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301545,
+    "url": "https://edge53.dc.beltelecom.by/ctv/_definst_/ctv.stream/chunklist_w1093126388.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "СТС",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301546,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/296.m3u8"
+      },
+      {
+        "url": "https://streaming.thestream.cyou/live/296-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Супергерои",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301547,
+    "url": "http://109.94.1.3:8080/132/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Сургут 86",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301548,
+    "url": "https://sitv.ru/hls/s86512.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Суспільне Київ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301549,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.41/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Суспільне Крим",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301550,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.71/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Суспільне Культура",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301551,
+    "url": "https://ext.cdn.nashnet.tv/228.0.0.141/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Сфера ТВ",
+    "logo": "https://i.postimg.cc/L5209XbZ/download.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301552,
+    "url": "https://cdn10.live-tv.cloud/sferarv/sferarv-abr/sferarv/720p/chunks.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Таврия",
+    "logo": "https://televizor24tochka.ru/logo/100/tavria.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301553,
+    "url": "https://streaming.televizor-24-tochka.ru/live/24-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Таврия ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301554,
+    "url": "https://rtpmedia-pull-hls.cdnvideo.ru/rtpmedia-pull/stream1/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Тамыр",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301555,
+    "url": "https://bsttv.bonus-tv.ru/cdn/tamyr/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Танцы 1",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301556,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba98/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Танцы 2",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301557,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba97/tracks-v1a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Танцы 3",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301558,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba56/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ТБН Россия",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301559,
+    "url": "https://5d23269b3ec0c.streamlock.net/WEB_TBN/ngrp:TBN.stream-adaptive/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ТВ3",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301560,
+    "url": "https://streaming.televizor-24-tochka.ru/live/18-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ТВА",
+    "logo": "https://tva.ua/wp-content/uploads/2020/01/tva-new-logo.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301561,
+    "url": "https://hls.cdn.ua/tva.ua_live/livestream/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Тверской проспект",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301562,
+    "url": "http://stream.fastlnk.ru:88/Tverskojj_prospekt/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Твоё ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301563,
+    "url": "http://tvoetv.space:8080/tvoetv/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Твоё ТВ - Юмор",
+    "logo": "",
+    "cat": "entertainment",
+    "group": "Entertainment",
+    "country": "",
+    "lang": "",
+    "emoji": "🎬",
+    "id": 301564,
+    "url": "http://tvoetv.space:8080/tvoetv_humor/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ТВЦ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301565,
+    "servers": [
+      {
+        "url": "https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8"
+      },
+      {
+        "url": "https://streaming.televizor-24-tochka.ru/live/13-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Тел+ Астрахань",
+    "logo": "https://i.postimg.cc/ydG9W9Pz/1.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301566,
+    "url": "https://streaming.astrakhan.ru/telplushd/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Теледом ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301567,
+    "url": "https://iam-profi.ru/hls-live/livepkgr/_definst_/liveevent/td720.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Телеканал Андийцы",
+    "logo": "https://catcast.tv/assets/no-logo.svg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301568,
+    "url": "https://v2.catcast.tv/content/34114/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Терраса",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00509.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301569,
+    "url": "http://iptv.prosto.tv:7000/ch336/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Тик Ток",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301570,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba61/index.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ТНТ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301571,
+    "servers": [
+      {
+        "url": "https://streaming.thestream.cyou/live/38.m3u8"
+      },
+      {
+        "url": "https://streaming.thestream.cyou/live/38-req_offset_28000000-req_window_0-1k_v5.m3u8",
+        "referer": "https://televizor24tochka.ru/"
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "ТОЛК",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301572,
+    "servers": [
+      {
+        "url": "https://live-tolknews.cdnvideo.ru/tolknews/stream/tracks-v1a1/mono.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://live-tolknews.cdnvideo.ru/tolknews/stream/playlist.m3u8",
+        "proxy": true
+      }
+    ],
+    "region": "global"
+  },
+  {
+    "name": "Тосно ТВ",
+    "logo": "https://i.postimg.cc/8ctzKFD6/2024-06-21-210652798.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301573,
+    "url": "https://tosnotv.ru/hlsshare/video.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Тропики",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00508.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301574,
+    "url": "http://iptv.prosto.tv:7000/ch335/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Тува 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301575,
+    "url": "http://vod.tuva.ru/tuva24/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Урал 24",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301576,
+    "url": "https://live-gtrk.smotrim.ru/vgtrk/chelyabinsk/ural24-hd/track_105_4e9e7e3b/chunklist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Флора",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00536.jpg",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301577,
+    "url": "http://iptv.prosto.tv:7000/ch346/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Хузур ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301579,
+    "url": "https://hls-mycdn08724960135.cdnvideo.ru/mycdn08724960135/stream1/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Честный детектив",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301580,
+    "url": "https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-01.smil/tracks-v5a1/mono.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Чип и Дейл",
+    "logo": "https://i.postimg.cc/BvqS8HVV/1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301581,
+    "url": "http://194.26.229.213/chip-n-dale-rescue-rangers/index.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Шансон ТВ",
+    "logo": "https://www.shanson.tv/i/logo_191112.png",
+    "cat": "music",
+    "group": "Music",
+    "country": "",
+    "lang": "",
+    "emoji": "🎵",
+    "id": 301582,
+    "url": "https://hls-shansontv.cdnvideo.ru/shansontv/shansontv-sd.smil/playlist.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Шоу Бенни Хилла",
+    "logo": "https://ushba.tv/assets/images/logo-roku1.png",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301583,
+    "url": "https://rpn3.bozztv.com/dvrfl07/ushba62/tracks-v1a1/mono.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Щелковское ТВ",
+    "logo": "https://lime-tv.ru/wp-content/uploads/2020/10/1532276954_shelkovskoe-tv.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301584,
+    "url": "http://stream0.tv41.ru/live.m3u8",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "ЭКО система",
+    "logo": "https://img.prosto.tv/storage/channel/logo/ch00302.png",
+    "cat": "lifestyle",
+    "group": "Lifestyle",
+    "country": "",
+    "lang": "",
+    "emoji": "🌿",
+    "id": 301585,
+    "url": "http://iptv.prosto.tv:7000/ch316/video.m3u8",
+    "ua": "",
+    "region": "global"
+  },
+  {
+    "name": "Эко-ТВ",
+    "logo": "",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301586,
+    "url": "https://ext.cdn.nashnet.tv/228.0.1.60/index.m3u8",
+    "ua": "UA",
+    "region": "global"
+  },
+  {
+    "name": "Юнион",
+    "logo": "https://televizor24tochka.ru/logo/100/union.jpg",
+    "cat": "general",
+    "group": "General",
+    "country": "",
+    "lang": "",
+    "emoji": "📺",
+    "id": 301587,
+    "url": "https://streaming.televizor-24-tochka.ru/live/27-req_offset_28000000-req_window_0-1k_v5.m3u8",
+    "referer": "https://televizor24tochka.ru/",
+    "proxy": true,
+    "ua": "",
+    "region": "global"
   }
 ];

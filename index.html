@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Universal TV Guide | India &amp; Global Live TV</title>
 <script src="vendor/hls.min.js"></script>
-<script src="channels_data.js?v=7"></script>
-<script src="sportzx_data.js"></script>
+<script src="channels_data.js?v=8"></script>
 <script src="sportzx_proxy.js"></script>
 <style>
 :root{
@@ -29,7 +28,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{o
 svg.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 ::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-thumb{background:#393d47;border-radius:8px}
-header,.wordmark,.regions,.region-tab,.search,.tools,.action,.tool-menu summary,.menu button,.section-header,.view-controls,.switcher,.pager,.sportzx-filter,.cat-btn,.echo-cat-pill,.card-info,.card-logo,.play{
+header,.wordmark,.regions,.region-tab,.search,.tools,.action,.tool-menu summary,.menu button,.section-header,.view-controls,.switcher,.pager,.cat-btn,.echo-cat-pill,.card-info,.card-logo,.play{
   display:flex;align-items:center
 }
 header{background:#15161a;min-height:74px;gap:clamp(18px,2.6vw,52px);padding:0 28px;border-bottom:1px solid var(--border);position:relative;z-index:25}
@@ -88,9 +87,6 @@ h1{font-size:clamp(23px,2vw,32px);font-weight:660;letter-spacing:-.85px;display:
 .pg-btn{width:36px;height:36px;background:var(--bg2)}
 .pg-info{padding:0 4px;white-space:nowrap}
 .pg-btn.active{color:#181310;background:var(--accent);border-color:transparent}
-.sportzx-filter{gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.sportzx-filter .tool-menu{margin-left:auto}
-.sportzx-filter>button[aria-pressed=true]{color:var(--accent);border-color:#8d543e;background:var(--tint)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,188px),1fr));gap:18px}
 .ch-card{min-width:0;background:var(--card);border-radius:14px;text-align:left;position:relative;
   overflow:hidden;border:1px solid var(--border);transition:border-color .16s,transform .16s,background .16s}
@@ -134,7 +130,6 @@ h1{font-size:clamp(23px,2vw,32px);font-weight:660;letter-spacing:-.85px;display:
   #brandBar summary{width:36px;padding:0}
   #brandBar summary .chev{display:none}
   #brandBar .menu{right:-54px}
-  .sportzx-filter>button{font-size:12px;padding:0 9px}
   .pg-btn{width:32px;height:36px}
   .pager{gap:4px}
   .pg-info{padding:0}
@@ -558,7 +553,6 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
   <nav class="regions" aria-label="Channel collections">
     <button class="region-tab" id="tabIndia" onclick="switchRegion('in')">India</button>
     <button class="region-tab" id="tabGlobal" onclick="switchRegion('global')">Global</button>
-    <button class="region-tab" id="tabSportzx" onclick="switchRegion('sportzx')">SportzX</button>
   </nav>
   <label class="search">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg>
@@ -582,18 +576,6 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
 <main class="main">
   <aside id="sidebar" aria-label="Channel categories"></aside>
   <div class="content">
-    <div class="sportzx-filter" id="sportzxFilter" role="group" aria-label="SportzX channels" hidden>
-      <button class="action" id="sxIndia" onclick="selectSportzx('in')">India</button>
-      <button class="action" id="sxWorld" onclick="selectSportzx('global')">International</button>
-      <details class="tool-menu">
-        <summary class="action square" aria-label="SportzX options" title="SportzX options"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.5M12 12h.5M19 12h.5"/></svg></summary>
-        <div class="menu">
-          <a href="sportzx-links.html">Browse stream links</a>
-          <a href="sportzx-check.html" target="_blank" rel="noopener">Verify streams</a>
-          <a id="sxDownload" download>Download M3U</a>
-        </div>
-      </details>
-    </div>
     <div class="section-header">
       <h1><span id="secName">All channels</span><span class="ch-label" id="chCount" aria-live="polite"></span></h1>
       <div class="view-controls">
@@ -766,39 +748,10 @@ const GLOBAL_CATS = [
 ];
 
 const PAGE_SIZE = 60;
-let currentRegion = localStorage.getItem("currentRegion") || "in";
-if (!["in", "global", "sportzx"].includes(currentRegion)) currentRegion = "in";
-let sportzxRegion = localStorage.getItem("sportzxRegion") === "global" ? "global" : "in";
-const sportzx = typeof SPORTZX_CHANNELS === "undefined" ? { in: [], global: [] } : SPORTZX_CHANNELS;
-// Include Indian channels filed under SportzX International as well as its
-// India collection. Preserve server metadata for proxy and fallback handling.
-if (typeof INDIA_CHANNELS !== "undefined" && sportzx.in?.length) {
-  const seen = new Map(INDIA_CHANNELS.map(c => [String(c.name).trim().toLowerCase(), c]));
-  const internationalIndia = sportzx.global.filter(c => ["Star Bharat"].includes(c.name));
-  for (const sx of [...sportzx.in, ...internationalIndia]) {
-    const key = String(sx.name || "").trim().toLowerCase();
-    if (!key || !sx.servers?.length) continue;
-    const urls = sx.servers.map(s => typeof s === "string" ? s : s.url).filter(Boolean);
-    if (!urls.length) continue;
-    const existing = seen.get(key);
-    if (existing) {
-      const previous = existing.servers?.length ? existing.servers : [
-        { url: existing.url, ua: existing.ua, referer: existing.referer },
-        ...(existing.mirrors || []).map(url => ({ url }))
-      ];
-      const unique = new Set();
-      existing.servers = [...sx.servers, ...previous]
-        .map(source => typeof source === "string" ? { url: source } : source)
-        .filter(source => source?.url && !unique.has(source.url) && unique.add(source.url));
-      existing.url = existing.servers[0].url;
-      if (!existing.logo && sx.logo) existing.logo = sx.logo;
-      existing.sportzxSource = true;
-    } else {
-      const added = { ...sx, id: 700000 + INDIA_CHANNELS.length, region: "in", url: urls[0], ua: "", sportzxSource: true };
-      INDIA_CHANNELS.push(added); seen.set(key, added);
-    }
-  }
-}
+// Migrate the previous tab selection without changing imports or saved source choices.
+const savedRegion = localStorage.getItem("currentRegion");
+let currentRegion = (savedRegion === "sportzx" ? localStorage.getItem("sportzxRegion") : savedRegion) === "global"
+  ? "global" : "in";
 let currentCat = "all";
 let currentPage = 1;
 let currentChannel = null;
@@ -812,13 +765,6 @@ let isTheaterActive = false;
 let overlayTimer = null;
 let streamRequestCounter = 0;
 let wakeLock = null;
-
-function selectSportzx(region) {
-  if (sportzxRegion === region) return;
-  sportzxRegion = region;
-  localStorage.setItem("sportzxRegion", region);
-  switchRegion("sportzx");
-}
 
 // Respect previously saved source choices without exposing review tools in the guide.
 let streamMarks = new Map();
@@ -837,7 +783,7 @@ if ([...streamMarks.values()].includes("working")) {
 function sourcesOf(channel) {
   if (channel.servers?.length) return channel.servers;
   return [{url:channel.url, ua:channel.ua || "", referer:channel.referer || "", proxy:channel.proxy},
-    ...(channel.mirrors || []).map(url => ({url}))];
+    ...(channel.mirrors || []).map(url => ({url, ua:channel.ua || "", referer:channel.referer || "", proxy:channel.proxy}))];
 }
 function includeInGuide(ch) {
   if (!streamMarks.size) return ch;
@@ -849,30 +795,45 @@ function includeInGuide(ch) {
   return {...ch, ...allowed[0], mirrors:[], servers:allowed};
 }
 function allChs() {
-  const sx = currentRegion === "sportzx";
-  const region = sx ? sportzxRegion : currentRegion;
-  const base = sx ? sportzx[region] : region === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
-  const imports = sx ? [] : importedChannels.filter(ch => !ch.region || ch.region === region);
+  const region = currentRegion;
+  const base = region === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
+  const imports = importedChannels.filter(ch => !ch.region || ch.region === region);
   const channels = [...base, ...imports];
   if (!streamMarks.size) return channels;
 
   const visible = channels.map(includeInGuide).filter(Boolean);
-  const present = new Set(visible.flatMap(ch => sourcesOf(ch).map(s => s.url)));
+  // A saved stream may now be a backup or live in the other region.
+  const present = new Set([...INDIA_CHANNELS, ...GLOBAL_CHANNELS, ...imports]
+    .flatMap(ch => sourcesOf(ch).map(s => s.url)));
+  const titleKey = name => name.normalize("NFKC").trim().toLowerCase()
+    .replace(/\s*\(\d+[pi]\)|\s*\[(?:not 24\/7|geo-blocked)\]/g, "");
+  const byTitle = new Map();
+  visible.forEach((ch, index) => {
+    if (!ch.imported) byTitle.set(titleKey(ch.name), index);
+  });
   const raw = typeof SPORTZX_RAW_LINKS === "undefined" ? [] : SPORTZX_RAW_LINKS;
   raw.forEach((row, i) => {
     if (row.region !== region || streamMarks.get(row.url) !== "working" || present.has(row.url)) return;
     present.add(row.url);
+    const key = titleKey(row.name);
+    if (byTitle.has(key)) {
+      const index = byTitle.get(key);
+      const ch = visible[index];
+      const source = {url:row.url, ...row.headers?.[0]};
+      visible[index] = includeInGuide({...ch, servers:[...sourcesOf(ch), source]});
+      return;
+    }
+    byTitle.set(key, visible.length);
     const group = (row.group || "").toLowerCase().split(";")[0].trim();
     const cat = {religious:"devotional",legislative:"public",animation:"kids"}[group] || group;
-    visible.push({...row, ...row.headers?.[0], id:4000000 + i, sportzxSource:true,
+    visible.push({...row, ...row.headers?.[0], id:4000000 + i,
       cat:getRegionCats().some(c => c.id === cat) ? cat : "general"});
   });
   return visible;
 }
 
 function getRegionCats() {
-  const region = currentRegion === "sportzx" ? sportzxRegion : currentRegion;
-  return region === "in" ? INDIA_CATS : GLOBAL_CATS;
+  return currentRegion === "in" ? INDIA_CATS : GLOBAL_CATS;
 }
 
 const iconPaths = {
@@ -911,25 +872,18 @@ function icon(key) {
 }
 
 function switchRegion(reg) {
-  if (currentChannel && (currentRegion !== reg || reg === "sportzx")) {
+  if (currentChannel && currentRegion !== reg) {
     if (isTheaterActive) closeTheaterMode();
     else closePlayer();
   }
   currentRegion = reg;
   localStorage.setItem("currentRegion", reg);
-  for (const [id, key] of [["tabIndia","in"],["tabGlobal","global"],["tabSportzx","sportzx"]]) {
+  for (const [id, key] of [["tabIndia","in"],["tabGlobal","global"]]) {
     const button = document.getElementById(id);
     button.classList.toggle("active", reg === key);
     button.setAttribute("aria-pressed", String(reg === key));
   }
   document.getElementById("brandBar").hidden = reg !== "in";
-  document.getElementById("sportzxFilter").hidden = reg !== "sportzx";
-  if (reg === "sportzx") {
-    document.getElementById("sxIndia").setAttribute("aria-pressed", String(sportzxRegion === "in"));
-    document.getElementById("sxWorld").setAttribute("aria-pressed", String(sportzxRegion === "global"));
-    const list = sportzxRegion === "in" ? "india" : "international";
-    document.getElementById("sxDownload").href = "extracted/sportzx-" + list + ".m3u";
-  }
   selCat("all");
 }
 
@@ -1001,7 +955,7 @@ function renderGrid(filtered) {
     const category = cats.find(c => c.id === ch.cat)?.label || ch.group || "General";
     const place = ch.country?.length === 2 ? ch.country : "";
     const meta = [category,ch.lang || place].filter(Boolean).join(" · ");
-    const hint = [ch.name, ch.sportzxSource ? "SportzX" : ch.openSourceName, ch.servers?.length > 1 ? ch.servers.length + " sources" : ""].filter(Boolean).join(" · ");
+    const hint = [ch.name, ch.openSourceName, ch.servers?.length > 1 ? ch.servers.length + " sources" : ""].filter(Boolean).join(" · ");
     return `<button class="ch-card${active ? ' active' : ''}" onclick="onCardClick(${Number(ch.id)})" title="${escapeText(hint)}" aria-label="Play ${name}">
       <span class="card-logo">${logo}<span class="monogram">${initials}</span>
         <span class="dot${active && currentChannel.playing ? ' live' : ''}" id="dot-${Number(ch.id)}"></span>
@@ -1014,12 +968,11 @@ function renderGrid(filtered) {
   }).join("");
   if (!page.length) {
     const q = document.getElementById("searchBox").value.toLowerCase().trim();
-    const sx = currentRegion === "sportzx";
-    const other = (sx ? sportzxRegion : currentRegion) === "in" ? "global" : "in";
-    const target = sx ? sportzx[other] : other === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
-    const label = other === "in" ? "India" : sx ? "International" : "Global";
+    const other = currentRegion === "in" ? "global" : "in";
+    const target = other === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
+    const label = other === "in" ? "India" : "Global";
     const cross = q && target.some(ch => matchesChannel(ch,q))
-      ? `<button class="action" onclick="${sx ? "selectSportzx" : "switchRegion"}('${other}')">Search ${label}</button>` : "";
+      ? `<button class="action" onclick="switchRegion('${other}')">Search ${label}</button>` : "";
     grid.innerHTML = `<div class="empty">${icon("search")}<p>No channels found</p>${cross}
       <button class="action primary" onclick="clearSearch();selCat('all')">Show all channels</button></div>`;
   }
@@ -1099,7 +1052,7 @@ const HLS_CONFIG = {
   startFragPrefetch: true
 };
 
-// The proxy is shared by the built-in channels, imports and SportzX.
+// The proxy is shared by both regions and imported channels.
 function streamProxyBase() {
   if (SPORTZX_PROXY.current()) return SPORTZX_PROXY.current();
   const custom = localStorage.getItem("jio_proxy_url");
@@ -1202,10 +1155,7 @@ function syncServer(ch, index, isTheater) {
 }
 
 function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI }) {
-  const sources = ch.servers || [
-    ch,
-    ...(ch.mirrors || []).filter(url => url && url !== ch.url).map(url => ({ ...ch, url }))
-  ];
+  const sources = sourcesOf(ch);
   const order = sources.map((_, i) => (serverIndex + i) % sources.length);
   let candidateIdx = 0;
   let usedProxy = false;
@@ -1710,8 +1660,8 @@ async function importM3U(sourceKey = "") {
     if (!content) throw new Error("Nothing to import");
     const parsed = parseM3U(content);
     if (!parsed.length) throw new Error("No HLS channels found");
-    const known = new Set([...INDIA_CHANNELS, ...GLOBAL_CHANNELS, ...sportzx.in, ...sportzx.global, ...importedChannels]
-      .flatMap(ch => [ch.url, ...(ch.servers || []).map(server => server.url)]).filter(Boolean));
+    const known = new Set([...INDIA_CHANNELS, ...GLOBAL_CHANNELS, ...importedChannels]
+      .flatMap(ch => sourcesOf(ch).map(source => source.url)).filter(Boolean));
     let skipped = 0;
     const added = [];
     for (const ch of parsed) {
@@ -1728,7 +1678,7 @@ async function importM3U(sourceKey = "") {
     try { localStorage.setItem("importedChannels", JSON.stringify(importedChannels)); }
     catch { status.textContent = "Browser storage is full; imported channels are available until this page closes."; }
     closeModal();
-    if (sourceKey || currentRegion === "sportzx") { switchRegion("in"); selCat("imported"); }
+    if (sourceKey) { switchRegion("in"); selCat("imported"); }
     else { renderSidebar(); renderGrid(getFiltered()); }
     showToast(`Imported ${added.length} candidates; ${skipped} skipped`);
     document.getElementById("m3uUrl").value = "";
