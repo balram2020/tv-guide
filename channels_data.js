@@ -6591,7 +6591,10 @@ const INDIA_CHANNELS = [
     "url": "https://samitaorigin.tangotv.in/THEQ/SAMITAORIGIN/index.m3u8",
     "ua": "",
     "emoji": "🎬",
-    "region": "in"
+    "region": "in",
+    "aliases": [
+      "The Q India"
+    ]
   },
   {
     "id": 660,
@@ -7170,11 +7173,18 @@ const INDIA_CHANNELS = [
     "cat": "movies",
     "lang": "Hindi",
     "group": "Movies",
-    "url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
-    "ua": "",
     "emoji": "🎬",
     "region": "in",
-    "openSourceName": "Gnaidu"
+    "openSourceName": "Gnaidu",
+    "servers": [
+      {
+        "url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8"
+      },
+      {
+        "url": "http://cdn.pishow.tv/live/334/master.m3u8",
+        "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)"
+      }
+    ]
   },
   {
     "id": 700003,
@@ -10257,6 +10267,238 @@ const INDIA_CHANNELS = [
     "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/UtsavBharat.m3u8",
     "ua": "",
     "region": "in"
+  },
+  {
+    "id": 6010,
+    "name": "Hyder TV",
+    "logo": "https://i.imgur.com/reHjjRZ.png",
+    "cat": "general",
+    "lang": "",
+    "group": "Culture",
+    "url": "https://cdn.live247stream.com/hyder/tv/playlist.m3u8",
+    "ua": "",
+    "proxy": true,
+    "emoji": "🎭",
+    "region": "in"
+  },
+  {
+    "id": 700150,
+    "name": "Sony Max 2",
+    "logo": "",
+    "cat": "movies",
+    "lang": "Hindi",
+    "group": "Movies",
+    "url": "http://cdn.pishow.tv/live/350/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🎬",
+    "region": "in",
+    "aliases": [
+      "SONY MAX 2"
+    ]
+  },
+  {
+    "id": 700151,
+    "name": "Sony Sports Ten 1 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "English",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/336/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "⚽",
+    "region": "in",
+    "aliases": [
+      "Sony Sports 1 HD",
+      "Sony Ten 1"
+    ]
+  },
+  {
+    "id": 700152,
+    "name": "Sony Sports Ten 2 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "English",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/337/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "⚽",
+    "region": "in",
+    "aliases": [
+      "Sony Sports 2 HD",
+      "Sony Ten 2"
+    ]
+  },
+  {
+    "id": 700153,
+    "name": "Sony Sports Ten 5 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "English",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/335/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "⚽",
+    "region": "in",
+    "aliases": [
+      "Sony Sports 5 HD",
+      "Sony Ten 5"
+    ]
+  },
+  {
+    "id": 700154,
+    "name": "Star Sports 1 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "English",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/1187/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🏏",
+    "region": "in",
+    "aliases": [
+      "Star Sports 1"
+    ]
+  },
+  {
+    "id": 700155,
+    "name": "Star Sports 2 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "English",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/1207/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🏏",
+    "region": "in",
+    "aliases": [
+      "Star Sports 2"
+    ]
+  },
+  {
+    "id": 700156,
+    "name": "Star Sports 3 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "Hindi",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/1075/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🏏",
+    "region": "in",
+    "aliases": [
+      "Star Sports 3"
+    ]
+  },
+  {
+    "id": 700157,
+    "name": "Star Sports Select 1 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "English",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/1175/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "⚽",
+    "region": "in",
+    "aliases": [
+      "Star Sports Select 1"
+    ]
+  },
+  {
+    "id": 700158,
+    "name": "Star Sports Select 2 HD",
+    "logo": "",
+    "cat": "sports",
+    "lang": "English",
+    "group": "Sports",
+    "url": "http://cdn.pishow.tv/live/1183/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "⚽",
+    "region": "in",
+    "aliases": [
+      "Star Sports Select 2"
+    ]
+  },
+  {
+    "id": 324,
+    "name": "Jalsha Movies HD",
+    "logo": "",
+    "cat": "movies",
+    "lang": "Bengali",
+    "group": "Movies",
+    "url": "http://cdn.pishow.tv/live/1335/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🎥",
+    "region": "in",
+    "proxy": true,
+    "aliases": [
+      "Star Jalsha Movies"
+    ]
+  },
+  {
+    "id": 700148,
+    "name": "Zee Action",
+    "logo": "",
+    "cat": "movies",
+    "lang": "Hindi",
+    "group": "Movies",
+    "url": "http://103.175.73.12:8080/live/270/270_0.m3u8",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "proxy": true
+  },
+  {
+    "id": 700159,
+    "name": "Sun Bangla",
+    "logo": "",
+    "cat": "entertainment",
+    "lang": "Bengali",
+    "group": "Entertainment",
+    "url": "http://cdn.pishow.tv/live/1478/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🎬",
+    "region": "in",
+    "proxy": true
+  },
+  {
+    "id": 700160,
+    "name": "Star Movies HD",
+    "logo": "",
+    "cat": "movies",
+    "lang": "English",
+    "group": "Movies",
+    "url": "http://cdn.pishow.tv/live/1209/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🎥",
+    "region": "in",
+    "proxy": true
+  },
+  {
+    "id": 700161,
+    "name": "Star Movies Select HD",
+    "logo": "",
+    "cat": "movies",
+    "lang": "English",
+    "group": "Movies",
+    "url": "http://cdn.pishow.tv/live/1173/master.m3u8",
+    "ua": "Dalvik/2.1.0 (Linux; U; Android 10; SM-G975F Build/QP1A.190711.020)",
+    "emoji": "🎥",
+    "region": "in",
+    "proxy": true
+  },
+  {
+    "id": 700162,
+    "name": "Zee Classic",
+    "logo": "",
+    "cat": "movies",
+    "lang": "Hindi",
+    "group": "Movies",
+    "url": "http://edge02.cdn.omxx.net/live/in/in/zee/zee_classic/index.m3u8",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "proxy": true
   }
 ];
 

@@ -120,3 +120,54 @@ test('the local playback route requires a guide health response and stays channe
   assert.equal(proxy.current(), 'https://guide.example/proxy/');
   assert.ok(calls.every(u => u.endsWith('?health=1')));
 });
+
+test('every channel category maps to an active UI sidebar category', () => {
+  const catsSrc = html.slice(html.indexOf('const INDIA_CATS ='), html.indexOf('const PAGE_SIZE ='));
+  const { INDIA_CATS, GLOBAL_CATS } = runInNewContext(catsSrc + '\n({ INDIA_CATS, GLOBAL_CATS })');
+  const validIn = new Set(INDIA_CATS.map(c => c.id));
+  const validGl = new Set(GLOBAL_CATS.map(c => c.id));
+  for (const ch of india) assert.ok(validIn.has(ch.cat), `Invalid India cat ${ch.cat} on ID ${ch.id}`);
+  for (const ch of global) assert.ok(validGl.has(ch.cat), `Invalid Global cat ${ch.cat} on ID ${ch.id}`);
+});
+
+test('verified SportzX additions preserve Sony Max servers and add missing India sports', () => {
+  const sonyMax = india.find(c => c.id === 700001);
+  assert.ok(sonyMax);
+  assert.equal(sonyMax.servers?.length, 2);
+  for (const name of [
+    'Star Sports 1 HD', 'Star Sports 2 HD', 'Star Sports 3 HD',
+    'Star Sports Select 1 HD', 'Star Sports Select 2 HD',
+    'Sony Sports Ten 1 HD', 'Sony Sports Ten 2 HD', 'Sony Sports Ten 5 HD',
+    'Sony Max 2', 'Hyder TV'
+  ]) {
+    assert.ok(india.some(c => c.name === name), `Missing added India channel: ${name}`);
+  }
+});
+
+test('verified India feeds use the proxy and retain the correct channel identity', () => {
+  const raw = runInNewContext(load('sportzx_raw_data.js') + '\nSPORTZX_RAW_LINKS');
+  for (const [name, lang, cat, captured] of [
+    ['Jalsha Movies HD', 'Bengali', 'movies', 'Jalsha Movies HD'],
+    ['Star Movies HD', 'English', 'movies', 'Star Movies HD'],
+    ['Star Movies Select HD', 'English', 'movies', 'Star Movies Select HD'],
+    // This particular capture now broadcasts Sun Bangla. Sony Aath has its own feed.
+    ['Sun Bangla', 'Bengali', 'entertainment', 'Sony Aath'],
+    ['Zee Action', 'Hindi', 'movies'],
+    ['Zee Classic', 'Hindi', 'movies']
+  ]) {
+    const channel = india.find(c => c.name === name);
+    assert.ok(channel, name);
+    assert.equal(channel.lang, lang);
+    assert.equal(channel.cat, cat);
+    assert.equal(channel.proxy, true);
+    if (captured) {
+      const source = raw.find(r => r.name === captured && r.url === channel.url);
+      assert.ok(source, name + ' must use its verified feed');
+      assert.ok(channel.ua && channel.ua === source.headers[0].ua, name + ' requires the captured user agent');
+    }
+  }
+  assert.ok(india.some(c => c.name === 'Sony Aath'));
+  const match = html.slice(html.indexOf('function matchesChannel('), html.indexOf('function getFiltered('));
+  const matchesChannel = runInNewContext(match + '\nmatchesChannel');
+  assert.deepEqual(Array.from(india.filter(c => matchesChannel(c, 'the q india')), c => c.name), ['Q TV']);
+});
