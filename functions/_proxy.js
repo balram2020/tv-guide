@@ -39,6 +39,23 @@ function isIpv4Literal(host) {
   return parts.every(p => /^\d{1,3}$/.test(p) && Number(p) <= 255);
 }
 
+// SHA-256 of the normalized variant URLs, including the query. Only the
+// three catalogued cricket redirects may start a socket request at a DNS name.
+// An upstream URL change fails closed to the normal fetch transport.
+const CRICKET_VARIANTS = new Set([
+  'ee988efb4e050e6c1264bae9818ca9861372d9657359700aea431c7f4f51b5bb', // Willow Cricket
+  '3a2d1e2f196087c4f85f7a2d7a1952bba11ccb71ba44db739499db350199beab', // Willow Cricket 2
+  'a3bddd54eadca43b25142794bd8e1862b3fefe8e00bbee84f507249cd6a6a8b2', // Sky Sports Cricket
+]);
+
+async function isCricketVariant(url) {
+  if (url.protocol !== 'http:' || url.port || url.username || url.password || url.hash ||
+      url.href.length > 512) return false;
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url.href));
+  const digest = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+  return CRICKET_VARIANTS.has(digest);
+}
+
 function jsonError(payload, status, corsHeaders) {
   return new Response(JSON.stringify(payload), {
     status,
@@ -208,10 +225,27 @@ function buildSocketBodyStream(reader, initial, { chunked, contentLength, closeS
 
 export async function fetchHttpOverSocket(targetUrl, { method = 'GET', headers = new Headers() } = {}, connectFn, redirectsLeft = 4) {
   let currentUrl = targetUrl;
+  const first = new URL(targetUrl);
+  const cricket = (method === 'GET' || method === 'HEAD') &&
+    !isIpv4Literal(first.hostname) && await isCricketVariant(first);
+  if (cricket) {
+    const clean = new Headers();
+    for (const name of ['User-Agent', 'Range']) {
+      if (headers.has(name)) clean.set(name, headers.get(name));
+    }
+    headers = clean;
+  }
   for (let hop = 0; hop <= redirectsLeft; hop++) {
     const parsed = new URL(currentUrl);
-    if (parsed.protocol !== 'http:' || !isIpv4Literal(parsed.hostname)) {
-      return { upstream: await fetch(currentUrl, { method, headers, redirect: 'follow' }), finalUrl: currentUrl };
+    if (cricket) {
+      // The origin redirects to a public IPv4 media host on the standard port.
+      if (hop && (parsed.protocol !== 'http:' || parsed.port || parsed.username ||
+          parsed.password || !isIpv4Literal(parsed.hostname) || isForbiddenHost(parsed.hostname))) {
+        throw new Error('Unexpected video redirect');
+      }
+    } else if (parsed.protocol !== 'http:' || !isIpv4Literal(parsed.hostname)) {
+      const upstream = await fetch(currentUrl, { method, headers, redirect: 'follow' });
+      return { upstream, finalUrl: upstream.url || currentUrl };
     }
     const hostLower = parsed.hostname.toLowerCase();
     if (isForbiddenHost(hostLower)) {
@@ -223,7 +257,11 @@ export async function fetchHttpOverSocket(targetUrl, { method = 'GET', headers =
     }
 
     const socket = connectFn({ hostname: parsed.hostname, port });
-    const closeSocket = () => { try { Promise.resolve(socket.close()).catch(() => {}); } catch {} };
+    const closeSocket = () => {
+      if (timeout) clearTimeout(timeout);
+      try { Promise.resolve(socket.close()).catch(() => {}); } catch {}
+    };
+    const timeout = cricket ? setTimeout(closeSocket, 12000) : null;
     const writer = socket.writable.getWriter();
     const reqMethod = method.toUpperCase() === 'HEAD' ? 'HEAD' : 'GET';
     const pathAndQuery = (parsed.pathname || '/') + parsed.search;
@@ -265,7 +303,12 @@ export async function fetchHttpOverSocket(targetUrl, { method = 'GET', headers =
     const initialBody = buf.subarray(sepIdx + sepLen);
     const { status, statusText, headers: respHeaders } = parseHttpHead(headText);
 
-    if ([301, 302, 303, 307, 308].includes(status) && respHeaders.get('location') && hop < redirectsLeft) {
+    if ([301, 302, 303, 307, 308].includes(status) && respHeaders.get('location')) {
+      if (hop >= redirectsLeft) {
+        closeSocket();
+        await reader.cancel().catch(() => {});
+        throw new Error('Too many redirects');
+      }
       const nextUrl = new URL(respHeaders.get('location'), currentUrl).href;
       closeSocket();
       await reader.cancel().catch(() => {});
@@ -586,14 +629,10 @@ export async function handleProxyRequest(request) {
   let upstream;
   let finalUrl = targetUrl;
   try {
-    // Cloudflare Workers fetch() rejects HTTP IP literals (error 1003); use
-    // cloudflare:sockets for public non-Cloudflare IPv4 HTTP endpoints when present.
-    const socketConnect =
-      parsedTarget.protocol === 'http:' &&
-      isIpv4Literal(targetHost) &&
-      (request.method === 'GET' || request.method === 'HEAD')
-        ? await getCloudflareConnect()
-        : null;
+    // Only public IPv4 and the pinned redirectors use sockets. Other
+    // hosts keep the normal fetch transport and its final playlist URL.
+    const socketConnect = parsedTarget.protocol === 'http:' &&
+      (request.method === 'GET' || request.method === 'HEAD') ? await getCloudflareConnect() : null;
     if (socketConnect) {
       ({ upstream, finalUrl } = await fetchHttpOverSocket(targetUrl, fwdInit, socketConnect));
     } else {

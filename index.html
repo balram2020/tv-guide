@@ -1172,12 +1172,12 @@ function openCricketMpv() {
 function devicePlayerUI() {
   const android = /Android/i.test(navigator.userAgent);
   return `<div class="device-player" role="group" aria-label="Device playback">
-    <strong>Play on this device</strong>
-    <p>${android ? "Open this channel in mpv or save all three cricket channels." :
-      "Open the playlist in mpv. Your channel is first in the list of three."}</p>
+    <strong>Stream unavailable</strong>
+    <p>Retry in TV Guide or choose another player.</p>
     <div class="device-actions">
-      ${android ? '<button class="pa-btn primary" onclick="openCricketMpv()">Open in mpv</button>' : ''}
-      <button class="pa-btn${android ? '' : ' primary'}" onclick="saveCricketPlaylist()">Save cricket playlist</button>
+      <button class="pa-btn primary" onclick="retry()">Retry stream</button>
+      ${android ? '<button class="pa-btn" onclick="openCricketMpv()">Open in mpv</button>' : ''}
+      <button class="pa-btn" onclick="saveCricketPlaylist()">Save cricket playlist</button>
     </div>
     <button class="device-local" onclick="openLocalGuide()">Open local TV Guide</button>
   </div>`;
@@ -1375,17 +1375,16 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     currentChannel.playing = true;
     setDot(ch.id, "live");
   };
-  // A reachable master can contain HTTP variants rejected by the hosted proxy.
-  // Use the verified helper only for the selected channel.
+  // Hosted guides play the full HLS chain over HTTPS, including on Silk.
+  // Only the local guide needs to check its loopback helper.
   if (ch.localProxy) {
-    // Device links and phones need no local network permission. Still honour
-    // an explicitly configured proxy and a guide opened on its own server.
-    const watch = new URLSearchParams(window.location.search).get("watch");
-    const probeLoopback = watch !== String(ch.id) && window.innerWidth > 1024;
-    SPORTZX_PROXY.localPlayback({probeLoopback}).then(base => {
+    const route = window.location.protocol === "https:"
+      ? SPORTZX_PROXY.detect()
+      : SPORTZX_PROXY.localPlayback();
+    route.then(base => {
       if (vid.dataset.streamRequestId !== requestId || currentChannel?.id !== ch.id) return;
       if (!base) {
-        onFatalUI("Choose a player", "Play on this device or open the local guide.", ch.url, true);
+        onFatalUI("Stream unavailable", "Could not connect to the playback server.", ch.url, true);
         return;
       }
       playbackProxy = base;
@@ -1469,6 +1468,11 @@ function playChInTheater(id, serverIndex = 0) {
       requestWake();
     },
     onFatalUI: (title, desc, url, offerLocal) => {
+      if (ch.localProxy && (isEchoMode || /Silk\//i.test(navigator.userAgent))) {
+        showTheaterPrompt("Retry stream", retry);
+        showToast(title + " · " + desc);
+        return;
+      }
       if (ch.localProxy && cricketChannel(id)) {
         showTheaterPrompt("", null);
         const device = document.getElementById("echoDevice");
@@ -2073,6 +2077,11 @@ const isAuthed = checkAuthSession();
 function showInitialGuide() {
   // Only resolve catalogue IDs after sign-in. Never accept a stream URL.
   const watch = new URLSearchParams(location.search).get("watch");
+  if (watch === "cricket") {
+    document.getElementById("searchBox").value = "cricket";
+    switchRegion("global");
+    return;
+  }
   const selected = watch && cricketChannel(Number(watch));
   if (selected && watch === String(selected.id)) {
     document.getElementById("searchBox").value = selected.name;

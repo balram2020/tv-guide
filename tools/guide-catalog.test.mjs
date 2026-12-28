@@ -174,10 +174,11 @@ test('verified India feeds use the proxy and retain the correct channel identity
   assert.deepEqual(Array.from(india.filter(c => matchesChannel(c, 'the q india')), c => c.name), ['Q TV']);
 });
 
-test('cricket channels keep HTTP variants on the helper and preserve declared audio codecs', async () => {
+test('cricket uses HTTPS on the web, local playback on loopback and preserves declared audio codecs', async () => {
   const logic = html.slice(html.indexOf('function attachHlsStream('), html.indexOf('// ── DESKTOP PLAYER'));
   const played = [], errors = [];
-  let available = true;
+  const web = 'https://guide.example/proxy/';
+  let webCalls = 0, localCalls = 0;
   class Hls {
     static isSupported() { return true; }
     static Events = {MANIFEST_PARSED: 'parsed', ERROR: 'error'};
@@ -188,18 +189,18 @@ test('cricket channels keep HTTP variants on the helper and preserve declared au
   }
   const helper = 'http://127.0.0.1:8765/proxy/';
   const ctx = {
-    Hls, URLSearchParams, window: {Hls, location:{search:''}, innerWidth:1366}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
+    Hls, URLSearchParams, window: {Hls, location:{protocol:'http:'}, innerWidth:1366}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
     hls: null, echoHls: null, syncServer() {}, setDot() {},
     sourcesOf: ch => [ch], buildPlaybackUrl: (_, url, force, base) => force && base,
-    SPORTZX_PROXY: {localPlayback: async ({probeLoopback}) => {
-      assert.equal(probeLoopback, available);
-      return available ? helper : null;
-    }}
+    SPORTZX_PROXY: {
+      localPlayback: async () => {localCalls++;return helper;},
+      detect: async () => {webCalls++;return web;}
+    }
   };
   const play = runInNewContext(logic + '\nattachHlsStream', ctx);
-  const start = ch => {
+  const start = (ch, isTheater = false) => {
     ctx.currentChannel = ch;
-    play({ch, vid:{dataset:{}}, serverIndex:0, onParsed() {},
+    play({ch, isTheater, vid:{dataset:{}}, serverIndex:0, onParsed() {},
       onFatalUI: (title, desc, url, offerLocal) => errors.push([title, offerLocal])});
   };
   for (const id of [301236, 301237, 300983]) {
@@ -212,11 +213,31 @@ test('cricket channels keep HTTP variants on the helper and preserve declared au
     assert.equal(levels[0].audioCodec, id === 301237 ? 'mp4a.40.5' : undefined);
     assert.equal(levels[1].audioCodec, 'mp4a.40.2');
   }
-  available = false;
-  ctx.window.location.search = '?watch=301236';
+  ctx.window.location.protocol = 'https:';
+  for (const echo of [true, false]) {
+    ctx.isEchoMode = echo;
+    for (const id of [301236, 301237, 300983]) {
+      start(global.find(c => c.id === id), echo);
+      await new Promise(resolve => setImmediate(resolve));
+      assert.equal(played.pop(), web);
+      const levels = [{}];
+      (echo ? ctx.echoHls : ctx.hls).parse('parsed', {levels});
+      assert.equal(levels[0].audioCodec, id === 301237 ? 'mp4a.40.5' : undefined);
+    }
+  }
+  assert.equal(webCalls, 6);
+  assert.equal(localCalls, 3, 'the hosted player must never probe the viewing device for a local helper');
+  let resolveRoute;
+  ctx.SPORTZX_PROXY.detect = () => new Promise(resolve => {resolveRoute = resolve;});
+  start(global.find(c => c.id === 301236));
+  ctx.currentChannel = null;
+  resolveRoute(web);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(played.length, 0);
+  ctx.SPORTZX_PROXY.detect = async () => null;
   start(global.find(c => c.id === 301236));
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(errors, [['Choose a player', true]]);
+  assert.deepEqual(errors, [['Stream unavailable', true]]);
   assert.equal(played.length, 0);
 });
 
@@ -307,4 +328,17 @@ test('explicit device mode keeps local guide and saved proxy support', async () 
     assert.equal(await proxy.localPlayback({probeLoopback:false}), expected);
     assert.deepEqual(calls,[expected + '?health=1']);
   }
+});
+
+test('the Echo cricket link opens the three matching channels without launching another app', () => {
+  const startup = html.slice(html.indexOf('function showInitialGuide('), html.indexOf('if (isAuthed)'));
+  const box = {value:''};
+  let region;
+  runInNewContext(startup + '\nshowInitialGuide()', {
+    location:{hostname:'guide.example', search:'?echo=1&watch=cricket'}, URLSearchParams,
+    document:{getElementById:() => box}, switchRegion:r => {region = r;}
+  });
+  assert.equal(region, 'global');
+  assert.equal(box.value, 'cricket');
+  assert.ok([301236,301237,300983].every(id => global.find(c => c.id === id).name.toLowerCase().includes(box.value)));
 });
