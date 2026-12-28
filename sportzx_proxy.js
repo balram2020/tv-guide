@@ -39,14 +39,14 @@ const SPORTZX_PROXY = (() => {
 
   // Only probe the helper after the user selects a local-only feed. Require
   // its health marker before handing a stream to a loopback server.
-  async function localPlayback() {
+  async function localPlayback({probeLoopback = true} = {}) {
     const choices = new Set();
     if (onLoopback) choices.add(location.origin + '/proxy/');
     try {
       const custom = localStorage.getItem('jio_proxy_url');
       if (custom && /^https?:\/\//i.test(custom)) choices.add(custom.endsWith('/') ? custom : custom + '/');
     } catch {}
-    choices.add(local);
+    if (probeLoopback || fromFile || onLoopback) choices.add(local);
     for (const base of choices) {
       if (await healthy(base, false)) return base;
     }

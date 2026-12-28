@@ -113,6 +113,8 @@ test('the local playback route requires a guide health response and stays channe
   });
   assert.equal(await proxy.detect(), 'https://guide.example/proxy/');
   assert.equal(calls.length, 1);
+  assert.equal(await proxy.localPlayback({probeLoopback:false}), null);
+  assert.equal(calls.length, 1, 'Device playback must not contact loopback on a hosted page');
   assert.equal(await proxy.localPlayback(), null);
   assert.equal(calls.length, 2);
   ready = true;
@@ -186,10 +188,13 @@ test('cricket channels keep HTTP variants on the helper and preserve declared au
   }
   const helper = 'http://127.0.0.1:8765/proxy/';
   const ctx = {
-    Hls, window: {Hls}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
+    Hls, URLSearchParams, window: {Hls, location:{search:''}, innerWidth:1366}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
     hls: null, echoHls: null, syncServer() {}, setDot() {},
     sourcesOf: ch => [ch], buildPlaybackUrl: (_, url, force, base) => force && base,
-    SPORTZX_PROXY: {localPlayback: async () => available ? helper : null}
+    SPORTZX_PROXY: {localPlayback: async ({probeLoopback}) => {
+      assert.equal(probeLoopback, available);
+      return available ? helper : null;
+    }}
   };
   const play = runInNewContext(logic + '\nattachHlsStream', ctx);
   const start = ch => {
@@ -208,9 +213,10 @@ test('cricket channels keep HTTP variants on the helper and preserve declared au
     assert.equal(levels[1].audioCodec, 'mp4a.40.2');
   }
   available = false;
+  ctx.window.location.search = '?watch=301236';
   start(global.find(c => c.id === 301236));
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(errors, [['Local TV Guide needed', true]]);
+  assert.deepEqual(errors, [['Choose a player', true]]);
   assert.equal(played.length, 0);
 });
 
@@ -230,5 +236,75 @@ test('local guide links select only known helper channels', () => {
     });
     assert.equal(box.value, expected);
     assert.equal(region, expected ? 'global' : 'in');
+  }
+});
+
+const cricketCode = html.slice(html.indexOf('const CRICKET_IDS ='), html.indexOf('function openLocalGuide('));
+
+test('mpv receives only public master URLs with the selected cricket channel first', () => {
+  for (const id of [301236, 301237, 300983]) {
+    const selected = global.find(c => c.id === id);
+    let intent;
+    const player = runInNewContext(cricketCode + '\n({cricketPlaylist, openCricketMpv, devicePlayerUI})', {
+      GLOBAL_CHANNELS:global, currentChannel:{id, url:'https://untrusted.example/'},
+      location:{assign: value => { intent = value; }}, navigator:{userAgent:'Android'}
+    });
+    const lines = player.cricketPlaylist(id).trim().split('\n');
+    assert.equal(lines.length, 7);
+    assert.equal(lines[0], '#EXTM3U');
+    assert.equal(lines[1], '#EXTINF:-1,' + selected.name);
+    assert.ok(lines[2] === selected.url);
+    const urls = [lines[2], lines[4], lines[6]];
+    assert.equal(new Set(urls).size, 3);
+    assert.ok(urls.every(url => global.some(c => c.localProxy && c.url === url)));
+    assert.match(player.devicePlayerUI(), /Open in mpv/);
+    assert.match(player.devicePlayerUI(), /Save cricket playlist/);
+    assert.equal(intent, undefined);
+    player.openCricketMpv();
+    assert.ok(intent === 'intent:' + selected.url.slice(6) +
+      '#Intent;scheme=https;type=application/vnd.apple.mpegurl;package=is.xyz.mpv;end');
+  }
+});
+
+test('cricket handoff rejects imports, private URLs, query strings and injected directives', () => {
+  for (const url of ['http://localhost/live.m3u8', 'https://example.org/feed.m3u8',
+    'https://raw.githubusercontent.com/example/test.m3u8?private=1',
+    'https://raw.githubusercontent.com/example/test.m3u8#Intent;end',
+    'https://raw.githubusercontent.com/example/test.m3u8\n#EXTVLCOPT:test']) {
+    const player = runInNewContext(cricketCode + '\n({cricketPlaylist, openCricketMpv})', {
+      GLOBAL_CHANNELS:[{id:301236,localProxy:true,url}], currentChannel:{id:301236},
+      location:{assign: () => assert.fail('unsafe launch')}
+    });
+    assert.equal(player.cricketPlaylist(301236), '');
+    assert.equal(player.cricketPlaylist(700148), '');
+    player.openCricketMpv();
+  }
+});
+
+test('device links open only exact built-in cricket IDs after normal guide startup', () => {
+  const startup = html.slice(html.indexOf('function showInitialGuide('), html.indexOf('if (isAuthed)'));
+  for (const watch of ['301236','301237','300983','0301236','700148','https://example.org']) {
+    let opened;
+    runInNewContext(cricketCode + startup + '\nshowInitialGuide()', {
+      location:{hostname:'guide.example',search:'?watch='+encodeURIComponent(watch)}, URLSearchParams,
+      GLOBAL_CHANNELS:global, currentFiltered:global, currentRegion:'in', switchRegion() {},
+      document:{getElementById:() => ({})}, onCardClick:id => {opened = id;}
+    });
+    assert.equal(opened, ['301236','301237','300983'].includes(watch) ? Number(watch) : undefined);
+  }
+});
+
+test('explicit device mode keeps local guide and saved proxy support', async () => {
+  for (const [origin, custom, expected] of [
+    ['http://127.0.0.1:8765', null, 'http://127.0.0.1:8765/proxy/'],
+    ['https://guide.example','https://helper.example/proxy','https://helper.example/proxy/']
+  ]) {
+    const calls = [];
+    const proxy = runInNewContext(load('sportzx_proxy.js') + '\nSPORTZX_PROXY', {
+      location:new URL(origin), localStorage:{getItem:() => custom}, AbortController, setTimeout, clearTimeout,
+      fetch:async url => {calls.push(url); return {ok:true, text:async () => 'TV_GUIDE_PROXY_OK'};}
+    });
+    assert.equal(await proxy.localPlayback({probeLoopback:false}), expected);
+    assert.deepEqual(calls,[expected + '?health=1']);
   }
 });

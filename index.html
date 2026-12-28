@@ -6,7 +6,7 @@
 <title>Universal TV Guide | India &amp; Global Live TV</title>
 <script src="vendor/hls.min.js?v=1.6.19"></script>
 <script src="channels_data.js?v=12"></script>
-<script src="sportzx_proxy.js?v=2"></script>
+<script src="sportzx_proxy.js?v=3"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -232,6 +232,18 @@ video{width:100%;height:100%;display:block;object-fit:contain}
 .echo-prompt:not([hidden]) + .echo-center-action{visibility:hidden}
 .echo-center-action{margin:auto 0}
 .echo-controls-overlay{gap:12px}
+/* Device playback for cricket feeds with HTTP variants */
+.device-player{display:grid;gap:9px;justify-items:center;color:var(--text);text-align:center;
+  width:min(100%,390px);margin:auto;overflow:auto;line-height:1.35}
+.device-player strong{font-size:1rem}
+.device-player p{max-width:32ch;color:var(--text2);font-size:.82rem}
+.device-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.device-actions .pa-btn{flex:auto;padding:9px 14px;font-size:.84rem;white-space:nowrap}
+.device-local{color:var(--text2);font-size:.8rem;background:none;cursor:pointer;text-decoration:underline;padding:6px}
+#echoDevice:not([hidden]) ~ .echo-center-action,#echoDevice:not([hidden]) ~ .echo-bottom-bar{display:none}
+#echoDevice .device-player{padding:12px}
+#echoDevice{margin:auto;overflow:auto;max-width:100%}
+.vid-wrap:has(.device-player){min-height:196px}
 /* MODALS */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10000;
   display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
@@ -653,6 +665,7 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
       <button class="echo-close-btn" onclick="closeTheaterMode()" aria-label="Close player" title="Close player">✕</button>
     </div>
 
+    <div id="echoDevice" hidden></div>
     <button type="button" id="echoPrompt" class="echo-prompt" hidden></button>
     <div class="echo-center-action">
       <button class="echo-btn-circle" onclick="prevCh()" aria-label="Previous channel" title="Previous channel">⏮</button>
@@ -1118,6 +1131,58 @@ function buildPlaybackUrl(ch, rawUrl, forceProxy = false, proxyBase = null) {
   return rawUrl;
 }
 
+// Hand off only the three public masters in the built-in catalogue. Never
+// export a user import, proxy address, signed variant, or saved request headers.
+const CRICKET_IDS = [301236, 301237, 300983];
+function cricketChannel(id) {
+  if (!CRICKET_IDS.includes(id)) return null;
+  const ch = GLOBAL_CHANNELS.find(c => c.id === id && c.localProxy);
+  if (!ch || !/^https:\/\/raw\.githubusercontent\.com\/[\w./-]+\.m3u8$/.test(ch.url)) return null;
+  return ch;
+}
+
+function cricketPlaylist(id) {
+  const selected = cricketChannel(id);
+  if (!selected) return "";
+  const channels = [selected, ...CRICKET_IDS.filter(k => k !== id).map(cricketChannel).filter(Boolean)];
+  return "#EXTM3U\n" + channels.map(ch =>
+    `#EXTINF:-1,${ch.name.replace(/[\r\n]/g, " ")}\n${ch.url}\n`).join("");
+}
+
+function saveCricketPlaylist() {
+  const playlist = cricketPlaylist(currentChannel?.id);
+  if (!playlist) return;
+  const file = URL.createObjectURL(new Blob([playlist], {type: "audio/x-mpegurl"}));
+  const link = document.createElement("a");
+  link.href = file;
+  link.download = "tv-guide-cricket.m3u";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(file), 30000);
+}
+
+function openCricketMpv() {
+  const ch = cricketChannel(currentChannel?.id);
+  if (!ch) return;
+  location.assign("intent:" + ch.url.slice("https:".length) +
+    "#Intent;scheme=https;type=application/vnd.apple.mpegurl;package=is.xyz.mpv;end");
+}
+
+function devicePlayerUI() {
+  const android = /Android/i.test(navigator.userAgent);
+  return `<div class="device-player" role="group" aria-label="Device playback">
+    <strong>Play on this device</strong>
+    <p>${android ? "Open this channel in mpv or save all three cricket channels." :
+      "Open the playlist in mpv. Your channel is first in the list of three."}</p>
+    <div class="device-actions">
+      ${android ? '<button class="pa-btn primary" onclick="openCricketMpv()">Open in mpv</button>' : ''}
+      <button class="pa-btn${android ? '' : ' primary'}" onclick="saveCricketPlaylist()">Save cricket playlist</button>
+    </div>
+    <button class="device-local" onclick="openLocalGuide()">Open local TV Guide</button>
+  </div>`;
+}
+
 function openLocalGuide() {
   if (currentChannel?.localProxy) {
     location.assign("http://127.0.0.1:8765/?channel=" + encodeURIComponent(currentChannel.id));
@@ -1125,6 +1190,7 @@ function openLocalGuide() {
 }
 
 function buildHlsErrorUI(id, title, desc, url, offerLocal = false) {
+  if (offerLocal && cricketChannel(id)) return devicePlayerUI();
   return `
     <div style="font-size:1.8rem;margin-bottom:4px">⚠️</div>
     <span style="color:#ef4444;font-size:.9rem;font-weight:700">${title}</span>
@@ -1312,12 +1378,14 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
   // A reachable master can contain HTTP variants rejected by the hosted proxy.
   // Use the verified helper only for the selected channel.
   if (ch.localProxy) {
-    SPORTZX_PROXY.localPlayback().then(base => {
+    // Device links and phones need no local network permission. Still honour
+    // an explicitly configured proxy and a guide opened on its own server.
+    const watch = new URLSearchParams(window.location.search).get("watch");
+    const probeLoopback = watch !== String(ch.id) && window.innerWidth > 1024;
+    SPORTZX_PROXY.localPlayback({probeLoopback}).then(base => {
       if (vid.dataset.streamRequestId !== requestId || currentChannel?.id !== ch.id) return;
       if (!base) {
-        onFatalUI("Local TV Guide needed",
-          "Start tools/start-tv-guide.command on this computer, then open the local guide.", ch.url, true);
-        setDot(ch.id, "error");
+        onFatalUI("Choose a player", "Play on this device or open the local guide.", ch.url, true);
         return;
       }
       playbackProxy = base;
@@ -1360,7 +1428,7 @@ function playCh(id, serverIndex = 0) {
     },
     onFatalUI: (title, desc, url, offerLocal) => {
       ov.style.display = "flex";
-      ov.innerHTML = buildHlsErrorUI(id, title, desc, url, offerLocal);
+      ov.innerHTML = buildHlsErrorUI(id, title, desc, url, offerLocal || ch.localProxy);
     }
   });
   renderGrid(currentFiltered);
@@ -1401,6 +1469,13 @@ function playChInTheater(id, serverIndex = 0) {
       requestWake();
     },
     onFatalUI: (title, desc, url, offerLocal) => {
+      if (ch.localProxy && cricketChannel(id)) {
+        showTheaterPrompt("", null);
+        const device = document.getElementById("echoDevice");
+        device.innerHTML = devicePlayerUI();
+        device.hidden = false;
+        return;
+      }
       if (offerLocal) showTheaterPrompt("Open local TV Guide", openLocalGuide);
       else showTheaterPrompt("Retry stream", retry);
       showToast(title + " · " + desc);
@@ -1440,6 +1515,7 @@ function closeTheaterMode() {
 }
 
 function showTheaterPrompt(message, action) {
+  document.getElementById("echoDevice").hidden = true;
   const prompt = document.getElementById("echoPrompt");
   prompt.hidden = !message;
   prompt.textContent = message;
@@ -1995,7 +2071,15 @@ function checkAuthSession() {
 const isAuthed = checkAuthSession();
 
 function showInitialGuide() {
-  // Resolve only known local feeds after the normal sign-in check. Never accept a stream URL.
+  // Only resolve catalogue IDs after sign-in. Never accept a stream URL.
+  const watch = new URLSearchParams(location.search).get("watch");
+  const selected = watch && cricketChannel(Number(watch));
+  if (selected && watch === String(selected.id)) {
+    document.getElementById("searchBox").value = selected.name;
+    switchRegion(selected.region);
+    if (currentFiltered.some(ch => ch.id === selected.id)) onCardClick(selected.id);
+    return;
+  }
   if (location.hostname === "127.0.0.1") {
     const id = Number(new URLSearchParams(location.search).get("channel"));
     const channel = GLOBAL_CHANNELS.find(ch => ch.localProxy && ch.id === id);
