@@ -171,3 +171,64 @@ test('verified India feeds use the proxy and retain the correct channel identity
   const matchesChannel = runInNewContext(match + '\nmatchesChannel');
   assert.deepEqual(Array.from(india.filter(c => matchesChannel(c, 'the q india')), c => c.name), ['Q TV']);
 });
+
+test('cricket channels keep HTTP variants on the helper and preserve declared audio codecs', async () => {
+  const logic = html.slice(html.indexOf('function attachHlsStream('), html.indexOf('// ── DESKTOP PLAYER'));
+  const played = [], errors = [];
+  let available = true;
+  class Hls {
+    static isSupported() { return true; }
+    static Events = {MANIFEST_PARSED: 'parsed', ERROR: 'error'};
+    loadSource(url) { played.push(url); }
+    attachMedia() {}
+    on(event, listener) { if (event === 'parsed') this.parse = listener; }
+    destroy() {}
+  }
+  const helper = 'http://127.0.0.1:8765/proxy/';
+  const ctx = {
+    Hls, window: {Hls}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
+    hls: null, echoHls: null, syncServer() {}, setDot() {},
+    sourcesOf: ch => [ch], buildPlaybackUrl: (_, url, force, base) => force && base,
+    SPORTZX_PROXY: {localPlayback: async () => available ? helper : null}
+  };
+  const play = runInNewContext(logic + '\nattachHlsStream', ctx);
+  const start = ch => {
+    ctx.currentChannel = ch;
+    play({ch, vid:{dataset:{}}, serverIndex:0, onParsed() {},
+      onFatalUI: (title, desc, url, offerLocal) => errors.push([title, offerLocal])});
+  };
+  for (const id of [301236, 301237, 300983]) {
+    const ch = global.find(c => c.id === id);
+    start(ch);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(played.pop(), helper);
+    const levels = [{}, {audioCodec:'mp4a.40.2'}];
+    ctx.hls.parse('parsed', {levels});
+    assert.equal(levels[0].audioCodec, id === 301237 ? 'mp4a.40.5' : undefined);
+    assert.equal(levels[1].audioCodec, 'mp4a.40.2');
+  }
+  available = false;
+  start(global.find(c => c.id === 301236));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(errors, [['Local TV Guide needed', true]]);
+  assert.equal(played.length, 0);
+});
+
+test('local guide links select only known helper channels', () => {
+  const code = html.slice(html.indexOf('function showInitialGuide('), html.indexOf('if (isAuthed)'));
+  for (const [hostname, search, expected] of [
+    ['127.0.0.1', '?channel=301237', 'WILLOW CRICKET 2'],
+    ['127.0.0.1', '?channel=700148', ''],
+    ['127.0.0.1', '?channel=https://example.org', ''],
+    ['guide.example', '?channel=301237', '']
+  ]) {
+    const box = {value:''};
+    let region;
+    runInNewContext(code + '\nshowInitialGuide()', {
+      location:{hostname, search}, URLSearchParams, GLOBAL_CHANNELS:global,
+      currentRegion:'in', document:{getElementById: () => box}, switchRegion: r => {region = r;}
+    });
+    assert.equal(box.value, expected);
+    assert.equal(region, expected ? 'global' : 'in');
+  }
+});

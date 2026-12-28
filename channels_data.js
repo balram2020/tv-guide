@@ -48958,7 +48958,8 @@ const GLOBAL_CHANNELS = [
     "id": 300983,
     "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SkySCric.m3u8",
     "ua": "",
-    "region": "global"
+    "region": "global",
+    "localProxy": true
   },
   {
     "name": "SLO County Channel 21",
@@ -51716,7 +51717,8 @@ const GLOBAL_CHANNELS = [
     "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-Willow1.m3u8",
     "proxy": true,
     "ua": "",
-    "region": "global"
+    "region": "global",
+    "localProxy": true
   },
   {
     "name": "WILLOW CRICKET 2",
@@ -51730,7 +51732,9 @@ const GLOBAL_CHANNELS = [
     "url": "https://raw.githubusercontent.com/stablesports711-hue/stable-sports-movie/refs/heads/main/IPTV/SS-Willow2.m3u8",
     "proxy": true,
     "ua": "",
-    "region": "global"
+    "region": "global",
+    "localProxy": true,
+    "audioCodecFallback": "mp4a.40.5"
   },
   {
     "name": "Willow Sports (Austrailia)",

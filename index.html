@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Universal TV Guide | India &amp; Global Live TV</title>
 <script src="vendor/hls.min.js?v=1.6.19"></script>
-<script src="channels_data.js?v=11"></script>
+<script src="channels_data.js?v=12"></script>
 <script src="sportzx_proxy.js?v=2"></script>
 <style>
 :root{
@@ -1118,12 +1118,19 @@ function buildPlaybackUrl(ch, rawUrl, forceProxy = false, proxyBase = null) {
   return rawUrl;
 }
 
-function buildHlsErrorUI(id, title, desc, url) {
+function openLocalGuide() {
+  if (currentChannel?.localProxy) {
+    location.assign("http://127.0.0.1:8765/?channel=" + encodeURIComponent(currentChannel.id));
+  }
+}
+
+function buildHlsErrorUI(id, title, desc, url, offerLocal = false) {
   return `
     <div style="font-size:1.8rem;margin-bottom:4px">⚠️</div>
     <span style="color:#ef4444;font-size:.9rem;font-weight:700">${title}</span>
     <small style="font-size:.74rem;color:#a1a1aa;max-width:320px;line-height:1.4;margin:4px 0 10px">${desc}</small>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      ${offerLocal ? '<button class="pa-btn primary" onclick="openLocalGuide()">Open local TV Guide</button>' : ''}
       <button class="pa-btn primary" style="min-width:auto;padding:6px 14px" onclick="retry()">Retry</button>
       <button class="pa-btn" style="min-width:auto;padding:6px 14px" onclick="openVLC()">VLC</button>
       <button class="pa-btn" style="min-width:auto;padding:6px 14px" onclick="nextCh()">⏭ Next</button>
@@ -1223,7 +1230,11 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     inst.loadSource(playUrl);
     inst.attachMedia(vid);
 
-    inst.on(Hls.Events.MANIFEST_PARSED, () => {
+    inst.on(Hls.Events.MANIFEST_PARSED, (_, manifest) => {
+      // Some HE-AAC feeds omit CODECS and their ADTS headers suggest unsupported AAC Main.
+      if (ch.audioCodecFallback) {
+        for (const level of manifest.levels) level.audioCodec ||= ch.audioCodecFallback;
+      }
       if (vid.dataset.streamRequestId === requestId && inst === (isTheater ? echoHls : hls)) onParsed();
     });
 
@@ -1298,14 +1309,14 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     currentChannel.playing = true;
     setDot(ch.id, "live");
   };
-  // The Pages proxy rejects IP-literal origins. Keep this route local to the
-  // selected channel so a later selection still uses the regular proxy.
+  // A reachable master can contain HTTP variants rejected by the hosted proxy.
+  // Use the verified helper only for the selected channel.
   if (ch.localProxy) {
     SPORTZX_PROXY.localPlayback().then(base => {
       if (vid.dataset.streamRequestId !== requestId || currentChannel?.id !== ch.id) return;
       if (!base) {
         onFatalUI("Local TV Guide needed",
-          "On your Mac, open tools/start-tv-guide.command and play this channel in the local guide.", ch.url);
+          "Start tools/start-tv-guide.command on this computer, then open the local guide.", ch.url, true);
         setDot(ch.id, "error");
         return;
       }
@@ -1347,9 +1358,9 @@ function playCh(id, serverIndex = 0) {
       vid.play().catch(() => {});
       requestWake();
     },
-    onFatalUI: (title, desc, url) => {
+    onFatalUI: (title, desc, url, offerLocal) => {
       ov.style.display = "flex";
-      ov.innerHTML = buildHlsErrorUI(id, title, desc, url);
+      ov.innerHTML = buildHlsErrorUI(id, title, desc, url, offerLocal);
     }
   });
   renderGrid(currentFiltered);
@@ -1389,8 +1400,9 @@ function playChInTheater(id, serverIndex = 0) {
       startTheaterVideo(vid);
       requestWake();
     },
-    onFatalUI: (title, desc) => {
-      showTheaterPrompt("Retry stream", retry);
+    onFatalUI: (title, desc, url, offerLocal) => {
+      if (offerLocal) showTheaterPrompt("Open local TV Guide", openLocalGuide);
+      else showTheaterPrompt("Retry stream", retry);
       showToast(title + " · " + desc);
     }
   });
@@ -1933,7 +1945,7 @@ async function verifyAndUnlock() {
   localStorage.setItem("tv_auth_2fa", "valid_" + Date.now());
   document.getElementById("lockOverlay").style.display = "none";
   showToast("TV Guide unlocked");
-  switchRegion(currentRegion);
+  showInitialGuide();
 }
 
 function lockApp() {
@@ -1982,7 +1994,21 @@ function checkAuthSession() {
 
 const isAuthed = checkAuthSession();
 
-if (isAuthed) { switchRegion(currentRegion); }
+function showInitialGuide() {
+  // Resolve only known local feeds after the normal sign-in check. Never accept a stream URL.
+  if (location.hostname === "127.0.0.1") {
+    const id = Number(new URLSearchParams(location.search).get("channel"));
+    const channel = GLOBAL_CHANNELS.find(ch => ch.localProxy && ch.id === id);
+    if (channel) {
+      document.getElementById("searchBox").value = channel.name;
+      switchRegion(channel.region);
+      return;
+    }
+  }
+  switchRegion(currentRegion);
+}
+
+if (isAuthed) { showInitialGuide(); }
 </script>
 </body>
 </html>
