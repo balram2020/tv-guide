@@ -298,11 +298,18 @@ video{width:100%;height:100%;display:block;object-fit:contain}
 .echo-close-btn{flex-shrink:0;background:var(--bg3)}
 .echo-btn-circle.main-play{color:#21130d}
 .echo-bottom-bar{justify-content:center;flex-wrap:wrap}
-.echo-quality{display:flex;align-items:center;gap:10px;padding:4px 12px;color:#fff;
+.stream-quality{display:flex;align-items:center;gap:10px;padding:4px 12px;color:#fff;
   background:rgba(22,22,32,.92);border:1px solid var(--border);border-radius:18px;font-size:16px}
-.echo-quality select{min-width:118px}
-#echoResolution{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}
-#echoResolution:empty{display:none}
+.stream-quality select{min-width:0;max-width:100%}
+.stream-quality .resolution{white-space:nowrap}
+#pQualityControl{margin-top:14px;border-radius:10px;gap:8px;padding:6px 9px;font-size:13px}
+#pQuality{flex:1}
+@media(max-width:380px){
+  .stream-quality{gap:6px;padding:4px 7px;font-size:13px}
+  .stream-quality select{font-size:13px}
+}
+.stream-quality .resolution{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}
+.stream-quality .resolution:empty{display:none}
 .echo-code-box{gap:10px;color:var(--text)}
 #guideUrl{overflow-wrap:anywhere}
 .modal{max-height:90dvh;overflow:auto;padding:24px;border-radius:18px}
@@ -636,6 +643,11 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
       <div class="p-name" id="pName">—</div>
       <div class="p-meta" id="pMeta">—</div>
       <select class="server-select" id="pServer" aria-label="Playback server" onchange="changeServer(this.selectedIndex)" hidden></select>
+      <label class="stream-quality" id="pQualityControl" hidden>
+        Quality
+        <select class="server-select" id="pQuality" aria-label="Stream quality"></select>
+        <span class="resolution" id="pResolution"></span>
+      </label>
       <div class="ua-warn hidden" id="uaWarn"></div>
       <div class="pn-row">
         <button class="pn-btn" onclick="prevCh()">Previous</button>
@@ -679,10 +691,10 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
     </div>
 
     <div class="echo-bottom-bar">
-      <label class="echo-quality" id="echoQualityControl" hidden>
+      <label class="stream-quality" id="echoQualityControl" hidden>
         Quality
         <select class="server-select" id="echoQuality" aria-label="Stream quality"></select>
-        <span id="echoResolution"></span>
+        <span class="resolution" id="echoResolution"></span>
       </label>
       <div style="display:flex;gap:10px;align-items:center">
         <button class="echo-pill-btn" id="theaterMuteBtn" onclick="toggleMute()">Mute</button>
@@ -1237,24 +1249,27 @@ function syncServer(ch, index, isTheater) {
   }
 }
 
-// Echo's limits are ceilings. Hls.js can still choose a lower rendition.
-const echoQualityKey = "tv-guide.echo-quality";
-function echoPreferenceValue() {
-  try { return localStorage.getItem(echoQualityKey) || "auto"; }
+// A quality preference is a ceiling. Hls.js can still choose a lower rendition.
+const qualityKey = "tv-guide.playback-quality";
+let sessionQuality;
+function qualityPreference() {
+  if (sessionQuality) return sessionQuality;
+  try { return localStorage.getItem(qualityKey) || localStorage.getItem("tv-guide.echo-quality") || "auto"; }
   catch { return "auto"; }
 }
 
-function echoPlaybackOptions() {
-  const extra = echoPreferenceValue() === "buffer";
+function playbackOptions(compact) {
+  const extra = qualityPreference() === "buffer";
   return {
-    backBufferLength:8,
+    backBufferLength:compact ? 8 : 30,
     liveSyncDurationCount:extra ? 4 : 3, liveSyncOnStallIncrease:3,
-    maxBufferLength:extra ? 36 : 24, maxMaxBufferLength:extra ? 44 : 32,
+    maxBufferLength:compact ? (extra ? 36 : 24) : (extra ? 45 : 30),
+    maxMaxBufferLength:compact ? (extra ? 44 : 32) : (extra ? 75 : 60),
     abrBandWidthFactor:0.8, abrBandWidthUpFactor:0.55
   };
 }
 
-function echoQualityOptions(levels) {
+function qualityOptions(levels) {
   const options = [{value:"auto", label:"Auto", cap:-1}, {value:"buffer", label:"Extra buffer", cap:-1}];
   if (levels.length > 1) {
     // Do not label an unknown resolution as a particular number of pixels.
@@ -1269,13 +1284,39 @@ function echoQualityOptions(levels) {
   return options;
 }
 
-function bindEchoQuality(inst, vid, levels) {
-  const control = document.getElementById("echoQualityControl");
-  const select = document.getElementById("echoQuality");
-  const status = document.getElementById("echoResolution");
-  const options = echoQualityOptions(levels);
-  const saved = echoPreferenceValue();
-  let choice = options.find(o => o.value === saved) || options[0];
+function qualityControls(isTheater) {
+  const id = isTheater ? "echo" : "p";
+  return {
+    control:document.getElementById(id + "QualityControl"),
+    select:document.getElementById(id + "Quality"),
+    status:document.getElementById(id + "Resolution")
+  };
+}
+
+function showNativeQuality(vid, isTheater) {
+  // Native HLS leaves rendition selection to the browser.
+  const {control, select, status} = qualityControls(isTheater);
+  select.replaceChildren(new Option("Auto (browser)", "auto"));
+  select.disabled = true;
+  control.hidden = false;
+  status.textContent = "";
+  vid.onresize = () => { status.textContent = vid.videoHeight ? vid.videoHeight + "p" : ""; };
+}
+
+function bindQuality(inst, vid, levels, isTheater) {
+  const {control, select, status} = qualityControls(isTheater);
+  const options = qualityOptions(levels);
+  const saved = qualityPreference();
+  let choice = options.find(o => o.value === saved);
+  if (!choice && levels.length > 1 && (saved === "low" || Number(saved) > 0)) {
+    // Different channels may offer different resolutions. Keep a lower
+    // preference where possible, without changing the stored choice.
+    if (saved === "low" || !levels.every(l => l.height && l.height <= Number(saved))) {
+      choice = options.find(o => o.cap >= 0 && Number(o.value) <= Number(saved)) || options[options.length-1];
+    }
+  }
+  choice ||= options[0];
+  select.disabled = false;
   let restore;
   select.replaceChildren(...options.map(o => new Option(o.label, o.value)));
   select.value = choice.value;
@@ -1293,16 +1334,24 @@ function bindEchoQuality(inst, vid, levels) {
     if (!next || next === choice) return;
     const resetBuffer = (choice.value === "buffer") !== (next.value === "buffer");
     choice = next;
-    try { localStorage.setItem(echoQualityKey, choice.value); } catch {}
+    sessionQuality = choice.value;
+    try { localStorage.setItem(qualityKey, choice.value); } catch {}
     clearTimeout(restore);
     select.blur();
-    resetOverlayTimer();
+    if (isTheater) resetOverlayTimer();
     if (resetBuffer) {
       showToast(choice.value === "buffer" ? "Extra buffer · playback will be further behind live" : "Restoring normal buffer");
       retry();
-    } else apply(choice.cap);
+    } else {
+      apply(choice.cap);
+      // Ask Hls.js to switch at a fragment boundary, keeping ABR enabled.
+      // Leave buffered media intact for automatic stall recovery.
+      if (choice.cap >= 0 && (inst.currentLevel > choice.cap || inst.nextLevel > choice.cap)) {
+        inst.nextLevel = -1;
+      }
+    }
   };
-  select.onblur = resetOverlayTimer;
+  select.onblur = isTheater ? resetOverlayTimer : null;
   vid.addEventListener("resize", update);
   inst.on(Hls.Events.LEVEL_SWITCHED, update);
   inst.on(Hls.Events.ERROR, (_, data) => {
@@ -1323,18 +1372,37 @@ function bindEchoQuality(inst, vid, levels) {
   update();
 }
 
-function cricketBackup(base) {
+// Match the active source, not just its channel ID. Imported and locally
+// promoted sources must never be handed off to another public relay.
+function isCatalogSource(ch, source) {
+  if (ch.imported || source.imported || !source.url || isProxyUrl(source.url)) return false;
+  const entry = INDIA_CHANNELS.find(c => c.id === ch.id) || GLOBAL_CHANNELS.find(c => c.id === ch.id);
+  if (!entry || !sourcesOf(entry).some(s => s.url === source.url &&
+      (s.ua || "") === (source.ua || "") && (s.referer || "") === (source.referer || ""))) return false;
+  try {
+    const target = new URL(source.url);
+    return ["http:", "https:"].includes(target.protocol) && !target.username && !target.password && !target.hash;
+  } catch { return false; }
+}
+
+function activeRelay(playUrl, rawUrl) {
+  const base = playUrl.split("?")[0];
+  return alternateRelay(base) && playUrl.startsWith(base + "?url=") &&
+    new URL(playUrl).searchParams.get("url") === rawUrl ? base : null;
+}
+
+function alternateRelay(base) {
   const first = "https://tv-guide-2rm.pages.dev/proxy/";
   const second = "https://tvguide-live.pages.dev/proxy/";
   return base === first ? second : base === second ? first : null;
 }
 
 // A relay can close a segment early with status 200. Don't give Hls.js
-// partial MPEG-TS packets. Try the same fragment once on the other relay
-// and keep the working route for subsequent fragments in this stream.
-function echoFragmentLoader(base) {
-  let preferred = base;
-  return class EchoFragmentLoader {
+// partial MPEG-TS packets. Retry once, using the other relay only when
+// eligible, and keep the working route for subsequent fragments.
+function fragmentLoader(base) {
+  let preferred = base || "";
+  return class GuideFragmentLoader {
     constructor(config) {
       this.config = config;
       this.inner = new Hls.DefaultConfig.loader(config);
@@ -1344,12 +1412,16 @@ function echoFragmentLoader(base) {
     abort() { this.inner.abort(); }
     destroy() { this.inner.destroy(); }
     load(context, config, callbacks) {
-      if (!context.url.startsWith(base + "?url=") || context.rangeEnd ||
-          !/\.ts(?:$|[?#])/i.test(new URL(context.url).searchParams.get("url"))) {
+      const routed = base && context.url.startsWith(base + "?url=");
+      const target = routed ? new URL(context.url).searchParams.get("url") : context.url;
+      // Byte ranges, partial segments and encrypted payloads need not end
+      // on a transport packet boundary.
+      if (!target || context.rangeEnd || context.part || context.frag?.encrypted ||
+          !/\.ts(?:$|[?#])/i.test(target)) {
         this.inner.load(context, config, callbacks);
         return;
       }
-      const path = context.url.slice(base.length);
+      const path = routed ? context.url.slice(base.length) : context.url;
       const request = (route, retry) => {
         this.inner.load({...context, url:route + path}, config, {
           ...callbacks,
@@ -1362,19 +1434,19 @@ function echoFragmentLoader(base) {
               if (retry) {
                 this.inner.destroy();
                 this.inner = new Hls.DefaultConfig.loader(this.config);
-                request(cricketBackup(route), false);
+                request(alternateRelay(route) || "", false);
               } else {
                 callbacks.onError({code:502, text:"Incomplete video segment"}, ctx, xhr, stats);
               }
               return;
             }
-            preferred = route;
+            if (routed) preferred = route;
             callbacks.onProgress?.(stats, ctx, response.data, xhr);
             callbacks.onSuccess(response, stats, ctx, xhr);
           }
         });
       };
-      request(preferred, true);
+      request(routed ? preferred : "", true);
     }
   };
 }
@@ -1385,7 +1457,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
   let candidateIdx = 0;
   let usedProxy = false;
   let playbackProxy = null;
-  const echo = isTheater && isEchoMode;
+  const compact = isTheater && (isEchoMode || window.innerWidth <= 1024);
   let triedBackup = false;
   let netRetries = 0;
   let mediaRetries = 0;
@@ -1403,6 +1475,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
   const trySwitchMirror = (reasonToast) => {
     if (candidateIdx + 1 >= sources.length) return false;
     candidateIdx++;
+    playbackProxy = null;
     usedProxy = false;
     netRetries = mediaRetries = 0;
     if (ch.servers) showToast("Trying Server " + (order[candidateIdx] + 1));
@@ -1430,23 +1503,25 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     }
     const playUrl = buildPlaybackUrl(source, rawUrl, usedProxy, playbackProxy);
     vid.onerror = null;
+    vid.onresize = null;
     if (!window.Hls?.isSupported()) {
       if (vid.canPlayType("application/vnd.apple.mpegurl")) {
         vid.onerror = () => {
           if (!usedProxy) { usedProxy = true; loadCurrent(); }
           else if (!trySwitchMirror()) onFatalUI("Playback Error", "Stream unavailable.", rawUrl);
         };
+        showNativeQuality(vid, isTheater);
         vid.src = playUrl;
         onParsed();
       } else onFatalUI("Playback Error", "HLS playback is unavailable in this browser.", rawUrl);
       return;
     }
 
-    const displayOptions = echo ? echoPlaybackOptions() : {};
-    const relay = echo && ch.localProxy && !ch.imported && cricketChannel(ch.id)?.url === rawUrl
-      ? cricketBackup(playbackProxy) : null;
-    const backup = !triedBackup && relay;
-    if (relay) displayOptions.fLoader = echoFragmentLoader(playbackProxy);
+    const displayOptions = playbackOptions(compact);
+    const catalog = isCatalogSource(ch, source);
+    const relay = catalog ? activeRelay(playUrl, rawUrl) : null;
+    const backup = !triedBackup && alternateRelay(relay);
+    displayOptions.fLoader = fragmentLoader(relay);
     if (backup) {
       displayOptions.manifestLoadingTimeOut = 7000;
       displayOptions.manifestLoadingMaxRetry = 0;
@@ -1462,28 +1537,35 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         for (const level of manifest.levels) level.audioCodec ||= ch.audioCodecFallback;
       }
       if (vid.dataset.streamRequestId !== requestId || inst !== (isTheater ? echoHls : hls)) return;
-      if (echo) bindEchoQuality(inst, vid, manifest.levels);
+      bindQuality(inst, vid, manifest.levels, isTheater);
       onParsed();
     });
 
-    // One automatic relay change per selection. Never forward a custom
-    // stream to another host, or restart a stream that the user closed.
+    // Allow one relay change per selection, then try any remaining
+    // configured sources. With neither available, retry the same route once.
     let stallTimer;
-    function useBackup() {
-      if (!backup || triedBackup || echoHls !== inst || vid.dataset.streamRequestId !== requestId) return;
+    const canRecover = !triedBackup || candidateIdx + 1 < order.length;
+    function recoverStream() {
+      if (inst !== (isTheater ? echoHls : hls) || vid.dataset.streamRequestId !== requestId) return;
+      if (!backup && trySwitchMirror("Trying another stream…")) return;
+      if (triedBackup) return;
       triedBackup = true;
-      playbackProxy = backup;
-      showToast("Switching to the backup server…");
+      // A direct catalog feed may also use the guide's healthy relay if
+      // it has no mirror. Keep custom and imported streams on their own route.
+      const detected = catalog && !usedProxy && SPORTZX_PROXY.current();
+      const next = backup || (alternateRelay(detected) ? detected : null);
+      if (next) playbackProxy = next;
+      showToast(next ? "Switching to the backup server…" : "Reconnecting stream…");
       loadCurrent();
     }
-    if (backup) {
+    if (canRecover) {
       const clearStall = () => clearTimeout(stallTimer);
       // A partial first fragment can leave the player waiting without a
       // network error. Cancel the startup watchdog as soon as video plays.
       inst.on(Hls.Events.MANIFEST_PARSED, () => {
         clearStall();
         stallTimer = setTimeout(() => {
-          if (!vid.paused && vid.readyState < 3) useBackup();
+          if (!vid.paused && vid.readyState < 3) recoverStream();
         }, 12000);
       });
       vid.addEventListener("playing", clearStall);
@@ -1494,18 +1576,18 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     }
     inst.on(Hls.Events.ERROR, (e, d) => {
       if (inst !== (isTheater ? echoHls : hls)) return;
-      if (d.fatal) clearTimeout(stallTimer);
-      if (backup && !d.fatal && d.details === "bufferStalledError" && !vid.paused && !vid.seeking) {
+      if (d.fatal || d.response?.code === 401 || d.response?.code === 403) clearTimeout(stallTimer);
+      if (canRecover && !d.fatal && d.details === "bufferStalledError" && !vid.paused && !vid.seeking) {
         clearTimeout(stallTimer);
         const position = vid.currentTime;
         stallTimer = setTimeout(() => {
-          if (!vid.paused && !vid.seeking && vid.currentTime <= position + 0.25) useBackup();
+          if (!vid.paused && !vid.seeking && vid.currentTime <= position + 0.25) recoverStream();
         }, 6000);
       }
       if (backup && d.type === Hls.ErrorTypes.NETWORK_ERROR && /^(manifest|level|frag)Load(Error|TimeOut)$/.test(d.details)) {
         const status = d.response?.code || d.networkDetails?.status || 0;
         if ((!status || status >= 500) && (d.fatal || vid.readyState < 3)) {
-          useBackup();
+          recoverStream();
           return;
         }
       }
@@ -1611,6 +1693,7 @@ function playCh(id, serverIndex = 0) {
   const logo = document.getElementById("pLogo");
   if (ch.logo) { logo.src = ch.logo; logo.style.display = "block"; } else logo.style.display = "none";
   const vid = document.getElementById("vid");
+  document.getElementById("pQualityControl").hidden = true;
   const ov = document.getElementById("vidOv");
   ov.style.display = "flex";
   ov.innerHTML = '<div class="spinner"></div><span>Connecting stream…</span>';
@@ -1711,6 +1794,7 @@ function closeTheaterMode() {
   const vid = document.getElementById("echoVid");
   vid.dataset.streamRequestId = "";
   vid.onplaying = null;
+  vid.onresize = null;
   vid.onerror = null;
   vid.pause();
   vid.removeAttribute("src");
@@ -1813,7 +1897,7 @@ function resetOverlayTimer() {
 }
 
 document.getElementById("echoTheater").addEventListener("click", e => {
-  if (e.target.closest("button,select,.echo-channel-badge,.echo-quality")) return;
+  if (e.target.closest("button,select,.echo-channel-badge,.stream-quality")) return;
   if (document.getElementById("echoControls").classList.contains("autohide")) resetOverlayTimer();
   else hideTheaterOverlay();
 });
@@ -1879,6 +1963,7 @@ function closePlayer() {
   const vid = document.getElementById("vid");
   vid.dataset.streamRequestId = "";
   vid.onplaying = null;
+  vid.onresize = null;
   vid.onerror = null;
   vid.pause();
   vid.removeAttribute("src");

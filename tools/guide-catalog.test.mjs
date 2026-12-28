@@ -184,14 +184,17 @@ test('cricket uses HTTPS on the web, local playback on loopback and preserves de
     static Events = {MANIFEST_PARSED: 'parsed', ERROR: 'error'};
     loadSource(url) { played.push(url); }
     attachMedia() {}
-    on(event, listener) { if (event === 'parsed') this.parse = listener; }
+    parsed = [];
+    on(event, listener) { if (event === 'parsed') this.parsed.push(listener); }
+    parse(...args) { for (const fn of this.parsed) fn(...args); }
     destroy() {}
   }
   const helper = 'http://127.0.0.1:8765/proxy/';
   const ctx = {
-    Hls, URLSearchParams, window: {Hls, location:{protocol:'http:'}, innerWidth:1366}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
+    Hls, URLSearchParams, setTimeout:() => 1, clearTimeout(){}, window: {Hls, location:{protocol:'http:'}, innerWidth:1366}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
     hls: null, echoHls: null, syncServer() {}, setDot() {},
-    echoPlaybackOptions: () => ({}), bindEchoQuality() {}, cricketChannel: () => null,
+    playbackOptions: () => ({}), bindQuality() {}, isCatalogSource: () => false,
+    alternateRelay: () => null, fragmentLoader: () => null,
     sourcesOf: ch => [ch], buildPlaybackUrl: (_, url, force, base) => force && base,
     SPORTZX_PROXY: {
       localPlayback: async () => {localCalls++;return helper;},
@@ -201,7 +204,7 @@ test('cricket uses HTTPS on the web, local playback on loopback and preserves de
   const play = runInNewContext(logic + '\nattachHlsStream', ctx);
   const start = (ch, isTheater = false) => {
     ctx.currentChannel = ch;
-    play({ch, isTheater, vid:{dataset:{}}, serverIndex:0, onParsed() {},
+    play({ch, isTheater, vid:{dataset:{}, addEventListener(){}}, serverIndex:0, onParsed() {},
       onFatalUI: (title, desc, url, offerLocal) => errors.push([title, offerLocal])});
   };
   for (const id of [301236, 301237, 300983]) {
