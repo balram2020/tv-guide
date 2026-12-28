@@ -191,6 +191,7 @@ test('cricket uses HTTPS on the web, local playback on loopback and preserves de
   const ctx = {
     Hls, URLSearchParams, window: {Hls, location:{protocol:'http:'}, innerWidth:1366}, HLS_CONFIG: {}, streamRequestCounter: 0, isEchoMode: false,
     hls: null, echoHls: null, syncServer() {}, setDot() {},
+    echoPlaybackOptions: () => ({}), bindEchoQuality() {}, cricketChannel: () => null,
     sourcesOf: ch => [ch], buildPlaybackUrl: (_, url, force, base) => force && base,
     SPORTZX_PROXY: {
       localPlayback: async () => {localCalls++;return helper;},
