@@ -10,7 +10,7 @@ const second = 'https://tvguide-live.pages.dev/proxy/';
 
 function player(heights, base = first, {mode="echo", region="global", direct=false,
     imported=false, override=false, mirrors=false, preference=null}={}) {
-  const isTheater = mode !== 'desktop';
+  const isTheater = mode !== 'desktop' && mode !== 'silk';
   const events = new Map(), timers = new Map(), instances = [], errors = [];
   const vid = {
     dataset:{}, videoHeight:heights.at(-1), currentTime:5, readyState:2,
@@ -20,7 +20,7 @@ function player(heights, base = first, {mode="echo", region="global", direct=fal
   const control = {}, status = {};
   const elements = isTheater ? {echoQuality:select, echoQualityControl:control, echoResolution:status} :
     {pQuality:select, pQualityControl:control, pResolution:status};
-  const catalog = {id:region==='in'?42:301236, localProxy:mode==='echo' && region!=='in', url:'https://example.test/live.m3u8'};
+  const catalog = {id:region==='in'?42:301236, localProxy:region!=='in' && !direct, url:'https://example.test/live.m3u8'};
   if (mirrors) catalog.servers = [catalog.url,'https://example.test/alternate.m3u8'].map(url=>({url}));
   const ch = {...catalog,imported};
   if (override) ch.url = 'https://example.test/private.m3u8';
@@ -43,7 +43,8 @@ function player(heights, base = first, {mode="echo", region="global", direct=fal
     destroy() {this.emit('destroy');}
   }
   const ctx = {
-    URL, Hls, window:{Hls,location:{protocol:'https:'}}, HLS_CONFIG:{}, isEchoMode:mode==='echo', echoHls:null, hls:null,
+    URL, Hls, CRICKET_IDS:[301236,301237,300983],
+    window:{Hls,location:{protocol:'https:'},navigator:{userAgent:mode==='silk'?'Silk/123':'Browser'}}, HLS_CONFIG:{}, isEchoMode:mode==='echo', echoHls:null, hls:null,
     INDIA_CHANNELS:region==='in'?[catalog]:[], GLOBAL_CHANNELS:region==='in'?[]:[catalog],
     shouldProxyInitially:()=>!direct, isProxyUrl:()=>false,
     currentChannel:ch, streamRequestCounter:0, sourcesOf:c=>c.servers || [c], syncServer(){},
@@ -105,19 +106,50 @@ test('a single feed reports its decoded resolution and offers a longer buffer wi
   assert.equal(p.retries,1);
 });
 
-test('a prolonged Echo stall switches only once and ignores a short interruption',async()=>{
+test('Echo cricket starts on a segment boundary and keeps playing through short stalls',async()=>{
   const p=player([720]);
   const original=await p.start();
+  assert.equal(original.config.startOnSegmentBoundary,true);
+  assert.ok(original.config.maxBufferLength > p.options(true).maxBufferLength);
+  for (const details of ['fragLoadError','fragLoadTimeOut','levelLoadError']) {
+    original.emit('error',{type:'networkError',details,response:{code:503},fatal:false});
+  }
   original.emit('error',{details:'bufferStalledError'});
-  p.events.get('playing')();
   p.advance(6000);
   assert.equal(p.instances.length,1);
+  p.events.get('playing')();
+  p.advance(12000);
+  assert.equal(p.instances.length,1);
   original.emit('error',{details:'bufferStalledError'});
-  p.advance(6000);
+  p.vid.currentTime += 2;
+  p.advance(12000);
+  assert.equal(p.instances.length,1);
+  original.emit('error',{details:'bufferStalledError'});
+  p.advance(12000);
   assert.deepEqual(p.instances.map(i=>i.url),[first,second]);
-  p.instances[1].emit('error',{details:'bufferStalledError'});
-  p.advance(6000);
+  const backup=p.instances[1];
+  p.events.get('playing')();
+  p.events.get('waiting')();
+  p.advance(60000);
+  backup.emit('error',{details:'bufferStalledError'});
+  p.advance(12000);
   assert.equal(p.instances.length,2);
+  p.events.get('playing')();
+  p.advance(60000);
+  backup.emit('error',{details:'bufferStalledError'});
+  p.advance(12000);
+  assert.deepEqual(p.instances.map(i=>i.url),[first,second,first]);
+  p.instances.at(-1).destroy();
+  assert.equal(p.timers.size,0);
+  assert.equal(p.events.size,0);
+});
+
+test('Silk gets the full first segment even without the Echo layout, desktop keeps its startup settings',async()=>{
+  for (const mode of ['silk','desktop']) {
+    const p=player([720],first,{mode});
+    const {config}=await p.start();
+    assert.equal(!!config.startOnSegmentBoundary,mode==='silk');
+  }
 });
 
 test('network failure can change public relays, never a custom route or denied feed',async()=>{
@@ -177,7 +209,7 @@ for (const mode of ['desktop','phone','echo']) {
       assert.equal(inst.autoLevelCapping,2);
       inst.emit('error',{details:'bufferStalledError'});
       assert.equal(inst.autoLevelCapping,1);
-      p.advance(6000);
+      p.advance(region==='global' ? 12000 : 6000);
       assert.deepEqual(p.instances.map(i=>i.url),[first,second]);
       assert.ok(p.control.hidden);
     });
@@ -241,7 +273,7 @@ test('unrouted, encrypted or partial segments never move to another relay',()=>{
     }
     destroy(){}
   }
-  const create=runInNewContext(playback+'\nfragmentLoader',{Hls:{DefaultConfig:{loader:Loader}},URL});
+  const create=runInNewContext(playback+'\nfragmentLoader',{Hls:{DefaultConfig:{loader:Loader}},URL,setTimeout,clearTimeout});
   const privateUrl='https://private.example.test/video.ts';
   const relayed=first+'?url='+encodeURIComponent('https://example.test/video.ts');
   const callbacks={onSuccess(){},onError(){}};
@@ -250,4 +282,81 @@ test('unrouted, encrypted or partial segments never move to another relay',()=>{
     new Fragment({}).load(ctx,{},callbacks);
   }
   assert.deepEqual(requests,[privateUrl,privateUrl,relayed,relayed,relayed]);
+});
+
+test('a dropped cricket fragment gets one alternate request with fresh stats and no partial output',()=>{
+  for (const issue of [0,408,503,'timeout','short','both',401,403,404]) {
+    const paths=[], received=[];
+    class Loader {
+      stats={};
+      load(ctx, config, cb) {
+        paths.push(ctx.url.split('?')[0]);
+        if (paths.length===1 || issue==='both') {
+          if (issue==='timeout') return cb.onTimeout(this.stats,ctx,{});
+          if (issue!=='short') return cb.onError({code:issue==='both'?502:issue},ctx,{},this.stats);
+        }
+        const data=new Uint8Array(paths.length===1?188:376);
+        data[0]=0x47;
+        this.stats.loaded=data.length;
+        cb.onProgress?.(this.stats,ctx,data.buffer);
+        cb.onSuccess({data:data.buffer},this.stats,ctx,{status:200,getResponseHeader:()=> '376'});
+      }
+      destroy() {}
+    }
+    const create=runInNewContext(playback+'\nfragmentLoader',{Hls:{DefaultConfig:{loader:Loader}},URL,setTimeout,clearTimeout});
+    const Fragment=create(first,true);
+    const loader=new Fragment({});
+    const url=first+'?url='+encodeURIComponent('https://media.example.test/seg.ts');
+    const frag={stats:loader.stats};
+    loader.load({url,frag},{},{
+      onProgress:(_stats,_ctx,data)=>received.push(data.byteLength),
+      onSuccess:(_response,stats)=>received.push(stats.loaded),
+      onError:error=>received.push(error.code),
+      onTimeout:()=>assert.fail('timeout should get one retry')
+    });
+    const denied=[401,403,404].includes(issue);
+    assert.deepEqual(paths,denied?[first]:[first,second]);
+    assert.deepEqual(received,denied?[issue]:issue==='both'?[502]:[376,376]);
+    assert.equal(frag.stats,loader.stats);
+  }
+});
+
+test('cricket retries an idle transfer, keeps a progressing one, and cancels the check on teardown',()=>{
+  const pending = new Map(), paths = [];
+  let seq = 0;
+  class Loader {
+    stats={loaded:0};
+    load(ctx){ paths.push(ctx.url.split('?')[0]); }
+    destroy(){}
+    abort(){}
+  }
+  const create=runInNewContext(playback+'\nfragmentLoader',{
+    Hls:{DefaultConfig:{loader:Loader}},URL,
+    setTimeout(fn,ms){ assert.equal(ms,5000);pending.set(++seq,fn);return seq; },
+    clearTimeout(id){ pending.delete(id); }
+  });
+  const tick=()=>{
+    const [id,fn]=pending.entries().next().value;
+    pending.delete(id);
+    fn();
+  };
+  const Fragment=create(first,true);
+  const url=first+'?url='+encodeURIComponent('https://media.example.test/seg.ts');
+  const loader=new Fragment({});
+  loader.load({url},{},{});
+  for (const loaded of [300000,500000]) {
+    loader.stats.loaded=loaded;
+    tick();
+    assert.deepEqual(paths,[first]);
+  }
+  tick();
+  assert.deepEqual(paths,[first,second]);
+  assert.equal(pending.size,0);
+  for (const method of ['abort','destroy']) {
+    const next=new Fragment({});
+    next.load({url},{},{});
+    assert.equal(pending.size,1);
+    next[method]();
+    assert.equal(pending.size,0);
+  }
 });

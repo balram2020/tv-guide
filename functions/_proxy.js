@@ -159,7 +159,7 @@ function buildSocketBodyStream(reader, initial, { chunked, contentLength, closeS
             if (skipChunkCrlf > 0) {
               if (buf.byteLength < skipChunkCrlf) {
                 const { done, value } = await reader.read();
-                if (done || !value) { finish(); controller.close(); return; }
+                if (done || !value) throw new Error('Incomplete HTTP chunk');
                 buf = concatBytes(buf, value);
                 continue;
               }
@@ -171,7 +171,7 @@ function buildSocketBodyStream(reader, initial, { chunked, contentLength, closeS
               if (eol === -1) {
                 if (buf.byteLength > 4096) throw new Error('Malformed HTTP chunk header');
                 const { done, value } = await reader.read();
-                if (done || !value) { finish(); controller.close(); return; }
+                if (done || !value) throw new Error('Incomplete HTTP chunk');
                 buf = concatBytes(buf, value);
                 continue;
               }
@@ -207,7 +207,10 @@ function buildSocketBodyStream(reader, initial, { chunked, contentLength, closeS
             }
           }
           const { done, value } = await reader.read();
-          if (done || !value) { finish(); controller.close(); return; }
+          if (done || !value) {
+            if (remaining > 0 || chunked) throw new Error('Incomplete upstream response');
+            finish(); controller.close(); return;
+          }
           buf = concatBytes(buf, value);
         }
       } catch (err) {
@@ -221,6 +224,23 @@ function buildSocketBodyStream(reader, initial, { chunked, contentLength, closeS
       return reader.cancel(reason).catch(() => {});
     },
   });
+}
+
+// Keep large, fixed-length TS responses on the Workers stream path. A
+// socket closing early must fail the transfer instead of completing a 200
+// with partial video. Do not buffer the whole fragment in Worker memory.
+function streamFixedSegment(socket, reader, initial, length, closeSocket) {
+  const { readable, writable } = new FixedLengthStream(length);
+  reader.releaseLock();
+  const pump = async () => {
+    if (initial.byteLength) {
+      const writer = writable.getWriter();
+      try { await writer.write(initial); } finally { writer.releaseLock(); }
+    }
+    await socket.readable.pipeTo(writable);
+  };
+  pump().catch(() => writable.abort().catch(() => {})).finally(closeSocket);
+  return readable;
 }
 
 export async function fetchHttpOverSocket(targetUrl, { method = 'GET', headers = new Headers() } = {}, connectFn, redirectsLeft = 4) {
@@ -261,7 +281,10 @@ export async function fetchHttpOverSocket(targetUrl, { method = 'GET', headers =
       if (timeout) clearTimeout(timeout);
       try { Promise.resolve(socket.close()).catch(() => {}); } catch {}
     };
-    const timeout = cricket ? setTimeout(closeSocket, 12000) : null;
+    // A media socket can hang even after the last byte if the origin
+    // ignores Connection: close. Bound its lifetime beyond the player timeout.
+    const timeoutMs = cricket ? 12000 : /\.ts$/i.test(parsed.pathname) ? 25000 : 0;
+    const timeout = timeoutMs ? setTimeout(closeSocket, timeoutMs) : null;
     const writer = socket.writable.getWriter();
     const reqMethod = method.toUpperCase() === 'HEAD' ? 'HEAD' : 'GET';
     const pathAndQuery = (parsed.pathname || '/') + parsed.search;
@@ -333,7 +356,12 @@ export async function fetchHttpOverSocket(targetUrl, { method = 'GET', headers =
     const chunked = te.includes('chunked');
     const clRaw = respHeaders.get('content-length');
     const contentLength = !chunked && clRaw !== null && /^\d+$/.test(clRaw.trim()) ? Number(clRaw.trim()) : null;
-    const bodyStream = buildSocketBodyStream(reader, initialBody, { chunked, contentLength, closeSocket });
+    const fixedSegment = typeof FixedLengthStream !== 'undefined' && status === 200 &&
+      contentLength > 0 && Number.isSafeInteger(contentLength) && /\.ts$/i.test(parsed.pathname) &&
+      !respHeaders.has('content-encoding');
+    const bodyStream = fixedSegment
+      ? streamFixedSegment(socket, reader, initialBody, contentLength, closeSocket)
+      : buildSocketBodyStream(reader, initialBody, { chunked, contentLength, closeSocket });
     return { upstream: new Response(bodyStream, { status, statusText, headers: respHeaders }), finalUrl: currentUrl };
   }
   throw new Error('Too many redirects');
