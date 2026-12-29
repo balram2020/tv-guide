@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
+import {createHash,webcrypto} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 
 const html = readFileSync(new URL('../index.html', import.meta.url),'utf8');
@@ -9,21 +10,34 @@ const source = part('function sourcesOf(', 'function getRegionCats(');
 const sample = {title:'Red XI vs Blue XI', match_id:'45', category:'Cricket', status:'LIVE',
   streams:{primary:'https://example.fancode.com/test/master.m3u8'}};
 
+const stream = 'https://example.test/red/master.m3u8';
+const backup = 'https://example.test/blue/master.m3u8';
+const pin = url => createHash('sha256').update(url).digest('hex');
+const stamp = t => new Date(t).toISOString().slice(0,19).replaceAll('-','/').replace('T',' ')+' +0000';
+function event(links=[stream]) {
+  const now = Date.now();
+  return {publish:1, geo:'ALL', eventInfo:{
+    teamA:'Blue XI',teamB:'Red XI',eventName:'Cricket',startTime:stamp(now-60000),endTime:stamp(now+60000)
+  },formats:links.map(link=>({geo:'IN',link,title:'Ignore this label',ua:'Ignore'}))};
+}
+
 function fixture() {
   const timers = new Map(),calls = [],lock = {style:{display:'none'}};
   const ctx = {
-    URL,AbortController,currentRegion:'in',currentChannel:null,
+    URL,AbortController,crypto:webcrypto,TextEncoder,currentRegion:'in',currentChannel:null,
     INDIA_CHANNELS:[{id:45,name:'Regular'}],GLOBAL_CHANNELS:[],importedChannels:[],streamMarks:new Map(),
     document:{hidden:false,getElementById:()=>lock},
     setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
     renderGrid(){},renderSidebar(){},getFiltered(){return [];},
     fetch: async (url,options) => {
       calls.push({url,options});
-      return {ok:true,headers:new Headers(),json:async()=>({matches:ctx.data})};
+      return {ok:true,headers:new Headers(),json:async()=>url.endsWith('/live_events.json') ? ctx.events : {matches:ctx.data}};
     },
-    data:[sample]
+    data:[sample], events:[event()]
   };
-  const api=runInNewContext(source+'\n({parseFanCode,fanCode,allChs,refreshFanCode,stopFanCode,retryFanCode})',ctx);
+  const api=runInNewContext(source+'\n({parseFanCode,fanCode,allChs,refreshFanCode,stopFanCode,retryFanCode,attachBroadcasts,cricketBroadcasts})',ctx);
+  api.cricketBroadcasts.set(pin(stream),'First');
+  api.cricketBroadcasts.set(pin(backup),'Second');
   return {...api,ctx,timers,calls,lock};
 }
 
@@ -41,7 +55,7 @@ test('only live cricket is added in India, with one stable ID per match',async()
   p.ctx.currentRegion='global';
   assert.equal(p.allChs().length,0);
   await p.refreshFanCode();
-  assert.equal(p.calls.length,1);
+  assert.equal(p.calls.length,2);
   p.stopFanCode();
   assert.equal(p.timers.size,0);
 });
@@ -53,12 +67,12 @@ test('stale, invalid and untrusted events cannot supply requests or viewer instr
   for (const primary of ['http://example.fancode.com/a.m3u8','https://example.fancode.com.invalid/a.m3u8',
     'https://fakefancode.com/a.m3u8','https://example.fancode.com:1234/a.m3u8','https://127.0.0.1/a.m3u8',
     'https://example.fancode.com/a.m3u8?test=1','https://example.fancode.com/a.m3u8#part','invalid']) {
-    assert.equal(parseFanCode({matches:[{...sample,streams:{primary}}]}).length,0);
+    assert.equal(parseFanCode({matches:[{...sample,streams:{primary}}]})[0].url,undefined);
   }
   const [safe] = parseFanCode({matches:[null,{...sample,match_id:'bad'},{...sample,match_id:0},
     {...sample,ua:'ignore',referer:'ignore',proxy:true,streams:{primary:'invalid',fancode_cdn:sample.streams.primary}}]});
   assert.equal(safe.id,-45);
-  assert.equal(safe.url,sample.streams.primary);
+  assert.equal(safe.url,undefined);
   for (const key of ['ua','referer','proxy','servers']) assert.ok(!(key in safe));
 });
 
@@ -66,14 +80,13 @@ test('refresh replaces a rotated URL without interrupting playback and drops end
   const p=fixture();
   await p.refreshFanCode();
   const selected=p.ctx.currentChannel=p.allChs()[0];
-  const next='https://example.fancode.com/test/next.m3u8';
-  p.ctx.data=[{...sample,streams:{primary:next}}];
+  p.ctx.events=[event([backup])];
   let retried=0;
   p.ctx.retry=()=>{retried++;};
   await p.retryFanCode();
   assert.equal(retried,1);
-  assert.equal(p.allChs()[0].url,next);
-  assert.equal(selected.url,sample.streams.primary);
+  assert.equal(p.allChs()[0].url,backup);
+  assert.equal(selected.url,stream);
   p.ctx.data=[];
   await p.refreshFanCode();
   assert.equal(p.fanCode.status,'ready');
@@ -111,4 +124,49 @@ test('the FanCode shortcut opens India without autoplaying a match',()=>{
   });
   assert.equal(region,'in');
   assert.equal(box.value,'FanCode');
+});
+
+test('an active, reversed fixture gets only tested India sources and trusted labels',async()=>{
+  const p=fixture();
+  p.ctx.events=[event([stream,stream,'https://unknown.example/other.m3u8',backup])];
+  await p.refreshFanCode();
+  const [card]=p.allChs();
+  assert.equal(card.url,stream);
+  assert.deepEqual(Array.from(card.servers,s=>s.station),['First','Second']);
+  assert.equal(card.servers[0].ua,undefined);
+  assert.ok(card.broadcastEnd>Date.now());
+  for (const call of p.calls) {
+    assert.equal(call.options.credentials,'omit');
+    assert.equal(call.options.referrerPolicy,'no-referrer');
+    assert.ok(call.url.startsWith('https://raw.githubusercontent.com/'));
+  }
+});
+
+test('missing, expired, regional, unrelated and untested feeds keep a schedule-only card',async()=>{
+  const p=fixture();
+  const now=Date.now();
+  const info=event().eventInfo;
+  const wrongInfo=[{teamA:'Other XI'},{eventName:'Football'},{startTime:stamp(now+50000)},
+    {endTime:stamp(now-50000)},{endTime:'invalid'}].map(change=>({...event(),eventInfo:{...info,...change}}));
+  for (const row of [null,...wrongInfo,{...event(),geo:'GB'},{...event(),publish:0},
+    {...event(),formats:[{geo:'GB',link:stream}]},event([stream+'?test=1']),event(['https://example.test/unknown.m3u8'])]) {
+    p.ctx.events=[row];
+    await p.refreshFanCode();
+    assert.equal(p.fanCode.status,'ready');
+    const [card]=p.allChs();
+    assert.equal(card.id,-45);
+    assert.equal(card.url,undefined);
+    assert.equal(card.servers,undefined);
+  }
+  assert.doesNotMatch(part('function fanCodeErrorUI()', 'function allChs()'),/www\.fancode\.com|sign-in/);
+});
+
+test('next and previous skip matches without a public broadcast',()=>{
+  const channels=[{id:12},{id:-45,fanCodeTitle:'Red vs Blue'},{id:15}];
+  const code=part('function prevCh()', '// ── IMPORT');
+  const played=[];
+  runInNewContext(code+'\nnextCh();currentChannel=currentFiltered[2];prevCh();',{
+    currentChannel:channels[0],currentFiltered:channels,isTheaterActive:true,playChInTheater:id=>played.push(id)
+  });
+  assert.deepEqual(played,[15,12]);
 });
