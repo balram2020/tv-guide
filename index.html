@@ -100,6 +100,9 @@ h1{font-size:clamp(23px,2vw,32px);font-weight:660;letter-spacing:-.85px;display:
 .card-copy{min-width:0;flex:1}
 .card-name,.card-meta{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .card-name{font-size:14px;font-weight:610;letter-spacing:-.15px}
+.ch-card.fancode .card-logo{background:linear-gradient(130deg,#211e30,#3d2632)}
+.ch-card.fancode .monogram{color:var(--accent);font-style:italic}
+.ch-card.fancode .card-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .card-meta{font-size:12px;color:var(--text2);margin-top:3px}
 .play{color:#d4d7df;border-radius:50%;background:#30333c;width:30px;height:30px;justify-content:center;flex:none}
 .play svg.icon{width:14px;height:14px;fill:currentColor;stroke:none}
@@ -606,6 +609,7 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
         <details class="tool-menu" id="brandBar">
           <summary aria-label="Browse networks" title="Browse networks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M9 18h6"/></svg><span class="network-label">Networks</span><span class="chev"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
           <div class="menu">
+            <button data-brand="fancode" onclick="browseBrand('fancode')">FanCode cricket</button>
             <button data-brand="star" onclick="browseBrand('star')">Star</button>
             <button data-brand="zee" onclick="browseBrand('zee')">Zee</button>
             <button data-brand="sony" onclick="browseBrand('sony')">Sony</button>
@@ -829,11 +833,98 @@ function includeInGuide(ch) {
   if (allowed.length === sources.length && allowed[0] === sources[0]) return ch;
   return {...ch, ...allowed[0], mirrors:[], servers:allowed};
 }
+// FanCode Auto Updated lists temporary events. Only use direct, unsigned
+// HTTPS playlists on the provider's own domains. Never import request headers.
+const fanCode = { matches:[], status:"loading", request:null, timer:null };
+function parseFanCode(feed) {
+  if (!Array.isArray(feed?.matches)) throw new Error("Invalid FanCode schedule");
+  // The public snapshot is stamped in India time. A stopped updater can
+  // leave completed events marked LIVE long after the match.
+  const stamp = /^(\d{1,2}):(\d{2}):(\d{2}) (AM|PM) (\d{2})-(\d{2})-(\d{4})$/.exec(feed["last update time"]);
+  if (stamp) {
+    const [,h,m,s,period,day,month,year] = stamp;
+    const hour = Number(h) % 12 + (period === "PM" ? 12 : 0);
+    const updated = Date.UTC(+year,+month-1,+day,hour,+m-330,+s);
+    if (Date.now() - updated > 6 * 3600000) throw new Error("Stale FanCode schedule");
+  }
+  const matches = new Map();
+  for (const event of feed.matches.slice(0,100)) {
+    if (event?.status !== "LIVE" || typeof event.category !== "string" || !/^cricket$/i.test(event.category) ||
+        !["number","string"].includes(typeof event.match_id) || !/^[1-9]\d{0,9}$/.test(String(event.match_id)) || typeof event.title !== "string") continue;
+    const title = event.title.trim().replace(/\s+/g," ").slice(0,100);
+    if (!title) continue;
+    for (const value of [event.streams?.primary, event.streams?.fancode_cdn]) {
+      if (typeof value !== "string" || value.length > 512) continue;
+      let url;
+      try { url = new URL(value); } catch { continue; }
+      if (url.protocol !== "https:" || url.username || url.password || url.port || url.search || url.hash ||
+          !/\.fancode\.(com|in)$/.test(url.hostname) || !/^\/[a-zA-Z0-9._/-]+\.m3u8$/.test(url.pathname)) continue;
+      // Regular catalog and import IDs are positive. Preserve identity across URL changes.
+      const id = -Number(event.match_id);
+      matches.set(id, {id, name:"FanCode · " + title, fanCodeTitle:title, region:"in",
+        cat:"sports", country:"IN", group:"FanCode Cricket", aliases:["fan code","FanCode Auto Updated"],
+        url:url.href});
+      break;
+    }
+  }
+  return [...matches.values()];
+}
+
+function stopFanCode() {
+  clearTimeout(fanCode.timer);
+  fanCode.request?.abort();
+  fanCode.request = null;
+}
+async function refreshFanCode() {
+  if (currentRegion !== "in" || document.hidden ||
+      document.getElementById("lockOverlay").style.display !== "none" || fanCode.request) return;
+  clearTimeout(fanCode.timer);
+  const request = fanCode.request = new AbortController();
+  const timeout = setTimeout(() => request.abort(), 9000);
+  let matches = [], status = "error";
+  try {
+    const response = await fetch("https://raw.githubusercontent.com/sayanpal514-hue/FANCODE-AUTO-UPDATED-PLAYLIST/main/fancode.json", {
+      credentials:"omit", referrerPolicy:"no-referrer", redirect:"error", cache:"no-store", signal:request.signal
+    });
+    if (!response.ok || Number(response.headers.get("Content-Length")) > 500000) throw new Error("Schedule unavailable");
+    matches = parseFanCode(await response.json());
+    status = "ready";
+  } catch {
+    // Keep a failed update distinct from a successful empty schedule.
+  } finally {
+    clearTimeout(timeout);
+  }
+  if (fanCode.request !== request) return;
+  fanCode.request = null;
+  fanCode.timer = setTimeout(refreshFanCode, 300000);
+  if (fanCode.status === status && JSON.stringify(matches) === JSON.stringify(fanCode.matches)) return;
+  fanCode.matches = matches;
+  fanCode.status = status;
+  renderSidebar();
+  renderGrid(getFiltered());
+}
+
+function fanCodeErrorUI() {
+  return '<div class="device-player" role="status"><strong>FanCode stream unavailable</strong>' +
+    '<p>The match may be on a break, or FanCode may require a sign-in or pass.</p>' +
+    '<div class="device-actions"><button class="pa-btn primary" onclick="retryFanCode()">Refresh and retry</button>' +
+    '<a class="pa-btn" href="https://www.fancode.com/cricket/" rel="noreferrer">Open FanCode</a></div></div>';
+}
+async function retryFanCode() {
+  const selected = currentChannel;
+  if (!selected?.fanCodeTitle) return;
+  if (fanCode.request) return showToast("Refreshing FanCode…");
+  await refreshFanCode();
+  if (currentChannel !== selected) return;
+  if (fanCode.matches.some(ch => ch.id === selected.id)) retry();
+  else showToast(fanCode.status === "error" ? "Could not refresh FanCode" : "Match no longer listed");
+}
+
 function allChs() {
   const region = currentRegion;
   const base = region === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
   const imports = importedChannels.filter(ch => !ch.region || ch.region === region);
-  const channels = [...base, ...imports];
+  const channels = region === "in" ? [...fanCode.matches, ...base, ...imports] : [...base, ...imports];
   if (!streamMarks.size) return channels;
 
   const visible = channels.map(includeInGuide).filter(Boolean);
@@ -920,7 +1011,14 @@ function switchRegion(reg) {
   }
   document.getElementById("brandBar").hidden = reg !== "in";
   selCat("all");
+  if (reg === "in") refreshFanCode();
+  else stopFanCode();
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopFanCode();
+  else refreshFanCode();
+});
 
 function renderSidebar() {
   const base = allChs();
@@ -984,31 +1082,35 @@ function renderGrid(filtered) {
   grid.innerHTML = page.map(ch => {
     const active = currentChannel?.id === ch.id;
     const name = escapeText(ch.name);
-    const initials = escapeText(ch.name.trim().split(/\s+/).slice(0,2).map(part => Array.from(part)[0]).join("").toUpperCase());
+    const initials = ch.fanCodeTitle ? "FC" : escapeText(ch.name.trim().split(/\s+/).slice(0,2).map(part => Array.from(part)[0]).join("").toUpperCase());
     const logo = ch.logo ? `<img src="${escapeText(ch.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
       onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true">` : "";
     const category = cats.find(c => c.id === ch.cat)?.label || ch.group || "General";
     const place = ch.country?.length === 2 ? ch.country : "";
-    const meta = [category,ch.lang || place].filter(Boolean).join(" · ");
+    const meta = ch.fanCodeTitle ? "FanCode · Cricket" : [category,ch.lang || place].filter(Boolean).join(" · ");
     const hint = [ch.name, ch.openSourceName, ch.servers?.length > 1 ? ch.servers.length + " sources" : ""].filter(Boolean).join(" · ");
-    return `<button class="ch-card${active ? ' active' : ''}" onclick="onCardClick(${Number(ch.id)})" title="${escapeText(hint)}" aria-label="Play ${name}">
+    return `<button class="ch-card${ch.fanCodeTitle ? ' fancode' : ''}${active ? ' active' : ''}" onclick="onCardClick(${Number(ch.id)})" title="${escapeText(hint)}" aria-label="Play ${name}">
       <span class="card-logo">${logo}<span class="monogram">${initials}</span>
         <span class="dot${active && currentChannel.playing ? ' live' : ''}" id="dot-${Number(ch.id)}"></span>
       </span>
       <span class="card-info">
-        <span class="card-copy"><span class="card-name">${name}</span><span class="card-meta">${escapeText(meta)}</span></span>
+        <span class="card-copy"><span class="card-name">${ch.fanCodeTitle ? escapeText(ch.fanCodeTitle) : name}</span><span class="card-meta">${escapeText(meta)}</span></span>
         <span class="play">${icon("play")}</span>
       </span>
     </button>`;
   }).join("");
   if (!page.length) {
     const q = document.getElementById("searchBox").value.toLowerCase().trim();
+    const fanSearch = currentRegion === "in" && ["fancode","fan code","fancode cricket","fancode auto updated"].includes(q);
+    const emptyMessage = fanCode.status === "loading" ? "Checking FanCode for live cricket…" :
+      fanCode.status === "error" ? "Could not load FanCode matches" : "No live cricket listed on FanCode right now";
     const other = currentRegion === "in" ? "global" : "in";
     const target = other === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
     const label = other === "in" ? "India" : "Global";
     const cross = q && target.some(ch => matchesChannel(ch,q))
       ? `<button class="action" onclick="switchRegion('${other}')">Search ${label}</button>` : "";
-    grid.innerHTML = `<div class="empty">${icon("search")}<p>No channels found</p>${cross}
+    grid.innerHTML = `<div class="empty">${icon("search")}<p role="status">${fanSearch ? emptyMessage : "No channels found"}</p>${cross}
+      ${fanSearch ? '<button class="action" onclick="refreshFanCode()">Refresh FanCode</button>' : ""}
       <button class="action primary" onclick="clearSearch();selCat('all')">Show all channels</button></div>`;
   }
   renderPager(totalPages, currentPage, "pagerTop");
@@ -1545,7 +1647,8 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     if (!window.Hls?.isSupported()) {
       if (vid.canPlayType("application/vnd.apple.mpegurl")) {
         vid.onerror = () => {
-          if (!usedProxy) { usedProxy = true; loadCurrent(); }
+          if (ch.fanCodeTitle) onFatalUI("FanCode stream unavailable");
+          else if (!usedProxy) { usedProxy = true; loadCurrent(); }
           else if (!trySwitchMirror()) onFatalUI("Playback Error", "Stream unavailable.", rawUrl);
         };
         showNativeQuality(vid, isTheater);
@@ -1561,7 +1664,11 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     const cricket = !!relay && ch.localProxy && CRICKET_IDS.includes(ch.id);
     const backup = alternateRelay(relay);
     displayOptions.fLoader = fragmentLoader(relay, cricket);
-    if (cricket && (compact || /Silk\//i.test(window.navigator?.userAgent))) {
+    if (ch.fanCodeTitle) {
+      displayOptions.manifestLoadingTimeOut = 9000;
+      displayOptions.manifestLoadingMaxRetry = 0;
+    }
+    if ((cricket || ch.fanCodeTitle) && (compact || /Silk\//i.test(window.navigator?.userAgent))) {
       // Start with a full segment in reserve on Silk, even on single-quality feeds.
       displayOptions.startOnSegmentBoundary = true;
       displayOptions.maxBufferLength = Math.max(30, displayOptions.maxBufferLength);
@@ -1666,6 +1773,12 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
       console.warn((isTheater ? "Theater" : "Desktop") + " HLS Error:", d.type, d.details);
       if (!d.fatal) return;
 
+      // Never retry a provider denial through a public relay.
+      if (ch.fanCodeTitle && (d.type === Hls.ErrorTypes.NETWORK_ERROR || d.details === "keyLoadError")) {
+        onFatalUI("FanCode stream unavailable");
+        setDot(ch.id, "error");
+        return;
+      }
       if (d.details === Hls.ErrorDetails.KEY_LOAD_ERROR || d.details === 'keyLoadError') {
         if (!usedProxy) {
           usedProxy = true;
@@ -1749,7 +1862,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
       loadCurrent();
     });
   } else {
-    SPORTZX_PROXY.detect();
+    if (!ch.fanCodeTitle) SPORTZX_PROXY.detect();
     loadCurrent();
   }
 }
@@ -1786,7 +1899,7 @@ function playCh(id, serverIndex = 0) {
     },
     onFatalUI: (title, desc, url, offerLocal) => {
       ov.style.display = "flex";
-      ov.innerHTML = buildHlsErrorUI(id, title, desc, url, offerLocal || ch.localProxy);
+      ov.innerHTML = ch.fanCodeTitle ? fanCodeErrorUI() : buildHlsErrorUI(id, title, desc, url, offerLocal || ch.localProxy);
     }
   });
   renderGrid(currentFiltered);
@@ -1828,6 +1941,13 @@ function playChInTheater(id, serverIndex = 0) {
       requestWake();
     },
     onFatalUI: (title, desc, url, offerLocal) => {
+      if (ch.fanCodeTitle) {
+        showTheaterPrompt("", null);
+        const device = document.getElementById("echoDevice");
+        device.innerHTML = fanCodeErrorUI();
+        device.hidden = false;
+        return;
+      }
       if (ch.localProxy && (isEchoMode || /Silk\//i.test(navigator.userAgent))) {
         showTheaterPrompt("Retry stream", retry);
         showToast(title + " · " + desc);
@@ -1958,7 +2078,8 @@ function showTheaterOverlay() {
 }
 function hideTheaterOverlay() {
   if (document.activeElement?.id === "echoQuality") return;
-  if (isTheaterActive && !document.getElementById("echoVid").paused && document.getElementById("echoPrompt").hidden) {
+  if (isTheaterActive && !document.getElementById("echoVid").paused && document.getElementById("echoPrompt").hidden &&
+      document.getElementById("echoDevice").hidden) {
     document.getElementById("echoControls").classList.add("autohide");
   }
 }
@@ -2392,6 +2513,9 @@ async function verifyAndUnlock() {
 }
 
 function lockApp() {
+  stopFanCode();
+  fanCode.matches = [];
+  fanCode.status = "loading";
   localStorage.removeItem("tv_auth_2fa");
   enteredPin = "";
   updatePinDisplay();
@@ -2440,6 +2564,11 @@ const isAuthed = checkAuthSession();
 function showInitialGuide() {
   // Only resolve catalogue IDs after sign-in. Never accept a stream URL.
   const watch = new URLSearchParams(location.search).get("watch");
+  if (watch === "fancode") {
+    document.getElementById("searchBox").value = "FanCode";
+    switchRegion("in");
+    return;
+  }
   if (watch === "cricket") {
     document.getElementById("searchBox").value = "cricket";
     switchRegion("global");
