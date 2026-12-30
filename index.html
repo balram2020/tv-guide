@@ -100,6 +100,8 @@ h1{font-size:clamp(23px,2vw,32px);font-weight:660;letter-spacing:-.85px;display:
 .card-copy{min-width:0;flex:1}
 .card-name,.card-meta{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .card-name{font-size:14px;font-weight:610;letter-spacing:-.15px}
+.cricket-upcoming{grid-column:1/-1;border-top:1px solid var(--border);padding-top:16px;line-height:1.7;color:var(--text2);font-size:15px}
+.cricket-upcoming strong{color:var(--text);display:block;margin-bottom:4px}
 .ch-card.fancode .card-logo{background:linear-gradient(130deg,#211e30,#3d2632)}
 .ch-card.fancode .monogram{color:var(--accent);font-style:italic}
 .ch-card.fancode .card-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
@@ -835,7 +837,7 @@ function includeInGuide(ch) {
 }
 // FanCode provides the India schedule only. Broadcasts come from a separate
 // public event list, with exact URL pins for the channels tested in the guide.
-const fanCode = { matches:[], status:"loading", request:null, timer:null };
+const fanCode = { matches:[], upcoming:[], status:"loading", request:null, timer:null };
 const cricketBroadcasts = new Map([
   ["0435612f9376a3aa1276715f242aa724dcd28337e11190a34ec034ad87209956","Ten Sports"],
   ["cffdc4230d39c158b9885856ca5ae9790949b111bb3e3d37b65340637efa0f88","PTV Sports"],
@@ -843,7 +845,7 @@ const cricketBroadcasts = new Map([
 ]);
 
 function fixtureKey(title) {
-  const teams = title.toLowerCase().split(/\s+vs?\.?\s+/).map(team => team.trim().replace(/\s+/g," "));
+  const teams = title.toLowerCase().replace(/\s*\((english|hindi)\)$/,"").split(/\s+vs?\.?\s+/).map(team => team.trim().replace(/\s+/g," "));
   return teams.length === 2 && teams.every(Boolean) ? teams.sort().join(" / ") : "";
 }
 
@@ -852,18 +854,40 @@ function broadcastTime(value) {
   return date ? Date.parse(date[1]+"-"+date[2]+"-"+date[3]+"T"+date[4]+"Z") : NaN;
 }
 
+function broadcastCard(title, id) {
+  return {id, name:title, fanCodeTitle:title, region:"in", cat:"sports", country:"IN",
+    group:"Cricket", aliases:["FanCode","Fan Code","FanCode Cricket","FanCode Auto Updated"]};
+}
+
+function fixtureId(key) {
+  // Keep independently listed games stable across schedule refreshes and
+  // distinct from the numeric IDs used by FanCode and the station cards.
+  let id = 0;
+  for (const letter of key) id = (Math.imul(id,31) + letter.charCodeAt(0)) >>> 0;
+  return -20000000000 - id;
+}
+
 async function attachBroadcasts(matches, events, now = Date.now()) {
-  if (!Array.isArray(events) || !globalThis.crypto?.subtle) return;
+  const upcoming = [], stations = new Map();
+  if (!Array.isArray(events)) return upcoming;
   const inIndia = geo => geo === "ALL" || geo === "IN";
+  const stationOrder = [...cricketBroadcasts.values()];
   for (const event of events.slice(0,200)) {
     const info = event?.eventInfo;
     if (info?.eventName !== "Cricket" || String(event.publish) !== "1" || !inIndia(event.geo) ||
-        !(broadcastTime(info.startTime) <= now && now < broadcastTime(info.endTime)) ||
-        typeof info.teamA !== "string" || typeof info.teamB !== "string" || !Array.isArray(event.formats)) continue;
-    const key = fixtureKey(info.teamA + " vs " + info.teamB);
-    const match = key && matches.find(ch => fixtureKey(ch.fanCodeTitle) === key);
-    if (!match) continue;
+        typeof info.teamA !== "string" || typeof info.teamB !== "string") continue;
+    const start = broadcastTime(info.startTime), end = broadcastTime(info.endTime);
+    if (!(start < end) || now >= end) continue;
+    const title = (info.teamA.trim() + " vs " + info.teamB.trim()).slice(0,100);
+    const key = fixtureKey(title);
+    if (!key) continue;
+    const sameTeam = info.teamA.trim().toLowerCase() === info.teamB.trim().toLowerCase();
+    if (start > now && start - now < 86400000) {
+      upcoming.push({title:sameTeam ? String(event.title || info.teamA).slice(0,100) : title, start});
+    }
+
     const servers = [];
+    if (!Array.isArray(event.formats) || !globalThis.crypto?.subtle) continue;
     for (const option of event.formats.slice(0,25)) {
       const url = option?.link;
       if (!inIndia(option?.geo) || typeof url !== "string" || url.length > 512 ||
@@ -871,14 +895,34 @@ async function attachBroadcasts(matches, events, now = Date.now()) {
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(url));
       const pin = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2,"0")).join("");
       const station = cricketBroadcasts.get(pin);
-      if (station && !servers.some(s => s.url === url)) servers.push({url,station});
+      if (station && !servers.some(s => s.url === url)) {
+        const source = {url,station};
+        servers.push(source);
+        stations.set(station,source);
+      }
     }
-    if (servers.length) {
-      match.url = servers[0].url;
-      match.servers = servers;
-      match.broadcastEnd = broadcastTime(info.endTime);
+    // A station may already be broadcasting even if FanCode omits the match.
+    // Only associate a game with the channel inside its scheduled window.
+    if (start > now || sameTeam || !servers.length) continue;
+    let match = matches.find(ch => fixtureKey(ch.fanCodeTitle) === key);
+    if (!match) {
+      match = broadcastCard(title,fixtureId(key));
+      matches.push(match);
     }
+    match.servers = servers;
+    match.url = servers[0].url;
+    match.broadcastEnd = end;
   }
+  matches.sort((a,b) => Number(!!b.url) - Number(!!a.url));
+  // Direct station cards give the viewer a way to watch between games.
+  // A station's current programming can include other sports.
+  for (const [index,name] of stationOrder.entries()) {
+    const source = stations.get(name);
+    if (!source) continue;
+    matches.push({...broadcastCard(name,-30000000000-index),stationCard:true,
+      url:source.url,servers:[source],broadcastEnd:Number.MAX_SAFE_INTEGER});
+  }
+  return upcoming.sort((a,b) => a.start-b.start).slice(0,3);
 }
 
 function parseFanCode(feed) {
@@ -909,6 +953,7 @@ function stopFanCode() {
   clearTimeout(fanCode.timer);
   fanCode.request?.abort();
   fanCode.request = null;
+  fanCode.openFixture = null;
 }
 async function refreshFanCode() {
   if (currentRegion !== "in" || document.hidden ||
@@ -916,7 +961,7 @@ async function refreshFanCode() {
   clearTimeout(fanCode.timer);
   const request = fanCode.request = new AbortController();
   const timeout = setTimeout(() => request.abort(), 9000);
-  let matches = [], status = "error";
+  let matches = [], upcoming = [], status = "error";
   try {
     async function readSchedule(url) {
       const response = await fetch(url, {
@@ -926,12 +971,13 @@ async function refreshFanCode() {
       return response.json();
     }
     const [schedule, events] = await Promise.all([
-      readSchedule("https://raw.githubusercontent.com/sayanpal514-hue/FANCODE-AUTO-UPDATED-PLAYLIST/main/fancode.json"),
-      readSchedule("https://raw.githubusercontent.com/darkbyteprojects/iptv_png/main/provider_3/live_events.json").catch(() => [])
+      readSchedule("https://raw.githubusercontent.com/sayanpal514-hue/FANCODE-AUTO-UPDATED-PLAYLIST/main/fancode.json")
+        .then(parseFanCode).catch(() => null),
+      readSchedule("https://raw.githubusercontent.com/darkbyteprojects/iptv_png/main/provider_3/live_events.json").catch(() => null)
     ]);
-    matches = parseFanCode(schedule);
-    await attachBroadcasts(matches, events);
-    status = "ready";
+    matches = schedule || [];
+    upcoming = await attachBroadcasts(matches, events);
+    if (schedule || Array.isArray(events)) status = "ready";
   } catch {
     // Keep a failed update distinct from a successful empty schedule.
   } finally {
@@ -940,11 +986,20 @@ async function refreshFanCode() {
   if (fanCode.request !== request) return;
   fanCode.request = null;
   fanCode.timer = setTimeout(refreshFanCode, 300000);
-  if (fanCode.status === status && JSON.stringify(matches) === JSON.stringify(fanCode.matches)) return;
+  const requested = fanCode.openFixture;
+  fanCode.openFixture = null;
+  if (fanCode.status === status && JSON.stringify(matches) === JSON.stringify(fanCode.matches) &&
+      JSON.stringify(upcoming) === JSON.stringify(fanCode.upcoming)) return;
   fanCode.matches = matches;
+  fanCode.upcoming = upcoming;
   fanCode.status = status;
   renderSidebar();
   renderGrid(getFiltered());
+  if (requested && !currentChannel) {
+    const match = currentFiltered.find(ch => ch.url && ch.fanCodeTitle && fixtureKey(ch.fanCodeTitle) === requested);
+    if (match) onCardClick(match.id);
+    else showToast("Australia vs New Zealand is not listed as live");
+  }
 }
 
 function fanCodeErrorUI() {
@@ -1126,13 +1181,13 @@ function renderGrid(filtered) {
   grid.innerHTML = page.map(ch => {
     const active = currentChannel?.id === ch.id;
     const name = escapeText(ch.name);
-    const initials = ch.fanCodeTitle ? "FC" : escapeText(ch.name.trim().split(/\s+/).slice(0,2).map(part => Array.from(part)[0]).join("").toUpperCase());
+    const initials = ch.fanCodeTitle && !ch.stationCard ? "VS" : escapeText(ch.name.trim().split(/\s+/).slice(0,2).map(part => Array.from(part)[0]).join("").toUpperCase());
     const logo = ch.logo ? `<img src="${escapeText(ch.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
       onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true">` : "";
     const category = cats.find(c => c.id === ch.cat)?.label || ch.group || "General";
     const place = ch.country?.length === 2 ? ch.country : "";
     const unavailable = ch.fanCodeTitle && !ch.url;
-    const meta = ch.fanCodeTitle ? (unavailable ? "No public stream yet" : "Cricket · " + ch.servers[0].station)
+    const meta = ch.stationCard ? "Sports channel" : ch.fanCodeTitle ? (unavailable ? "No public stream yet" : "Cricket · " + ch.servers[0].station)
       : [category,ch.lang || place].filter(Boolean).join(" · ");
     const hint = [ch.name, ch.openSourceName, ch.servers?.length > 1 ? ch.servers.length + " sources" : ""].filter(Boolean).join(" · ");
     return `<button class="ch-card${ch.fanCodeTitle ? ' fancode' : ''}${active ? ' active' : ''}" onclick="onCardClick(${Number(ch.id)})" title="${escapeText(hint)}" aria-label="${unavailable ? 'Check for a stream for' : 'Play'} ${name}">
@@ -1145,9 +1200,9 @@ function renderGrid(filtered) {
       </span>
     </button>`;
   }).join("");
+  const q = document.getElementById("searchBox").value.toLowerCase().trim();
+  const fanSearch = currentRegion === "in" && ["fancode","fan code","fancode cricket","fancode auto updated"].includes(q);
   if (!page.length) {
-    const q = document.getElementById("searchBox").value.toLowerCase().trim();
-    const fanSearch = currentRegion === "in" && ["fancode","fan code","fancode cricket","fancode auto updated"].includes(q);
     const emptyMessage = fanCode.status === "loading" ? "Checking FanCode for live cricket…" :
       fanCode.status === "error" ? "Could not load FanCode matches" : "No live cricket listed on FanCode right now";
     const other = currentRegion === "in" ? "global" : "in";
@@ -1158,6 +1213,18 @@ function renderGrid(filtered) {
     grid.innerHTML = `<div class="empty">${icon("search")}<p role="status">${fanSearch ? emptyMessage : "No channels found"}</p>${cross}
       ${fanSearch ? '<button class="action" onclick="refreshFanCode()">Refresh FanCode</button>' : ""}
       <button class="action primary" onclick="clearSearch();selCat('all')">Show all channels</button></div>`;
+  }
+  if (fanSearch && fanCode.upcoming.length && currentPage === 1) {
+    const schedule = document.createElement("section");
+    schedule.className = "cricket-upcoming";
+    schedule.innerHTML = "<strong>Next 24 hours · India time</strong>";
+    const format = new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",hour:"numeric",minute:"2-digit"});
+    for (const event of fanCode.upcoming) {
+      const row = document.createElement("div");
+      row.textContent = format.format(event.start) + " · " + event.title;
+      schedule.appendChild(row);
+    }
+    grid.appendChild(schedule);
   }
   renderPager(totalPages, currentPage, "pagerTop");
   renderPager(totalPages, currentPage, "pagerBot");
@@ -2573,6 +2640,7 @@ async function verifyAndUnlock() {
 function lockApp() {
   stopFanCode();
   fanCode.matches = [];
+  fanCode.upcoming = [];
   fanCode.status = "loading";
   localStorage.removeItem("tv_auth_2fa");
   enteredPin = "";
@@ -2622,8 +2690,9 @@ const isAuthed = checkAuthSession();
 function showInitialGuide() {
   // Only resolve catalogue IDs after sign-in. Never accept a stream URL.
   const watch = new URLSearchParams(location.search).get("watch");
-  if (watch === "fancode") {
+  if (watch === "fancode" || watch === "aus-nz") {
     document.getElementById("searchBox").value = "FanCode";
+    if (watch === "aus-nz") fanCode.openFixture = fixtureKey("Australia vs New Zealand");
     switchRegion("in");
     return;
   }

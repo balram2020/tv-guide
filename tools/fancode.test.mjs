@@ -46,7 +46,7 @@ test('only live cricket is added in India, with one stable ID per match',async()
   p.ctx.data=[sample,{...sample,status:'PAUSED'},{...sample,match_id:46,status:'UPCOMING'},
     {...sample,match_id:47,category:'Football'},{...sample,title:'Red XI vs Blue XI (English)'}];
   await p.refreshFanCode();
-  assert.deepEqual(Array.from(p.allChs(),c=>c.id),[-45,45]);
+  assert.deepEqual(Array.from(p.allChs().filter(ch=>!ch.stationCard),c=>c.id),[-45,45]);
   assert.equal(p.allChs()[0].cat,'sports');
   assert.equal(p.allChs()[0].name,'FanCode · Red XI vs Blue XI (English)');
   assert.equal(p.calls[0].options.credentials,'omit');
@@ -88,6 +88,7 @@ test('refresh replaces a rotated URL without interrupting playback and drops end
   assert.equal(p.allChs()[0].url,backup);
   assert.equal(selected.url,stream);
   p.ctx.data=[];
+  p.ctx.events=[];
   await p.refreshFanCode();
   assert.equal(p.fanCode.status,'ready');
   assert.equal(p.fanCode.matches.length,0);
@@ -153,8 +154,8 @@ test('missing, expired, regional, unrelated and untested feeds keep a schedule-o
     p.ctx.events=[row];
     await p.refreshFanCode();
     assert.equal(p.fanCode.status,'ready');
-    const [card]=p.allChs();
-    assert.equal(card.id,-45);
+    const card=p.allChs().find(c=>c.id===-45);
+    assert.ok(card);
     assert.equal(card.url,undefined);
     assert.equal(card.servers,undefined);
   }
@@ -169,4 +170,55 @@ test('next and previous skip matches without a public broadcast',()=>{
     currentChannel:channels[0],currentFiltered:channels,isTheaterActive:true,playChInTheater:id=>played.push(id)
   });
   assert.deepEqual(played,[15,12]);
+});
+
+test('a public game stays playable through a football-only, empty or unavailable FanCode feed',async()=>{
+  const p=fixture();
+  const normal=p.ctx.fetch;
+  p.ctx.events=[event([stream,backup])];
+  p.ctx.data=[{...sample,category:'Football'}];
+  await p.refreshFanCode();
+  const [game,first,second]=p.fanCode.matches;
+  assert.equal(game.name,'Blue XI vs Red XI');
+  assert.equal(game.servers.length,2);
+  assert.deepEqual([first.name,second.name],['First','Second']);
+  assert.ok(first.stationCard && second.stationCard);
+  p.ctx.data=[];
+  await p.refreshFanCode();
+  assert.equal(p.fanCode.matches[0].id,game.id);
+  p.ctx.fetch=async (url,opts)=>url.endsWith('fancode.json') ? {ok:false} : normal(url,opts);
+  await p.refreshFanCode();
+  assert.equal(p.fanCode.status,'ready');
+  assert.equal(p.fanCode.matches[0].url,stream);
+});
+
+test('upcoming games have India schedule entries, with separate playable stations',async()=>{
+  const p=fixture();
+  const row=event();
+  row.eventInfo.startTime=stamp(Date.now()+3600000);
+  row.eventInfo.endTime=stamp(Date.now()+7200000);
+  p.ctx.events=[row,row];
+  p.ctx.data=[];
+  await p.refreshFanCode();
+  assert.equal(p.fanCode.matches.length,1);
+  assert.equal(p.fanCode.matches[0].stationCard,true);
+  assert.equal(p.fanCode.upcoming[0].title,'Blue XI vs Red XI');
+  assert.ok(p.fanCode.upcoming[0].start>Date.now());
+});
+
+test('the AUS vs NZ shortcut opens only the matching playable game',async()=>{
+  const p=fixture();
+  p.ctx.data=[];
+  const game=event();
+  game.eventInfo.teamA='New Zealand';
+  game.eventInfo.teamB='Australia';
+  p.ctx.events=[event(),game];
+  p.ctx.currentFiltered=[];
+  const selected=[];
+  p.ctx.renderGrid=()=>{p.ctx.currentFiltered=p.allChs();};
+  p.ctx.onCardClick=id=>selected.push(p.ctx.currentFiltered.find(c=>c.id===id).name);
+  p.fanCode.openFixture='australia / new zealand';
+  await p.refreshFanCode();
+  assert.deepEqual(selected,['New Zealand vs Australia']);
+  assert.equal(p.fanCode.openFixture,null);
 });
