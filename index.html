@@ -1023,7 +1023,7 @@ function allChs() {
   const region = currentRegion;
   const base = region === "in" ? INDIA_CHANNELS : GLOBAL_CHANNELS;
   const imports = importedChannels.filter(ch => !ch.region || ch.region === region);
-  const channels = region === "in" ? [...fanCode.matches, ...base, ...imports] : [...base, ...imports];
+  const channels = region === "in" ? [...fanCode.matches, ...base, ...indiaSportsExtras, ...imports] : [...base, ...imports];
   if (!streamMarks.size) return channels;
 
   const visible = channels.map(includeInGuide).filter(Boolean);
@@ -1056,6 +1056,18 @@ function allChs() {
   });
   return visible;
 }
+
+// Reuse the global station IDs and playback settings in India's sports list.
+const indiaSportsExtras = GLOBAL_CHANNELS
+  .filter(ch => ch.cat === "sports" && /^(willow\b|sky sports cricket$)/i.test(ch.name))
+  .map(ch => {
+    const name = ch.name.replace("Austrailia", "Australia");
+    const aliases = [...(ch.aliases || []), name.replace(/\s/g, "")];
+    if (/^sky /i.test(name)) aliases.push("sky cricket", "skycricket");
+    if (/^willow cricket 2$/i.test(name)) aliases.push("willow 2", "willow2");
+    return {...ch, name, aliases, region:"in", indiaSportsExtra:true};
+  })
+  .sort((a,b) => Number(!!b.localProxy) - Number(!!a.localProxy) || a.name.localeCompare(b.name));
 
 function getRegionCats() {
   return currentRegion === "in" ? INDIA_CATS : GLOBAL_CATS;
@@ -1145,8 +1157,12 @@ function matchesChannel(ch, q) {
 }
 function getFiltered() {
   const q = document.getElementById("searchBox").value.toLowerCase().trim();
-  return allChs().filter(ch => matchesChannel(ch,q) &&
+  const rows = allChs().filter(ch => matchesChannel(ch,q) &&
     (currentCat === "all" || ch.cat === currentCat || (currentCat === "imported" && ch.imported)));
+  if (currentRegion === "in" && currentCat === "sports") {
+    rows.sort((a,b) => Number(!!b.indiaSportsExtra) - Number(!!a.indiaSportsExtra));
+  }
+  return rows;
 }
 function setLayout(value) {
   const list = value === "list";
@@ -2690,6 +2706,12 @@ const isAuthed = checkAuthSession();
 function showInitialGuide() {
   // Only resolve catalogue IDs after sign-in. Never accept a stream URL.
   const watch = new URLSearchParams(location.search).get("watch");
+  if (watch === "india-sports") {
+    document.getElementById("searchBox").value = "";
+    switchRegion("in");
+    selCat("sports");
+    return;
+  }
   if (watch === "fancode" || watch === "aus-nz") {
     document.getElementById("searchBox").value = "FanCode";
     if (watch === "aus-nz") fanCode.openFixture = fixtureKey("Australia vs New Zealand");

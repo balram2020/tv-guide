@@ -346,3 +346,55 @@ test('the Echo cricket link opens the three matching channels without launching 
   assert.equal(box.value, 'cricket');
   assert.ok([301236,301237,300983].every(id => global.find(c => c.id === id).name.toLowerCase().includes(box.value)));
 });
+
+test('India Sports puts every Willow station and Sky Cricket first without moving the originals', () => {
+  const box = {value:''};
+  const ctx = {
+    INDIA_CHANNELS:india, GLOBAL_CHANNELS:global, currentRegion:'in', currentCat:'sports',
+    importedChannels:[], streamMarks:new Map(), document:{getElementById:()=>box}
+  };
+  const source = html.slice(html.indexOf('function sourcesOf('),html.indexOf('function getRegionCats(')) +
+    html.slice(html.indexOf('function matchesChannel('),html.indexOf('function setLayout('));
+  const filter = runInNewContext(source+'\ngetFiltered',ctx);
+  const shared = global.filter(c => /willow|sky sports cricket/i.test(c.name));
+  const expected = Array.from(shared,c=>c.id).sort();
+  assert.equal(expected.length,7);
+  const sports = filter();
+  assert.deepEqual(Array.from(sports.slice(0,7),c=>c.id).sort(),expected);
+  for (const original of shared) {
+    const copies = sports.filter(c=>c.id===original.id);
+    assert.equal(copies.length,1);
+    assert.equal(copies[0].region,'in');
+    assert.equal(copies[0].cat,'sports');
+    assert.ok(copies[0].url===original.url && copies[0].servers===original.servers);
+    assert.equal(copies[0].localProxy,original.localProxy);
+    assert.equal(copies[0].audioCodecFallback,original.audioCodecFallback);
+  }
+  for (const [search,ids] of [['skycricket',[300983]],['sky cricket',[300983]],
+    ['willow2',[301237]],['willowcricket',[301236,301237]],['willow sports (australia)',[301238]]]) {
+    box.value=search;
+    assert.deepEqual(Array.from(filter(),c=>c.id).sort(),ids);
+  }
+  box.value='willow';
+  assert.equal(filter().length,6);
+  ctx.currentCat='all';
+  assert.equal(filter().length,6);
+  ctx.currentCat='news';
+  assert.equal(filter().length,0);
+  ctx.currentRegion='global';
+  ctx.currentCat='sports';
+  assert.equal(filter().length,6);
+  for (const original of shared) assert.equal(original.region,'global');
+  assert.ok(filter().every(c=>!c.indiaSportsExtra));
+});
+
+test('the India Sports link clears previous searches and opens Sports without autoplay',()=>{
+  const startup=html.slice(html.indexOf('function showInitialGuide('),html.indexOf('if (isAuthed)'));
+  const box={value:'FanCode'}, calls=[];
+  runInNewContext(startup+'\nshowInitialGuide()',{
+    location:{search:'?echo=1&watch=india-sports'},URLSearchParams,
+    document:{getElementById:()=>box}, switchRegion:r=>calls.push(r),selCat:c=>calls.push(c)
+  });
+  assert.deepEqual(calls,['in','sports']);
+  assert.equal(box.value,'');
+});
