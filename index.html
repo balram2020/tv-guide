@@ -1492,6 +1492,7 @@ function syncServer(ch, index, isTheater) {
 
 // A quality preference is a ceiling. Hls.js can still choose a lower rendition.
 const qualityKey = "tv-guide.playback-quality";
+const DISCOVERY_IDS = [700169, 700170, 700171, 700172, 700173, 700174, 700175];
 let sessionQuality;
 function qualityPreference() {
   if (sessionQuality) return sessionQuality;
@@ -1641,7 +1642,7 @@ function alternateRelay(base) {
 // A relay can close a segment early with status 200. Don't give Hls.js
 // partial MPEG-TS packets. Retry once, using the other relay only when
 // eligible, and keep the working route for subsequent fragments.
-function fragmentLoader(base, cricket = false) {
+function fragmentLoader(base, retryOnBackup = false, progressInterval = 5000) {
   let preferred = base || "";
   return class GuideFragmentLoader {
     constructor(config) {
@@ -1676,7 +1677,7 @@ function fragmentLoader(base, cricket = false) {
           if (context.frag) context.frag.stats = this.inner.stats;
           request(alternateRelay(route) || "", false);
         };
-        const canReroute = cricket && routed && retry;
+        const canReroute = retryOnBackup && routed && retry;
         if (canReroute) {
           // A dropped socket can sit idle until the 20 s HLS timeout. Check
           // byte progress so a slow but active download gets time to finish.
@@ -1685,9 +1686,9 @@ function fragmentLoader(base, cricket = false) {
             const loaded = this.inner.stats.loaded;
             if (loaded <= lastLoaded) return retrySegment();
             lastLoaded = loaded;
-            this.idleTimer = setTimeout(checkProgress, 5000);
+            this.idleTimer = setTimeout(checkProgress, progressInterval);
           };
-          this.idleTimer = setTimeout(checkProgress, 5000);
+          this.idleTimer = setTimeout(checkProgress, progressInterval);
         }
         this.inner.load({...context, url:route + path}, config, {
           ...callbacks,
@@ -1708,7 +1709,7 @@ function fragmentLoader(base, cricket = false) {
           onSuccess:(response, stats, ctx, xhr) => {
             this.clearIdle();
             const data = new Uint8Array(response.data);
-            const expected = cricket && routed && xhr?.status === 200 &&
+            const expected = retryOnBackup && routed && xhr?.status === 200 &&
               Number(xhr.getResponseHeader?.("Content-Length"));
             if (!data.length || (expected > 0 && data.length !== expected) ||
                 (data[0] === 0x47 && data.length % 188)) {
@@ -1804,8 +1805,20 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     const catalog = isCatalogSource(ch, source);
     const relay = catalog ? activeRelay(playUrl, rawUrl) : null;
     const cricket = !!relay && ch.localProxy && CRICKET_IDS.includes(ch.id);
+    const discovery = catalog && DISCOVERY_IDS.includes(ch.id);
+    const retryOnBackup = !!relay && (cricket || discovery);
     const backup = alternateRelay(relay);
-    displayOptions.fLoader = fragmentLoader(relay, cricket);
+    // An idle transfer may take two checks to detect. For Discovery, keep
+    // those checks within one target segment so the backup can catch up.
+    displayOptions.fLoader = fragmentLoader(relay, retryOnBackup, discovery ? 3000 : undefined);
+    if (discovery) {
+      // Only four segments are listed. The oldest can expire before its
+      // matching audio arrives. Leave room for one playlist refresh even
+      // with Extra buffer, and play the chosen segment from its beginning.
+      displayOptions.liveSyncDurationCount = qualityPreference() === "buffer" ? 2 : 1.5;
+      displayOptions.liveSyncOnStallIncrease = 0;
+      displayOptions.startOnSegmentBoundary = true;
+    }
     if (ch.fanCodeTitle) {
       displayOptions.manifestLoadingTimeOut = 9000;
       displayOptions.manifestLoadingMaxRetry = 0;
@@ -1838,7 +1851,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     // Allow one relay change per outage, then try remaining configured
     // sources. With neither available, retry the same route once.
     let stallTimer, stableTimer;
-    const canRecover = cricket || !triedBackup || candidateIdx + 1 < order.length;
+    const canRecover = retryOnBackup || !triedBackup || candidateIdx + 1 < order.length;
     function recoverStream() {
       if (inst !== (isTheater ? echoHls : hls) || vid.dataset.streamRequestId !== requestId) return;
       if ((!backup || triedBackup) && trySwitchMirror("Trying another stream…")) return;
@@ -1862,12 +1875,12 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
           if (!vid.paused && vid.readyState < 3) recoverStream();
         }, 12000);
       });
-      // Re-arm recovery after a minute of uninterrupted cricket playback.
+      // Re-arm recovery after a minute of uninterrupted playback.
       // A broken backup must not bounce back and forth between relays.
       const clearStable = () => clearTimeout(stableTimer);
       const playing = () => {
         clearStall();
-        if (!cricket) return;
+        if (!retryOnBackup) return;
         clearStable();
         stableTimer = setTimeout(() => {
           triedBackup = false;
@@ -1875,7 +1888,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         }, 60000);
       };
       vid.addEventListener("playing", playing);
-      if (cricket) {
+      if (retryOnBackup) {
         vid.addEventListener("waiting", clearStable);
         vid.addEventListener("pause", clearStable);
       }
@@ -1883,7 +1896,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         clearStall();
         clearStable();
         vid.removeEventListener("playing", playing);
-        if (cricket) {
+        if (retryOnBackup) {
           vid.removeEventListener("waiting", clearStable);
           vid.removeEventListener("pause", clearStable);
         }
@@ -1900,13 +1913,13 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         const position = vid.currentTime;
         stallTimer = setTimeout(() => {
           if (!vid.paused && !vid.seeking && vid.currentTime <= position + 0.25) recoverStream();
-        }, cricket ? 12000 : 6000);
+        }, retryOnBackup ? 12000 : 6000);
       }
       if (backup && !triedBackup && d.type === Hls.ErrorTypes.NETWORK_ERROR && /^(manifest|level|frag)Load(Error|TimeOut)$/.test(d.details)) {
         const status = d.response?.code || d.networkDetails?.status || 0;
         // A nonfatal fragment or playlist error is already being retried.
         // Keep the buffer and let the stall watchdog handle a real freeze.
-        const retrying = cricket && !d.details.startsWith("manifest");
+        const retrying = retryOnBackup && !d.details.startsWith("manifest");
         if ((!status || status >= 500) && (d.fatal || (!retrying && vid.readyState < 3))) {
           recoverStream();
           return;

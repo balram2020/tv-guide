@@ -9,7 +9,7 @@ const first = 'https://tv-guide-2rm.pages.dev/proxy/';
 const second = 'https://tvguide-live.pages.dev/proxy/';
 
 function player(heights, base = first, {mode="echo", region="global", direct=false,
-    imported=false, override=false, mirrors=false, preference=null}={}) {
+    imported=false, override=false, mirrors=false, preference=null, id}={}) {
   const isTheater = mode !== 'desktop' && mode !== 'silk';
   const events = new Map(), timers = new Map(), instances = [], errors = [];
   const vid = {
@@ -20,7 +20,7 @@ function player(heights, base = first, {mode="echo", region="global", direct=fal
   const control = {}, status = {};
   const elements = isTheater ? {echoQuality:select, echoQualityControl:control, echoResolution:status} :
     {pQuality:select, pQualityControl:control, pResolution:status};
-  const catalog = {id:region==='in'?42:301236, localProxy:region!=='in' && !direct, url:'https://example.test/live.m3u8'};
+  const catalog = {id:id ?? (region==='in'?42:301236), localProxy:region!=='in' && !direct, url:'https://example.test/live.m3u8'};
   if (mirrors) catalog.servers = [catalog.url,'https://example.test/alternate.m3u8'].map(url=>({url}));
   const ch = {...catalog,imported};
   if (override) ch.url = 'https://example.test/private.m3u8';
@@ -68,7 +68,7 @@ function player(heights, base = first, {mode="echo", region="global", direct=fal
     },
     choose(value) {select.value=value;select.onchange();},
     advance(ms) {
-      for(const [id,t] of timers) if(t.ms===ms) {timers.delete(id);t.fn();}
+      for(const [id,t] of [...timers]) if(t.ms===ms && timers.has(id)) {timers.delete(id);t.fn();}
     }
   };
 }
@@ -104,6 +104,63 @@ test('a single feed reports its decoded resolution and offers a longer buffer wi
   assert.ok(p.options().liveSyncDurationCount>before.liveSyncDurationCount);
   assert.ok(p.options().maxBufferLength>before.maxBufferLength);
   assert.equal(p.retries,1);
+});
+
+test('Discovery starts inside its four-segment window and keeps a stalled relay from discarding the buffer', async () => {
+  for (const id of [700169, 700170, 700171, 700172, 700173, 700174, 700175]) {
+    for (const [mode, preference] of [['desktop', 'auto'], ['echo', 'buffer']]) {
+      const p = player([576], first, {region:'in', id, mode, preference});
+      const inst = await p.start();
+      const {liveSyncDurationCount, liveSyncOnStallIncrease, startOnSegmentBoundary} = inst.config;
+      assert.equal(liveSyncDurationCount, preference === 'buffer' ? 2 : 1.5);
+      assert.equal(liveSyncOnStallIncrease, 0);
+      assert.equal(startOnSegmentBoundary, true);
+      p.events.get('playing')();
+      inst.emit('error', {type:'networkError', details:'fragLoadError', response:{code:404}, fatal:false});
+      inst.emit('error', {type:'networkError', details:'fragLoadError', response:{code:503}, fatal:false});
+      inst.emit('error', {details:'bufferStalledError'});
+      p.advance(6000);
+      assert.equal(p.instances.length, 1);
+      p.events.get('playing')();
+      p.advance(12000);
+      assert.equal(p.instances.length, 1);
+      inst.destroy();
+      assert.equal(p.timers.size, 0);
+    }
+  }
+});
+
+test('Discovery retries a partially stalled segment within one target duration', async () => {
+  const p = player([576], first, {region:'in', id:700172});
+  const inst = await p.start();
+  const paths = [];
+  inst.constructor.DefaultConfig = {loader:class {
+    stats = {loaded:0};
+    load(context) {paths.push(context.url.split('?')[0]);}
+    destroy() {}
+  }};
+  const loader = new inst.config.fLoader({});
+  const url = first + '?url=' + encodeURIComponent('https://example.org/segment.ts');
+  loader.load({url}, {}, {});
+  loader.stats.loaded = 188;
+  p.advance(3000);
+  assert.deepEqual(paths, [first]);
+  p.advance(3000);
+  p.advance(3000);
+  assert.deepEqual(paths, [first, second]);
+  loader.destroy();
+  inst.destroy();
+  assert.equal(p.timers.size, 0);
+});
+
+test('Discovery settings stay off unrelated, imported and overridden sources', async () => {
+  for (const options of [{id:700168}, {id:700172, imported:true}, {id:700171, override:true}]) {
+    const p = player([576], first, {region:'in', ...options});
+    const inst = await p.start();
+    assert.equal(inst.config.liveSyncDurationCount, 3);
+    assert.equal(inst.config.startOnSegmentBoundary, undefined);
+    inst.destroy();
+  }
 });
 
 test('Echo cricket starts on a segment boundary and keeps playing through short stalls',async()=>{
