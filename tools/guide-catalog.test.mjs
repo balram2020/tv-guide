@@ -96,6 +96,27 @@ test('India sports uses one searchable Sony 3 card and remote-playable Khel', ()
   assert.ok(matchesChannel(khel, 'star sports khel hindi'));
 });
 
+test('India movie and pay channels keep their verified routes and categories', () => {
+  const additions = {
+    movies: ['Zee Biskope', 'Asianet Cinema', 'Gravitas Movies', 'FilmRise Westerns', 'Dark Matter TV', 'Wu Tang Collection'],
+    documentary: ['Animal Planet India', 'Discovery Channel India', 'Discovery Science India', 'Discovery Turbo India', 'Investigation Discovery HD India'],
+    kids: ['Discovery Kids India'],
+    lifestyle: ['TLC India']
+  };
+  for (const [category, names] of Object.entries(additions)) {
+    for (const name of names) {
+      const channel = india.find(c => c.name === name);
+      assert.ok(channel, name);
+      assert.equal(channel.cat, category, name);
+      const url = new URL(channel.url);
+      assert.ok(url.pathname.endsWith('.m3u8'), name);
+      assert.equal(!!channel.proxy, url.protocol === 'http:', name);
+      assert.ok(!url.username && !url.password && !url.hash, name);
+      assert.deepEqual([...url.searchParams.keys()], name === 'Wu Tang Collection' ? ['ads.xumo_channelId'] : [], name);
+    }
+  }
+});
+
 test('the local playback route requires a guide health response and stays channel-specific', async () => {
   const script = load('sportzx_proxy.js');
   const calls = [];

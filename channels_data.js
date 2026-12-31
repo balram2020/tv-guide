@@ -10499,6 +10499,196 @@ const INDIA_CHANNELS = [
     "emoji": "🎥",
     "region": "in",
     "proxy": true
+  },
+  {
+    "id": 700163,
+    "name": "Zee Biskope",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_BISKOPE/images/LOGO_HD/LOGO_HD_image.png",
+    "cat": "movies",
+    "lang": "Bhojpuri",
+    "group": "Movies",
+    "url": "http://103.175.73.12:8080/live/347/master.m3u8",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true,
+    "aliases": [
+      "Zee Biscope"
+    ]
+  },
+  {
+    "id": 700164,
+    "name": "Asianet Cinema",
+    "logo": "https://mena-img-cdn-lb.aws.playco.com/ev-livechannels-avod/AVODASIANETCINEMAY2025MML/AVODASIANETCINEMAY2025MML-title-logo-en.png",
+    "cat": "movies",
+    "lang": "Malayalam",
+    "group": "Movies",
+    "url": "https://p-tr1.planetcast.in/asianet/master.m3u8",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "openSourceName": "Nexonic"
+  },
+  {
+    "id": 700165,
+    "name": "Gravitas Movies",
+    "logo": "https://i.imgur.com/H2hD4vT.png",
+    "cat": "movies",
+    "lang": "English",
+    "group": "Movies",
+    "url": "https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "openSourceName": "Gnaidu"
+  },
+  {
+    "id": 700166,
+    "name": "FilmRise Westerns",
+    "logo": "https://i.imgur.com/8j2npVc.png",
+    "cat": "movies",
+    "lang": "English",
+    "group": "Movies",
+    "url": "https://dz05z8iljgvbe.cloudfront.net/master.m3u8",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "openSourceName": "Gnaidu",
+    "aliases": [
+      "FilmRise Western"
+    ]
+  },
+  {
+    "id": 700167,
+    "name": "Dark Matter TV",
+    "logo": "https://i.imgur.com/9K8T3ND.png",
+    "cat": "movies",
+    "lang": "English",
+    "group": "Movies",
+    "url": "https://tricoast-tv-dark-matter-01-us.ono.wurl.tv/playlist.m3u8",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "openSourceName": "Gnaidu"
+  },
+  {
+    "id": 700168,
+    "name": "Wu Tang Collection",
+    "logo": "https://i.imgur.com/sz55sBl.png",
+    "cat": "movies",
+    "lang": "English",
+    "group": "Movies",
+    "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991745/hls/master.m3u8?ads.xumo_channelId=99991745",
+    "ua": "",
+    "emoji": "🎥",
+    "region": "in",
+    "openSourceName": "Gnaidu",
+    "aliases": [
+      "Wu-Tang Collection"
+    ]
+  },
+  {
+    "id": 700169,
+    "name": "Animal Planet India",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ANIMAL_PLANET/images/LOGO_HD/image.png",
+    "cat": "documentary",
+    "lang": "English",
+    "group": "Documentary",
+    "url": "http://45.251.32.131:8096/ANIMAL_PLANET/index.m3u8",
+    "ua": "",
+    "emoji": "🎞️",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true
+  },
+  {
+    "id": 700170,
+    "name": "Discovery Channel India",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",
+    "cat": "documentary",
+    "lang": "Hindi",
+    "group": "Documentary",
+    "url": "http://45.251.32.131:8096/DISCOVERY_CHANNEL/index.m3u8",
+    "ua": "",
+    "emoji": "🎞️",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true
+  },
+  {
+    "id": 700171,
+    "name": "Discovery Kids India",
+    "logo": "https://i.imgur.com/0iNQvoL.png",
+    "cat": "kids",
+    "lang": "Hindi",
+    "group": "Kids",
+    "url": "http://45.251.32.131:8096/DISCOVERY_KIDS/index.m3u8",
+    "ua": "",
+    "emoji": "🧸",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true
+  },
+  {
+    "id": 700172,
+    "name": "Discovery Science India",
+    "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/Discovery%20Science.png",
+    "cat": "documentary",
+    "lang": "English",
+    "group": "Documentary",
+    "url": "http://45.251.32.131:8096/DISCOVERY_SCIENCE/index.m3u8",
+    "ua": "",
+    "emoji": "🎞️",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true
+  },
+  {
+    "id": 700173,
+    "name": "Discovery Turbo India",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DISCOVERY_TURBO/images/LOGO_HD/image.png",
+    "cat": "documentary",
+    "lang": "English",
+    "group": "Documentary",
+    "url": "http://45.251.32.131:8096/DISCOVERY_TURBO/index.m3u8",
+    "ua": "",
+    "emoji": "🎞️",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true
+  },
+  {
+    "id": 700174,
+    "name": "Investigation Discovery HD India",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INVESTIGATION_DISCOVERY/images/LOGO_HD/image.png",
+    "cat": "documentary",
+    "lang": "Hindi",
+    "group": "Documentary",
+    "url": "http://45.251.32.131:8096/INVESTIGATION_DISCOVERY_HD/index.m3u8",
+    "ua": "",
+    "emoji": "🎞️",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true,
+    "aliases": [
+      "ID HD India",
+      "Investigation Discovery India"
+    ]
+  },
+  {
+    "id": 700175,
+    "name": "TLC India",
+    "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TLC/images/LOGO_HD/image.png",
+    "cat": "lifestyle",
+    "lang": "Hindi",
+    "group": "Lifestyle",
+    "url": "http://45.251.32.131:8096/TLC/index.m3u8",
+    "ua": "",
+    "emoji": "🌿",
+    "region": "in",
+    "openSourceName": "iptv-org",
+    "proxy": true
   }
 ];
 
