@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Universal TV Guide | India &amp; Global Live TV</title>
 <script src="vendor/hls.min.js?v=1.6.19"></script>
-<script src="channels_data.js?v=14"></script>
+<script src="channels_data.js?v=15"></script>
 <script src="sportzx_proxy.js?v=3"></script>
 <style>
 :root{
@@ -751,7 +751,7 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
       </div>
       <div class="p-actions">
         <button class="pa-btn primary" onclick="openTheaterMode()">Theater</button>
-        <button class="pa-btn" onclick="openVLC()">VLC</button>
+        <button class="pa-btn" id="playerVlc" onclick="openVLC()">VLC</button>
         <button class="pa-btn" onclick="retry()">Retry</button>
         <button class="pa-btn" onclick="copyUrl()">Copy link</button>
       </div>
@@ -1520,11 +1520,14 @@ function cricketPlaylist(id) {
 
 function saveCricketPlaylist() {
   const playlist = cricketPlaylist(currentChannel?.id);
-  if (!playlist) return;
+  if (playlist) downloadPlaylist(playlist,"tv-guide-cricket.m3u");
+}
+
+function downloadPlaylist(playlist, filename) {
   const file = URL.createObjectURL(new Blob([playlist], {type: "audio/x-mpegurl"}));
   const link = document.createElement("a");
   link.href = file;
-  link.download = "tv-guide-cricket.m3u";
+  link.download = filename;
   document.body.append(link);
   link.click();
   link.remove();
@@ -1567,7 +1570,7 @@ function buildHlsErrorUI(id, title, desc, url, offerLocal = false) {
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
       ${offerLocal ? '<button class="pa-btn primary" onclick="openLocalGuide()">Open local TV Guide</button>' : ''}
       <button class="pa-btn primary" style="min-width:auto;padding:6px 14px" onclick="retry()">Retry</button>
-      <button class="pa-btn" style="min-width:auto;padding:6px 14px" onclick="openVLC()">VLC</button>
+      <button class="pa-btn" style="min-width:auto;padding:6px 14px" onclick="openVLC()">${vlcLabel(currentChannel)}</button>
       <button class="pa-btn" style="min-width:auto;padding:6px 14px" onclick="nextCh()">⏭ Next</button>
     </div>
   `;
@@ -1851,6 +1854,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, buffering, onParsed,
   let triedBackup = false;
   let netRetries = 0;
   let mediaRetries = 0;
+  let nativeStarts = 0;
 
   const setActiveInstance = (inst) => {
     if (isTheater) {
@@ -1896,8 +1900,14 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, buffering, onParsed,
     const playUrl = buildPlaybackUrl(source, rawUrl, usedProxy, playbackProxy);
     vid.onerror = null;
     vid.onresize = null;
-    if (!window.Hls?.isSupported()) {
-      if (vid.canPlayType("application/vnd.apple.mpegurl")) {
+    // Safari reports MEDIA_ERR_DECODE on these two split audio/video feeds
+    // after Hls.js remuxes them. Let Safari play the original HLS tracks.
+    const safariHls = (ch.id === 700169 || ch.id === 604) &&
+      window.navigator?.vendor === "Apple Computer, Inc." &&
+      /Version\/.*Safari\//.test(window.navigator.userAgent) &&
+      isCatalogSource(ch, source) && vid.canPlayType("application/vnd.apple.mpegurl");
+    if (safariHls || !window.Hls?.isSupported()) {
+      if (safariHls || vid.canPlayType("application/vnd.apple.mpegurl")) {
         vid.onerror = () => {
           if (ch.fanCodeTitle) {
             if (!trySwitchMirror()) onFatalUI("Match stream unavailable");
@@ -1908,6 +1918,28 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, buffering, onParsed,
         showNativeQuality(vid, isTheater);
         vid.src = playUrl;
         onParsed();
+        if (safariHls && ch.id === 700169) {
+          // Safari can fill the buffer with interlaced video but never present
+          // a frame. Give the next live segment two chances to start cleanly.
+          const attempt = ++nativeStarts;
+          setTimeout(() => {
+            if (vid.dataset.streamRequestId !== requestId || attempt !== nativeStarts ||
+                document.hidden || vid.paused || vid.ended || vid.error || vid.seeking) return;
+            const quality = vid.getVideoPlaybackQuality?.();
+            if (vid.readyState >= 2 && (!quality ||
+                quality.totalVideoFrames - quality.droppedVideoFrames > 1)) return;
+            if (attempt < 3) {
+              const relay = activeRelay(playUrl,rawUrl);
+              if (relay) playbackProxy = alternateRelay(relay);
+              showToast("Restarting Animal Planet at the live edge…");
+              loadCurrent();
+            } else {
+              vid.pause();
+              onFatalUI("Animal Planet could not start", "Safari could not decode the picture. Open the saved playlist in VLC or try Chrome.", rawUrl);
+              setDot(ch.id, "error");
+            }
+          }, attempt === 1 ? 15000 : 20000);
+        }
       } else onFatalUI("Playback Error", "HLS playback is unavailable in this browser.", rawUrl);
       return;
     }
@@ -2190,6 +2222,7 @@ function playCh(id, serverIndex = 0) {
   currentChannel = ch;
   document.getElementById("playerPanel").classList.remove("hidden");
   document.getElementById("pName").textContent = ch.name;
+  document.getElementById("playerVlc").textContent = vlcLabel(ch);
   const cats = getRegionCats();
   document.getElementById("pMeta").textContent = [ch.country, ch.lang, (cats.find(c => c.id === ch.cat) || {}).label].filter(Boolean).join(" · ");
   const logo = document.getElementById("pLogo");
@@ -2644,7 +2677,25 @@ function closePlayer() {
   releaseWake();
 }
 function retry() { if (currentChannel) (isTheaterActive ? playChInTheater : playCh)(currentChannel.id, currentChannel.serverIndex); }
-function openVLC() { if (!currentChannel?.url) return; window.location.href = `vlc://${currentChannel.url}`; showToast("Opening in VLC…"); }
+// macOS VLC accepts playlist files, but does not register the vlc: URL handler.
+function animalPlaylist(ch) {
+  if (ch?.id !== 700169 || ch.imported || ch.referer || ch.ua || !/Macintosh/.test(navigator.userAgent)) return "";
+  const original = INDIA_CHANNELS.find(item=>item.id === ch.id);
+  if (!original || !ch.url || ch.url !== original.url || !/^https?:\/\/[^\s@?#]+\.m3u8$/i.test(ch.url)) return "";
+  return "#EXTM3U\n#EXTINF:-1,Animal Planet India\n"+ch.url+"\n";
+}
+function vlcLabel(ch) { return animalPlaylist(ch) ? "Save for VLC" : "VLC"; }
+function openVLC() {
+  if (!currentChannel?.url) return;
+  const playlist=animalPlaylist(currentChannel);
+  if (playlist) {
+    downloadPlaylist(playlist,"animal-planet-india.m3u");
+    showToast("Open the downloaded playlist in VLC");
+    return;
+  }
+  window.location.href = `vlc://${currentChannel.url}`;
+  showToast("Opening in VLC…");
+}
 function copyUrl() { if (!currentChannel?.url) return; navigator.clipboard.writeText(currentChannel.url).then(() => showToast("✅ Copied!")); }
 
 function prevCh() { stepChannel(-1); }

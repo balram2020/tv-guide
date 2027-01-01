@@ -9,10 +9,11 @@ const first = 'https://tv-guide-2rm.pages.dev/proxy/';
 const second = 'https://tvguide-live.pages.dev/proxy/';
 
 function player(heights, base = first, {mode="echo", region="global", direct=false,
-    imported=false, override=false, mirrors=false, preference=null, id}={}) {
+    imported=false, override=false, mirrors=false, preference=null, id, safari=false, native=true}={}) {
   const isTheater = mode !== 'desktop' && mode !== 'silk';
   const events = new Map(), timers = new Map(), instances = [], errors = [];
   const vid = {
+    canPlayType:type=>native && type==='application/vnd.apple.mpegurl' ? 'maybe' : '',
     dataset:{}, videoHeight:heights.at(-1), currentTime:5, readyState:2,
     addEventListener:(k,v) => events.set(k,v), removeEventListener:k => events.delete(k)
   };
@@ -44,7 +45,9 @@ function player(heights, base = first, {mode="echo", region="global", direct=fal
   }
   const ctx = {
     URL, Hls, CRICKET_IDS:[301236,301237,300983],
-    window:{Hls,innerWidth:mode==='phone'?390:1129,location:{protocol:'https:'},navigator:{userAgent:mode==='silk'?'Silk/123':'Browser'}}, HLS_CONFIG:{}, isEchoMode:mode==='echo', echoHls:null, hls:null,
+    window:{Hls,innerWidth:mode==='phone'?390:1129,location:{protocol:'https:'},navigator:safari ?
+      {vendor:'Apple Computer, Inc.',userAgent:'Macintosh Version/27.3 Safari/605.1.15'} :
+      {vendor:'Google Inc.',userAgent:mode==='silk'?'Silk/123':'Chrome/159 Safari/537.36'}}, HLS_CONFIG:{}, isEchoMode:mode==='echo', echoHls:null, hls:null,
     INDIA_CHANNELS:region==='in'?[catalog]:[], GLOBAL_CHANNELS:region==='in'?[]:[catalog],
     shouldProxyInitially:()=>!direct, isProxyUrl:()=>false,
     currentChannel:ch, streamRequestCounter:0, sourcesOf:c=>c.servers || [c], syncServer(){},
@@ -63,7 +66,7 @@ function player(heights, base = first, {mode="echo", region="global", direct=fal
       api.attachHlsStream({ch,vid,isTheater,serverIndex:0,onParsed(){},onFatalUI:title=>errors.push(title)});
       await new Promise(r=>setImmediate(r));
       const active = isTheater ? ctx.echoHls : ctx.hls;
-      active.emit('parsed',{levels:heights.map(height=>({height}))});
+      active?.emit('parsed',{levels:heights.map(height=>({height}))});
       return active;
     },
     choose(value) {select.value=value;select.onchange();},
@@ -303,6 +306,31 @@ test('saved quality limits adapt to another ladder without inventing unsupported
   }
 });
 
+test('Safari uses native HLS for Animal Planet India and Safari TV on the selected guide route', async()=>{
+  for (const id of [700169,604]) {
+    for (const mode of ['desktop','theater']) {
+      const p=player([576],first,{id,mode,region:'in',safari:true});
+      await p.start();
+      assert.equal(p.instances.length,0);
+      assert.equal(p.vid.src,first+'?url='+encodeURIComponent('https://example.test/live.m3u8'));
+      assert.equal(p.select.disabled,true);
+      assert.equal(p.select.options[0].label,'Auto (browser)');
+      assert.deepEqual(p.errors,[]);
+    }
+  }
+});
+
+test('Safari native preference stays off other browsers, feeds, and unsupported players', async()=>{
+  for (const args of [{safari:false},{native:false},{imported:true},{override:true},{id:700170}]) {
+    const p=player([576],first,{id:700169,mode:'desktop',region:'in',safari:true,...args});
+    const inst=await p.start();
+    assert.equal(p.instances.length,1);
+    assert.ok(inst);
+    assert.equal(p.vid.src,undefined);
+    inst.destroy();
+  }
+});
+
 test('native playback identifies browser-managed quality',()=>{
   const control={},status={},select={replaceChildren(item){this.item=item;}},vid={videoHeight:720};
   const show=runInNewContext(playback+'\nshowNativeQuality',{
@@ -516,4 +544,27 @@ test('short segments get one idle retry, while progress keeps the original downl
   loader.destroy();
   inst.destroy();
   assert.equal(p.timers.size,0);
+});
+
+test('Safari only restarts an active Animal Planet stream that has no picture, with a bounded retry',async()=>{
+  const options={id:700169,mode:'desktop',region:'in',safari:true};
+  const p=player([576],first,options);
+  await p.start();
+  p.vid.readyState=1;
+  p.advance(15000);
+  assert.ok(p.vid.src.startsWith(second));
+  p.advance(20000);
+  assert.ok(p.vid.src.startsWith(first));
+  p.vid.pause=()=>{p.vid.paused=true;};
+  p.advance(20000);
+  assert.equal(p.errors.length,1);
+  assert.equal(p.timers.size,0);
+  for(const change of [{paused:true,readyState:1},{readyState:4},{dataset:{streamRequestId:''},readyState:1}]) {
+    const ready=player([576],first,options);
+    await ready.start();
+    Object.assign(ready.vid,change);
+    ready.advance(15000);
+    assert.equal(ready.timers.size,0);
+    assert.ok(ready.vid.src.startsWith(first));
+  }
 });

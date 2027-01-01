@@ -6195,10 +6195,21 @@ const INDIA_CHANNELS = [
     "cat": "documentary",
     "lang": "",
     "group": "Documentary",
-    "url": "https://fta.ektv.in/live/410/master.m3u8",
-    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+    "url": "https://mumt04.tangotv.in/m18aqlK4SAFARITV/index.m3u8",
+    "ua": "",
     "emoji": "🎞️",
-    "region": "in"
+    "region": "in",
+    "proxy": true,
+    "servers": [
+      {
+        "url": "https://mumt04.tangotv.in/m18aqlK4SAFARITV/index.m3u8",
+        "proxy": true
+      },
+      {
+        "url": "https://fta.ektv.in/live/410/master.m3u8",
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      }
+    ]
   },
   {
     "id": 613,
