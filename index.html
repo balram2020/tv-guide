@@ -575,6 +575,43 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
   .tv-mode .content{padding-top:10px}
   .tv-mode .section-header{margin-bottom:12px}
 }
+/* Match cards keep station choices together in the grid and list layouts. */
+#grid.sports-home{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+#grid.sports-home.list{grid-template-columns:1fr}
+@container(min-width:670px){
+  #grid.sports-home.event-pair:not(.list){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.sports-picker,.event-stations,.event-empty,.event-info,.event-station{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sports-picker,.event-next,.event-empty,.event-note{grid-column:1/-1}
+.sports-picker .action{border-radius:24px;min-height:40px;padding-inline:17px}
+.sports-picker [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#21130d;font-weight:680}
+.sports-picker [data-refresh]{margin-left:auto}
+.event-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:linear-gradient(120deg,#252b37,#191c23);
+  padding:clamp(16px,2vw,26px);border:1px solid #383d48;border-radius:18px}
+.event-card h2,.event-next h2{font-size:1.35em;line-height:1.25;letter-spacing:-.03em;overflow-wrap:anywhere}
+.event-info{font-size:.9em;color:#eef0f7;font-weight:600}
+.event-info strong{border-radius:7px;background:#183d34;color:#7bf5c6;letter-spacing:.04em;text-transform:uppercase;font-size:.88em;padding:5px 9px}
+.event-info strong::before{content:"";display:inline-block;border-radius:50%;width:.55em;height:.55em;margin-right:6px;background:currentColor;vertical-align:.1em}
+.event-time,.event-note,.event-next time,.event-next small{color:var(--text2);font-size:.95em}
+.event-stations{margin-top:auto;padding-top:7px}
+.event-station{background:#343947;border:1px solid #474d60;border-radius:12px;font-weight:600;min-height:46px;padding:10px 16px;text-align:left;gap:7px}
+.event-station:first-child,.event-station:hover,.event-station.active{background:var(--accent);border-color:var(--accent);color:#241006}
+.event-station .icon{fill:currentColor;width:1em;height:1em}
+.event-next{margin-top:12px}
+.event-next h2{margin-bottom:10px;font-size:1.15em}
+.event-next>div{display:grid;gap:8px;grid-template-columns:minmax(115px,auto) 1fr minmax(25%,auto);align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.event-next small{justify-self:end;max-width:24em}
+.event-empty{padding:22px;background:var(--bg2);border-radius:16px;justify-content:space-between}
+.event-note{font-size:.86em}
+.tv-mode .event-station,.echo-mode .event-station,.echo-mode .sports-picker .action{min-height:52px}
+.tv-mode .event-station{min-height:var(--target)}
+.tv-mode .sports-home{font-size:var(--tv-size)}
+@container(max-width:620px){
+  .sports-picker{gap:6px}
+  .sports-picker .action{padding-inline:12px}
+  .event-next>div{grid-template-columns:1fr;gap:4px}
+  .event-next small{justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -846,6 +883,7 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
 <script>
 // ── CATEGORIES CONFIG PER REGION ──
 const INDIA_CATS = [
+  {id:"events",      label:"Live Sporting Events"},
   {id:"all",         label:"All channels"},
   {id:"news",        label:"News"},
   {id:"entertainment",label:"Entertainment"},
@@ -864,6 +902,7 @@ const INDIA_CATS = [
 ];
 
 const GLOBAL_CATS = [
+  {id:"events",      label:"Live Sporting Events"},
   {id:"all",         label:"All channels"},
   {id:"news",        label:"News"},
   {id:"movies",      label:"Movies & Series"},
@@ -1003,6 +1042,7 @@ async function attachBroadcasts(matches, events, now = Date.now()) {
     }
     match.servers = servers;
     match.url = servers[0].url;
+    match.broadcastStart = start;
     match.broadcastEnd = end;
   }
   matches.sort((a,b) => Number(!!b.url) - Number(!!a.url));
@@ -1165,7 +1205,151 @@ function getRegionCats() {
   return currentRegion === "in" ? INDIA_CATS : GLOBAL_CATS;
 }
 
+// Schedules describe a programme and an existing station ID. They cannot
+// provide URLs or override the viewer's channel, server or playback preferences.
+const eventGuide = { sport:"All sports", rows:[], request:null, timer:null, status:"loading" };
+const mainSports = ["All sports","Cricket","Football","Tennis"];
+function eventGroups(channels, rows, now) {
+  const stations = new Map(channels.filter(c => c.cat === "sports" && !c.imported && !c.stationCard &&
+    (c.url || c.servers?.length)).map(c => [c.id,c]));
+  const groups = new Map(), assigned = new Set();
+  function add(ch, row) {
+    if (!ch || !Number.isFinite(row.start) || !Number.isFinite(row.end) ||
+        row.end <= now || row.start > now + 86400000 || row.end < row.start ||
+        typeof row.title !== "string" || !row.title.trim() || typeof row.sport !== "string" ||
+        !/^[A-Za-z ]{2,24}$/.test(row.sport) ||
+        !["live","fixture","programme","upcoming"].includes(row.kind)) return;
+    const upcoming = row.start > now;
+    if (!upcoming && (row.kind === "upcoming" || assigned.has(ch.id))) return;
+    const title = row.title.trim().slice(0,112);
+    const key = [row.sport,fixtureKey(title) || title.toLowerCase(),upcoming ? row.start : "now"].join("|");
+    const group = groups.get(key) || {title,sport:row.sport,start:row.start,end:row.end,
+      upcoming,live:!upcoming && row.kind !== "programme",scoreboard:row.kind==="live",stations:[]};
+    if (!group.stations.some(s => s.id === ch.id)) group.stations.push(ch);
+    if (!upcoming) assigned.add(ch.id);
+    groups.set(key,group);
+  }
+  // Prefer a named broadcast over a general programme on the same channel.
+  for (const row of rows) if (row && row.kind !== "programme") add(stations.get(row.id),row);
+  for (const ch of stations.values()) {
+    if (ch.fanCodeTitle && ch.url && ch.broadcastEnd > now && ch.id < 0) {
+      add(ch,{sport:"Cricket",title:ch.fanCodeTitle,start:ch.broadcastStart || now,end:ch.broadcastEnd,kind:"fixture"});
+    }
+  }
+  for (const row of rows) if (row?.kind === "programme") add(stations.get(row.id),row);
+  return [...groups.values()].sort((a,b) => Number(a.upcoming)-Number(b.upcoming) ||
+    Number(b.live)-Number(a.live) || a.start-b.start);
+}
+
+function stopSportEvents() {
+  clearTimeout(eventGuide.timer);
+  eventGuide.request?.abort();
+  eventGuide.request = null;
+}
+async function refreshSportEvents() {
+  if (currentCat !== "events" || document.hidden || eventGuide.request ||
+      document.getElementById("lockOverlay").style.display !== "none") return;
+  clearTimeout(eventGuide.timer);
+  const controller = eventGuide.request = new AbortController();
+  const timeout = setTimeout(() => controller.abort(),12000);
+  const region = currentRegion;
+  const feeds = ["fixtures",region === "in" ? "india" : "global"];
+  let loaded=0;
+  const rows=[];
+  await Promise.all(feeds.map(async feed => {
+    try {
+      const res = await fetch("/sports?feed="+feed,{signal:controller.signal,credentials:"omit",redirect:"error"});
+      if (!res.ok || Number(res.headers.get("Content-Length"))>300000) return;
+      const items=await res.json();
+      if (!Array.isArray(items) || eventGuide.request!==controller) return;
+      loaded++;
+      rows.push(...items.slice(0,500));
+      // A slow programme guide should not delay the first playable match.
+      if (eventGuide.status==="loading" && items.length && !controller.signal.aborted) {
+        eventGuide.rows=rows.slice();
+        renderGrid(getFiltered());
+      }
+    } catch { /* The other feed and the guide's own match list can still work. */ }
+  }));
+  clearTimeout(timeout);
+  if (eventGuide.request!==controller) return;
+  eventGuide.request=null;
+  eventGuide.rows=rows;
+  eventGuide.status=loaded===feeds.length?"ready":loaded?"partial":"error";
+  renderGrid(getFiltered());
+  const now=Date.now();
+  const change=rows.flatMap(row=>[row?.start,row?.end]).filter(t=>t>now);
+  const delay=Math.min(90000,...change.map(t=>Math.max(1000,t-now+100)));
+  eventGuide.timer=setTimeout(refreshSportEvents,delay);
+}
+
+function selectSport(name) {
+  eventGuide.sport=name;
+  renderGrid(getFiltered());
+  document.querySelector(".content").scrollTop=0;
+}
+
+function renderSportEvents(grid,channels) {
+  const focused=document.activeElement?.dataset;
+  const now=Date.now(), groups=eventGroups(channels,eventGuide.rows,now);
+  const sports=[...new Set([...mainSports,...groups.map(g=>g.sport),eventGuide.sport])];
+  const query=document.getElementById("searchBox").value.toLowerCase().trim();
+  const shown=groups.filter(g=>(eventGuide.sport==="All sports" || g.sport===eventGuide.sport) &&
+    (!query || [g.title,g.sport,g.sport==="Tennis"?"lawn tennis":g.sport==="Football"?"soccer":""]
+      .some(s=>s.toLowerCase().includes(query)) || g.stations.some(c=>matchesChannel(c,query))));
+  const active=shown.filter(g=>!g.upcoming), next=shown.filter(g=>g.upcoming).slice(0,8);
+  currentFiltered=active.flatMap(g=>g.stations);
+  currentPage=1;
+  document.getElementById("chCount").textContent=active.length+" on now";
+  for (const id of ["pagerTop","pagerBot"]) document.getElementById(id).replaceChildren();
+  const clock=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"});
+  const when=new Intl.DateTimeFormat(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"});
+  grid.classList.toggle("event-pair",active.length===2);
+  const filter=sports.map(s=>`<button class="action" data-sport="${s}" aria-pressed="${eventGuide.sport===s}">${s}</button>`).join("");
+  const card=g=>{
+    const buttons=g.stations.map(ch=>{
+      const name=ch.fanCodeTitle ? ch.servers?.[0]?.station || "Match stream" : ch.name;
+      return `<button class="event-station${currentChannel?.id===ch.id?" active":""}" data-channel="${ch.id}"
+        aria-label="Watch ${escapeText(g.title)} on ${escapeText(name)}">${icon("play")}${escapeText(name)}</button>`;
+    }).join("");
+    return `<article class="event-card">
+      <div class="event-info"><strong>${g.live?"Live":"On TV now"}</strong> ${escapeText(g.sport)}</div>
+      <h2>${escapeText(g.title)}</h2>
+      <div class="event-time">${g.scoreboard || (g.live && g.start===now)?"In progress":clock.format(g.start)+" – "+clock.format(g.end)}</div>
+      <div class="event-stations">${buttons}</div></article>`;
+  };
+  const empty = eventGuide.status==="loading"?"Checking live broadcasts…":
+    eventGuide.status==="error"?"The broadcast schedule is unavailable.":query?"No matching events on now.":
+    "No matching live broadcasts listed right now.";
+  grid.innerHTML=`<div class="sports-picker" role="group" aria-label="Filter by sport">${filter}
+      <button class="action" data-refresh>Refresh</button></div>
+    ${active.length?active.map(card).join(""):`<div class="event-empty" role="status">${empty}
+      <button class="action" data-browse>${query?"Search all channels":"Browse sports channels"}</button></div>`}
+    ${next.length?`<section class="event-next"><h2>Coming up</h2>${next.map(g=>`
+      <div><time>${when.format(g.start)}</time><span>${escapeText(g.sport)} · ${escapeText(g.title)}</span>
+      <small>${escapeText(g.stations.map(c=>c.name).join(" / "))}</small></div>`).join("")}</section>`:""}
+    <p class="event-note">${eventGuide.status==="partial"?"Some schedules are unavailable. ":""}Local times · On TV now means scheduled coverage. Live status may vary.</p>`;
+  for (const b of grid.querySelectorAll("[data-sport]")) b.onclick=()=>selectSport(b.dataset.sport);
+  for (const b of grid.querySelectorAll("[data-channel]")) b.onclick=()=>{
+    const id=Number(b.dataset.channel);
+    if (!active.some(g=>g.end>Date.now() && g.stations.some(c=>c.id===id))) {
+      renderGrid(getFiltered());refreshSportEvents();return;
+    }
+    onCardClick(id);
+  };
+  grid.querySelector("[data-refresh]").onclick=()=>{eventGuide.status="loading";refreshSportEvents();};
+  const browse=grid.querySelector("[data-browse]");
+  if (browse) browse.onclick=()=>selCat(query?"all":"sports");
+  if (isTheaterActive) return;
+  const target=[...grid.querySelectorAll("button")].find(b=>
+    (focused?.channel && focused.channel===b.dataset.channel) || (focused?.sport && focused.sport===b.dataset.sport) ||
+    (focused?.refresh!==undefined && b.dataset.refresh!==undefined));
+  if (target) target.focus({preventScroll:true});
+  else if (isTvMode && active.length && document.activeElement===document.body) tvFocus(grid.querySelector(".event-station"));
+}
+
 const iconPaths = {
+  "events": "M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
   "all": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   "list": "M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5",
   "news": "M5 20h14a2 2 0 0 0 2-2V4H7v14a2 2 0 0 1-4 0V8h4m4 0h6m-6 4h6m-6 4h3",
@@ -1200,7 +1384,7 @@ function icon(key) {
   return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (iconPaths[key] || iconPaths.general) + '"/></svg>';
 }
 
-function switchRegion(reg) {
+function switchRegion(reg,category = currentCat==="events" ? "events" : "all") {
   if (currentChannel && currentRegion !== reg) {
     if (isTheaterActive) closeTheaterMode();
     else closePlayer();
@@ -1213,14 +1397,14 @@ function switchRegion(reg) {
     button.setAttribute("aria-pressed", String(reg === key));
   }
   document.getElementById("brandBar").hidden = reg !== "in";
-  selCat("all");
+  selCat(category);
   if (reg === "in") refreshFanCode();
   else stopFanCode();
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stopFanCode();
-  else refreshFanCode();
+  if (document.hidden) { stopFanCode(); stopSportEvents(); }
+  else { refreshFanCode(); refreshSportEvents(); }
 });
 
 function renderSidebar() {
@@ -1231,11 +1415,11 @@ function renderSidebar() {
     if (ch.imported) counts.imported = (counts.imported || 0) + 1;
     if (ch.cat && ch.cat !== "imported") counts[ch.cat] = (counts[ch.cat] || 0) + 1;
   }
-  const categories = getRegionCats().filter(c => c.id === "all" || counts[c.id]);
+  const categories = getRegionCats().filter(c => c.id === "events" || c.id === "all" || counts[c.id]);
   function buttons(mobile) {
     return categories.map(c => {
       const active = currentCat === c.id;
-      const count = mobile ? "" : '<span class="cat-count">' + counts[c.id].toLocaleString() + '</span>';
+      const count = mobile || c.id === "events" ? "" : '<span class="cat-count">' + counts[c.id].toLocaleString() + '</span>';
       return `<button class="${mobile ? 'echo-cat-pill' : 'cat-btn'}${active ? ' active' : ''}" data-category="${c.id}" aria-pressed="${active}" onclick="selCat('${c.id}')">
         ${icon(c.id)}<span>${c.label}</span>${count}</button>`;
     }).join("");
@@ -1253,6 +1437,7 @@ function matchesChannel(ch, q) {
     .some(value => value && String(value).toLowerCase().includes(q));
 }
 function getFiltered() {
+  if (currentCat === "events") return currentFiltered;
   const q = document.getElementById("searchBox").value.toLowerCase().trim();
   const rows = allChs().filter(ch => matchesChannel(ch,q) &&
     (currentCat === "all" || ch.cat === currentCat || (currentCat === "imported" && ch.imported)));
@@ -1289,6 +1474,9 @@ function guidePageSize() {
   return window.innerWidth <= 1050 ? 6 : 8;
 }
 function renderGrid(filtered) {
+  const container=document.getElementById("grid");
+  container.classList.toggle("sports-home",currentCat==="events");
+  if (currentCat==="events") return renderSportEvents(container,allChs());
   const pageSize = guidePageSize();
   const focused = isTvMode && document.activeElement.dataset.channel;
   currentFiltered = filtered;
@@ -1389,11 +1577,18 @@ function showIndiaChannel(name) {
   selCat("all");
 }
 function selCat(cat) {
+  stopSportEvents();
+  if (cat==="events") {
+    eventGuide.sport="All sports";
+    eventGuide.status="loading";
+    eventGuide.rows=[];
+  }
   currentCat = cat;
   const cats = getRegionCats();
   document.getElementById("secName").textContent = (cats.find(c => c.id === cat) || cats[0]).label;
   renderSidebar();
   filterChannels();
+  if (cat==="events") refreshSportEvents();
   const active = document.querySelector(".echo-cat-pill.active");
   if (active) active.scrollIntoView({inline:"nearest",block:"nearest"});
 }
@@ -2546,7 +2741,8 @@ function tvFocusScope() {
 function tvInitialFocus() {
   if (!isTvMode) return;
   const scope = tvFocusScope();
-  if (scope === document.body) tvFocus(scope.querySelector(".ch-card.active, .ch-card, .empty button") || document.getElementById("tabIndia"));
+  if (scope === document.body) tvFocus(scope.querySelector(".event-station, .ch-card.active, .ch-card, .empty button") ||
+    scope.querySelector("[data-sport]") || document.getElementById("tabIndia"));
   else if (isTheaterActive && scope.id === "echoControls") {
     tvFocus(scope.querySelector("#echoDevice:not([hidden]) button, #echoPrompt:not([hidden])") || document.getElementById("echoPlayPauseBtn"));
   } else tvFocus(scope.querySelector("button:not(:disabled)"));
@@ -3039,6 +3235,8 @@ async function verifyAndUnlock() {
 }
 
 function lockApp() {
+  stopSportEvents();
+  eventGuide.rows=[];
   stopFanCode();
   fanCode.matches = [];
   fanCode.upcoming = [];
@@ -3125,7 +3323,7 @@ function showInitialGuide() {
       return;
     }
   }
-  switchRegion(currentRegion);
+  switchRegion(currentRegion,"events");
 }
 
 if (isAuthed) { showInitialGuide(); }
