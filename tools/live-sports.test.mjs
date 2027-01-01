@@ -23,6 +23,17 @@ test('the first view uses events in the remembered region and keeps explicit sho
   assert.equal((html.match(/label:"Live Sporting Events"/g)||[]).length,2);
 });
 
+test('Home clears any search and reopens live events in the current region',()=>{
+  const handler=html.match(/<button class="wordmark" onclick="([^"]+)"/)[1];
+  const box={value:'news'};
+  const calls=[];
+  runInNewContext(handler,{
+    document:{getElementById:id=>{assert.equal(id,'searchBox');return box;}},
+    selCat:cat=>calls.push([cat,box.value])
+  });
+  assert.deepEqual(calls,[['events','']]);
+});
+
 test('fixture names map to actual channels and never supply playback settings',()=>{
   const rows=fixtures([game],now);
   assert.deepEqual(Array.from(rows,x=>x.id),[301236,300983]);
