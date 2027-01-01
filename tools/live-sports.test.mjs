@@ -97,3 +97,35 @@ test('schedule fetch uses the Pages redirect mode and rejects redirect responses
   await assert.rejects(read('https://example.test/',new AbortController().signal,100),/unavailable/);
   assert.equal(mode,'manual');
 });
+
+test('only the GitHub Pages mirror uses the hosted sports service',()=>{
+  const code=part('function sportsScheduleUrl(', 'async function refreshSportEvents(');
+  for (const hostname of ['balram2020.github.io','tv-guide-2rm.pages.dev','127.0.0.1','balram2020.github.io.example']) {
+    const url=runInNewContext(code+'sportsScheduleUrl',{location:{hostname}});
+    const origin=hostname==='balram2020.github.io'?'https://tv-guide-2rm.pages.dev':'';
+    for (const feed of ['india','global','fixtures']) assert.equal(url(feed),origin+'/sports?feed='+feed);
+  }
+});
+
+test('cached and fresh schedules allow the GitHub Pages site without credentials',async()=>{
+  const source=script.replace(/^export /gm,'');
+  const cached=Response.json([],{headers:{'Cache-Control':'public, max-age=75'}});
+  const writes=[];
+  const caches={default:{match:async url=>url.endsWith('=global')?cached:null,put:async (_,r)=>writes.push(r)}};
+  const get=runInNewContext(source+'\nlistings=async()=>[];onRequestGet',{
+    caches,URL,Response,Headers,AbortController,setTimeout,clearTimeout
+  });
+  for (const [feed,status] of [['global',200],['fixtures',200],['unknown',400]]) {
+    const result=await get({request:new Request('https://guide.example/sports?feed='+feed,{
+      headers:{Origin:'https://other.example'}
+    }),waitUntil:()=>{}});
+    assert.equal(result.status,status);
+    assert.equal(result.headers.get('Access-Control-Allow-Origin'),'https://balram2020.github.io');
+    assert.equal(result.headers.has('Access-Control-Allow-Credentials'),false);
+    if (status===200) {
+      assert.deepEqual(await result.json(),[]);
+      assert.match(result.headers.get('Cache-Control'),/max-age=/);
+    }
+  }
+  assert.equal(writes.length,1);
+});

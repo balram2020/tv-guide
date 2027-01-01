@@ -122,7 +122,7 @@ export async function listings(feed,now,signal) {
   if (!parts.some(p=>p.status==="fulfilled")) throw Error("No scores");
   return parts.flatMap(p=>p.status==="fulfilled"?p.value:[]);
 }
-export async function onRequestGet({request,waitUntil}) {
+async function scheduleResponse({request,waitUntil}) {
   const url=new URL(request.url), feed=url.searchParams.get("feed");
   if (!["fixtures","india","global"].includes(feed)) return new Response("Unknown schedule",{status:400});
   url.search="?feed="+feed;
@@ -138,4 +138,12 @@ export async function onRequestGet({request,waitUntil}) {
   } catch {
     return Response.json([],{status:503,headers:{"Cache-Control":"no-store"}});
   } finally {clearTimeout(timer);}
+}
+
+export async function onRequestGet(context) {
+  // Add the fixed origin after cache lookup, including for existing cache entries.
+  const response = await scheduleResponse(context);
+  const headers = new Headers(response.headers);
+  headers.set("Access-Control-Allow-Origin","https://balram2020.github.io");
+  return new Response(response.body,{status:response.status,headers});
 }

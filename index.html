@@ -1246,6 +1246,11 @@ function stopSportEvents() {
   eventGuide.request?.abort();
   eventGuide.request = null;
 }
+function sportsScheduleUrl(feed) {
+  // The static GitHub Pages mirror shares the guide's public schedule service.
+  const origin = location.hostname === "balram2020.github.io" ? "https://tv-guide-2rm.pages.dev" : "";
+  return origin + "/sports?feed=" + feed;
+}
 async function refreshSportEvents() {
   if (currentCat !== "events" || document.hidden || eventGuide.request ||
       document.getElementById("lockOverlay").style.display !== "none") return;
@@ -1258,7 +1263,7 @@ async function refreshSportEvents() {
   const rows=[];
   await Promise.all(feeds.map(async feed => {
     try {
-      const res = await fetch("/sports?feed="+feed,{signal:controller.signal,credentials:"omit",redirect:"error"});
+      const res = await fetch(sportsScheduleUrl(feed),{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",redirect:"error"});
       if (!res.ok || Number(res.headers.get("Content-Length"))>300000) return;
       const items=await res.json();
       if (!Array.isArray(items) || eventGuide.request!==controller) return;
