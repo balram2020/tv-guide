@@ -74,3 +74,15 @@ test('broadcasts require a named network and a current game status',()=>{
   assert.equal(group(catalog,scores(),now)[0].upcoming,true);
   assert.equal(group(catalog,scores(),now+1001).length,0);
 });
+
+test('schedule fetch uses the Pages redirect mode and rejects redirect responses',async()=>{
+  let mode;
+  const read=runInNewContext(script.replace(/^export /gm,'')+'\nread',{
+    TextDecoder,fetch:async (_,options)=>{
+      mode=options.redirect;
+      return new Response('redirect',{status:302});
+    }
+  });
+  await assert.rejects(read('https://example.test/',new AbortController().signal,100),/unavailable/);
+  assert.equal(mode,'manual');
+});

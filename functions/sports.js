@@ -97,7 +97,7 @@ export function programmes(xml,now) {
   return rows;
 }
 async function read(url,signal,limit,gzip=false) {
-  const res=await fetch(url,{signal,redirect:"error",credentials:"omit"});
+  const res=await fetch(url,{signal,redirect:"manual"});
   if (!res.ok || !res.body) throw Error("Listings unavailable");
   const input=gzip ? res.body.pipeThrough(new DecompressionStream("gzip")) : res.body;
   const reader=input.getReader(), decoder=new TextDecoder();
