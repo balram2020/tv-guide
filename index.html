@@ -1769,14 +1769,18 @@ function fragmentLoader(base, retryOnBackup = false, progressInterval = 5000) {
         if (canReroute) {
           // A dropped socket can sit idle until the 20 s HLS timeout. Check
           // byte progress so a slow but active download gets time to finish.
+          // Star Sports has four-second segments. Two idle checks should
+          // fit in one segment, while sustained byte progress keeps it alive.
+          const duration = context.frag?.duration;
+          const interval = duration > 0 ? Math.min(progressInterval, Math.max(2000, duration * 500)) : progressInterval;
           let lastLoaded = 0;
           const checkProgress = () => {
             const loaded = this.inner.stats.loaded;
             if (loaded <= lastLoaded) return retrySegment();
             lastLoaded = loaded;
-            this.idleTimer = setTimeout(checkProgress, progressInterval);
+            this.idleTimer = setTimeout(checkProgress, interval);
           };
-          this.idleTimer = setTimeout(checkProgress, progressInterval);
+          this.idleTimer = setTimeout(checkProgress, interval);
         }
         this.inner.load({...context, url:route + path}, config, {
           ...callbacks,
@@ -1892,9 +1896,10 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
     const displayOptions = playbackOptions(compact);
     const catalog = isCatalogSource(ch, source);
     const relay = catalog ? activeRelay(playUrl, rawUrl) : null;
-    const cricket = !!relay && ch.localProxy && CRICKET_IDS.includes(ch.id);
     const discovery = catalog && DISCOVERY_IDS.includes(ch.id);
-    const retryOnBackup = !!relay && (cricket || discovery);
+    // Only exact catalogue sources on a known guide relay may use its peer.
+    // A temporary segment failure should not tear down the player's buffer.
+    const retryOnBackup = !!relay;
     const backup = alternateRelay(relay);
     // An idle transfer may take two checks to detect. For Discovery, keep
     // those checks within one target segment so the backup can catch up.
@@ -1911,8 +1916,8 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
       displayOptions.manifestLoadingTimeOut = 9000;
       displayOptions.manifestLoadingMaxRetry = 0;
     }
-    if ((cricket || ch.fanCodeTitle) && (compact || /Silk\//i.test(window.navigator?.userAgent))) {
-      // Start with a full segment in reserve on Silk, even on single-quality feeds.
+    if ((catalog || ch.fanCodeTitle) && (isTheater || /Silk\//i.test(window.navigator?.userAgent))) {
+      // Start at a segment boundary on TVs and smart displays, even for single-quality feeds.
       displayOptions.startOnSegmentBoundary = true;
       displayOptions.maxBufferLength = Math.max(30, displayOptions.maxBufferLength);
       displayOptions.maxMaxBufferLength = Math.max(40, displayOptions.maxMaxBufferLength);
@@ -2001,14 +2006,14 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         const position = vid.currentTime;
         stallTimer = setTimeout(() => {
           if (!vid.paused && !vid.seeking && vid.currentTime <= position + 0.25) recoverStream();
-        }, retryOnBackup ? 12000 : 6000);
+        }, 12000);
       }
       if (backup && !triedBackup && d.type === Hls.ErrorTypes.NETWORK_ERROR && /^(manifest|level|frag)Load(Error|TimeOut)$/.test(d.details)) {
         const status = d.response?.code || d.networkDetails?.status || 0;
         // A nonfatal fragment or playlist error is already being retried.
         // Keep the buffer and let the stall watchdog handle a real freeze.
-        const retrying = retryOnBackup && !d.details.startsWith("manifest");
-        if ((!status || status >= 500) && (d.fatal || (!retrying && vid.readyState < 3))) {
+        const starting = d.details.startsWith("manifest") && vid.readyState < 3;
+        if ((!status || status === 408 || status >= 500) && (d.fatal || starting)) {
           recoverStream();
           return;
         }
@@ -2050,7 +2055,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         if (netRetries < 2 && code !== 403 && code !== 401 && code !== 404) {
           netRetries++;
           console.log(`Auto-recovering fragment network error (${d.details})... attempt ${netRetries}/2`);
-          if (cricket && d.details?.startsWith("manifest")) inst.loadSource(playUrl);
+          if (retryOnBackup && d.details?.startsWith("manifest")) inst.loadSource(playUrl);
           else inst.startLoad();
           return;
         }

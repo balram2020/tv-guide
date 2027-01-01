@@ -44,7 +44,7 @@ function player(heights, base = first, {mode="echo", region="global", direct=fal
   }
   const ctx = {
     URL, Hls, CRICKET_IDS:[301236,301237,300983],
-    window:{Hls,location:{protocol:'https:'},navigator:{userAgent:mode==='silk'?'Silk/123':'Browser'}}, HLS_CONFIG:{}, isEchoMode:mode==='echo', echoHls:null, hls:null,
+    window:{Hls,innerWidth:mode==='phone'?390:1129,location:{protocol:'https:'},navigator:{userAgent:mode==='silk'?'Silk/123':'Browser'}}, HLS_CONFIG:{}, isEchoMode:mode==='echo', echoHls:null, hls:null,
     INDIA_CHANNELS:region==='in'?[catalog]:[], GLOBAL_CHANNELS:region==='in'?[]:[catalog],
     shouldProxyInitially:()=>!direct, isProxyUrl:()=>false,
     currentChannel:ch, streamRequestCounter:0, sourcesOf:c=>c.servers || [c], syncServer(){},
@@ -158,7 +158,9 @@ test('Discovery settings stay off unrelated, imported and overridden sources', a
     const p = player([576], first, {region:'in', ...options});
     const inst = await p.start();
     assert.equal(inst.config.liveSyncDurationCount, 3);
-    assert.equal(inst.config.startOnSegmentBoundary, undefined);
+    assert.equal(inst.config.liveSyncOnStallIncrease, 3);
+    // All catalogue channels now start on a segment boundary in theater mode.
+    assert.equal(inst.config.startOnSegmentBoundary, options.imported || options.override ? undefined : true);
     inst.destroy();
   }
 });
@@ -256,7 +258,7 @@ test('a partial transport packet is never decoded and the next segment uses the 
   assert.deepEqual(received,[376,376,188,188,502]);
 });
 
-for (const mode of ['desktop','phone','echo']) {
+for (const mode of ['desktop','phone','echo','tv']) {
   for (const region of ['in','global']) {
     test(mode+' '+region+' applies quality, downshifts and recovers on another relay',async()=>{
       const p=player([360,480,720,1080],first,{mode,region});
@@ -266,7 +268,9 @@ for (const mode of ['desktop','phone','echo']) {
       assert.equal(inst.autoLevelCapping,2);
       inst.emit('error',{details:'bufferStalledError'});
       assert.equal(inst.autoLevelCapping,1);
-      p.advance(region==='global' ? 12000 : 6000);
+      p.advance(6000);
+      assert.equal(p.instances.length,1);
+      p.advance(12000);
       assert.deepEqual(p.instances.map(i=>i.url),[first,second]);
       assert.ok(p.control.hidden);
     });
@@ -278,7 +282,7 @@ test('custom, imported and locally overridden sources reconnect in place on a pr
     const p=player([360,720],url,{mode:'desktop', ...options});
     const inst=await p.start();
     inst.emit('error',{details:'bufferStalledError'});
-    p.advance(6000);
+    p.advance(12000);
     assert.equal(p.instances.length,2);
     assert.equal(p.instances[1].target,inst.target);
   }
@@ -288,7 +292,7 @@ test('a stalled direct stream can advance to its next configured source', async(
   const p=player([480],first,{mode:'phone',direct:true,mirrors:true});
   const inst=await p.start();
   inst.emit('error',{details:'bufferStalledError'});
-  p.advance(6000);
+  p.advance(12000);
   assert.equal(p.instances[1].target,'https://example.test/alternate.m3u8');
 });
 
@@ -316,7 +320,7 @@ test('a direct catalog stream can use a detected guide relay after a prolonged s
   const p=player([360,720],first,{mode:'desktop',direct:true});
   const inst=await p.start();
   inst.emit('error',{details:'bufferStalledError'});
-  p.advance(6000);
+  p.advance(12000);
   assert.equal(p.instances[1].url,first);
   assert.equal(new URL(p.instances[1].target).searchParams.get('url'),inst.target);
 });
@@ -416,4 +420,100 @@ test('cricket retries an idle transfer, keeps a progressing one, and cancels the
     next[method]();
     assert.equal(pending.size,0);
   }
+});
+
+test('Star Sports 2 retries one dropped segment without reloading either playlist', async () => {
+  const p=player([1080], first, {mode:'tv', region:'in', id:700155});
+  const inst=await p.start();
+  assert.equal(inst.config.startOnSegmentBoundary,true);
+  const calls=[], results=[];
+  inst.constructor.DefaultConfig={loader:class {
+    stats={loaded:0};
+    load(context, config, callbacks) {
+      calls.push(context.url);
+      if (calls.length===1) return callbacks.onError({code:503},context,{},this.stats);
+      const bytes=new Uint8Array(188);
+      bytes[0]=0x47;
+      callbacks.onSuccess({data:bytes.buffer},this.stats,context,{status:200});
+    }
+    destroy() {}
+  }};
+  for (const track of ['video','audio']) {
+    const path='?url='+encodeURIComponent('https://example.test/'+track+'.ts')+'&ua=test';
+    new inst.config.fLoader({}).load({url:first+path,frag:{duration:4}},{},{
+      onError:()=>assert.fail('the second route returned a complete segment'),
+      onSuccess:(_,stats,ctx)=>results.push(ctx.url)
+    });
+    assert.equal(results.at(-1),second+path);
+  }
+  assert.deepEqual(calls,[results[0].replace(second,first),...results]);
+  assert.equal(p.instances.length,1);
+  inst.destroy();
+  assert.equal(p.timers.size,0);
+});
+
+test('nonfatal playlist and segment errors leave a buffering player intact in both regions', async () => {
+  for (const [region,id] of [['in',700155],['global',42]]) {
+    const p=player([1080],first,{mode:'tv',region,id});
+    const inst=await p.start();
+    for (const details of ['fragLoadError','levelLoadError','fragLoadTimeOut','levelLoadTimeOut']) {
+      inst.emit('error',{type:'networkError',details,response:{code:503},fatal:false});
+    }
+    assert.equal(p.instances.length,1);
+    p.events.get('playing')();
+    inst.emit('error',{details:'bufferStalledError'});
+    p.advance(6000);
+    assert.equal(p.instances.length,1);
+    p.vid.currentTime+=1;
+    p.advance(12000);
+    assert.equal(p.instances.length,1);
+    inst.emit('error',{type:'networkError',details:'fragLoadError',response:{code:503},fatal:true});
+    assert.deepEqual(p.instances.map(i=>i.url),[first,second]);
+    p.events.get('playing')();
+    p.advance(60000);
+    p.instances[1].emit('error',{details:'bufferStalledError'});
+    p.advance(12000);
+    assert.deepEqual(p.instances.map(i=>i.url),[first,second,first]);
+    p.instances.at(-1).destroy();
+    assert.equal(p.timers.size,0);
+    assert.equal(p.events.size,0);
+  }
+});
+
+test('imported and overridden streams do not retry a failed fragment on a public backup',async()=>{
+  for (const options of [{imported:true},{override:true}]) {
+    const p=player([1080],first,{mode:'tv',region:'in',id:700155,...options});
+    const inst=await p.start();
+    const paths=[];
+    inst.constructor.DefaultConfig={loader:class {
+      load(ctx,cfg,cb) {paths.push(ctx.url);cb.onError({code:503},ctx,{},{});}
+      destroy() {}
+    }};
+    const url=first+'?url='+encodeURIComponent('https://example.test/stream.ts');
+    new inst.config.fLoader({}).load({url},{},{onError(){}});
+    assert.deepEqual(paths,[url]);
+    inst.destroy();
+  }
+});
+
+test('short segments get one idle retry, while progress keeps the original download alive', async () => {
+  const p=player([1080],first,{mode:'tv',region:'in',id:700155});
+  const inst=await p.start();
+  const routes=[];
+  inst.constructor.DefaultConfig={loader:class {
+    stats={loaded:0};
+    load(ctx) {routes.push(ctx.url.split('?')[0]);}
+    destroy() {}
+  }};
+  const loader=new inst.config.fLoader({});
+  loader.load({url:first+'?url='+encodeURIComponent('https://example.test/clip.ts'),frag:{duration:4}}, {}, {});
+  loader.stats.loaded=512;
+  p.advance(2000);
+  assert.deepEqual(routes,[first]);
+  p.advance(2000);
+  p.advance(2000);
+  assert.deepEqual(routes,[first,second]);
+  loader.destroy();
+  inst.destroy();
+  assert.equal(p.timers.size,0);
 });
