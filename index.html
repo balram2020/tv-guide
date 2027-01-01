@@ -154,8 +154,24 @@ video{width:100%;height:100%;display:block;object-fit:contain}
 .vid-ov{position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:8px;color:var(--text2);
   font-size:.82rem;text-align:center;padding:14px;background:#101114;z-index:2}
-.spinner{width:32px;height:32px;border:3px solid var(--border);
-  border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+.stream-loader{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;
+  pointer-events:none;display:grid;place-items:center;padding:10px;
+  border-radius:50%;background:rgba(10,12,16,.78);box-shadow:0 2px 14px #0004
+}
+.stream-loader::before{
+  content:"";width:32px;height:32px;border:4px solid #ffffff45;
+  border-top-color:var(--accent);border-right-color:var(--accent);
+  border-radius:50%;animation:spin .85s linear infinite
+}
+/* Leave the central play button clear while the theater controls are visible. */
+.echo-controls-overlay:not(.autohide) + .stream-loader{top:30%}
+.echo-theater .stream-loader::before{width:clamp(28px,5vh,64px);height:clamp(28px,5vh,64px);border-width:clamp(4px,.55vh,7px)}
+@media(prefers-reduced-motion:reduce){
+  .stream-loader::before{animation:none}
+  .stream-loader{border-radius:16px;gap:6px}
+  .stream-loader::after{content:attr(aria-label);color:white;font-weight:600}
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 .p-info{padding:12px}
 .p-logo{width:55px;height:36px;object-fit:contain;margin-bottom:7px;
@@ -712,6 +728,7 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
     </div>
     <div class="vid-wrap">
       <video id="vid" controls playsinline></video>
+      <div class="stream-loader" id="pBuffering" role="status" aria-label="Buffering" hidden></div>
       <div class="vid-ov" id="vidOv">
         <div style="font-size:1.9rem">📺</div>
         <span>Select a channel to watch</span>
@@ -781,6 +798,7 @@ body.echo-mode aside,.echo-mode .player-panel,.echo-mode kbd{display:none}
       </div>
     </div>
   </div>
+  <div class="stream-loader" id="echoBuffering" role="status" aria-label="Buffering" hidden></div>
 </div>
 
 <!-- ECHO SHOW SETUP GUIDE MODAL -->
@@ -1823,7 +1841,7 @@ function fragmentLoader(base, retryOnBackup = false, progressInterval = 5000) {
   };
 }
 
-function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI }) {
+function attachHlsStream({ ch, serverIndex, vid, isTheater, buffering, onParsed, onFatalUI }) {
   const sources = sourcesOf(ch);
   const order = sources.map((_, i) => (serverIndex + i) % sources.length);
   let candidateIdx = 0;
@@ -1858,6 +1876,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
   };
 
   const loadCurrent = () => {
+    buffering?.start();
     const index = order[candidateIdx];
     const source = sources[index];
     const rawUrl = source.url;
@@ -2001,6 +2020,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
         clearTimeout(stallTimer);
         clearTimeout(stableTimer);
       }
+      if (!d.fatal && d.details === "bufferStalledError") buffering?.waiting();
       if (canRecover && !d.fatal && d.details === "bufferStalledError" && !vid.paused && !vid.seeking) {
         clearTimeout(stallTimer);
         const position = vid.currentTime;
@@ -2098,6 +2118,7 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
   // Hosted guides play the full HLS chain over HTTPS, including on Silk.
   // Only the local guide needs to check its loopback helper.
   if (ch.localProxy) {
+    buffering?.start();
     const route = window.location.protocol === "https:"
       ? SPORTZX_PROXY.detect()
       : SPORTZX_PROXY.localPlayback();
@@ -2117,6 +2138,51 @@ function attachHlsStream({ ch, serverIndex, vid, isTheater, onParsed, onFatalUI 
 }
 
 // ── DESKTOP PLAYER ──
+// Bind once per video. A parsed playlist can still be waiting for the first frame.
+function createBufferIndicator(vid, ring) {
+  let active = false, connecting = false, position = 0;
+  function show() {
+    position = vid.currentTime;
+    ring.hidden = false;
+  }
+  function hide() { ring.hidden = true; }
+  function waiting() {
+    if (active && !vid.paused && !vid.ended) show();
+  }
+  function checkBuffer() {
+    // A network stall with playable video in the buffer needs no indicator.
+    if (vid.readyState < 3) waiting();
+  }
+  vid.addEventListener("play", () => { connecting = false; checkBuffer(); });
+  vid.addEventListener("playing", () => { connecting = false; hide(); });
+  vid.addEventListener("waiting", waiting);
+  vid.addEventListener("stalled", checkBuffer);
+  vid.addEventListener("pause", () => {
+    // Changing sources can queue a pause from the previous channel.
+    if (!connecting && vid.paused) hide();
+  });
+  vid.addEventListener("ended", hide);
+  vid.addEventListener("timeupdate", () => {
+    if (!active || connecting || vid.paused || vid.seeking || vid.ended) return;
+    // Chrome can run the clock past the last buffered frame on video-only feeds.
+    const ranges = vid.buffered;
+    if (ranges.length && vid.currentTime > ranges.end(ranges.length - 1) + 0.25) {
+      if (ring.hidden) show();
+      return;
+    }
+    // Hls.js can recover a stall without another browser "playing" event.
+    if (!ring.hidden && vid.readyState >= 3 && vid.currentTime > position) hide();
+  });
+  return {
+    start() { active = connecting = true; show(); },
+    waiting,
+    hide,
+    stop() { active = connecting = false; hide(); }
+  };
+}
+const panelBuffer = createBufferIndicator(document.getElementById("vid"), document.getElementById("pBuffering"));
+const theaterBuffer = createBufferIndicator(document.getElementById("echoVid"), document.getElementById("echoBuffering"));
+
 function playCh(id, serverIndex = 0) {
   const ch = allChs().find(c => c.id === id);
   if (ch?.fanCodeTitle && (!ch.url || Date.now() >= ch.broadcastEnd)) return showToast("No public stream available");
@@ -2131,8 +2197,7 @@ function playCh(id, serverIndex = 0) {
   const vid = document.getElementById("vid");
   document.getElementById("pQualityControl").hidden = true;
   const ov = document.getElementById("vidOv");
-  ov.style.display = "flex";
-  ov.innerHTML = '<div class="spinner"></div><span>Connecting stream…</span>';
+  ov.style.display = "none";
   if (hls) { hls.destroy(); hls = null; }
   vid.onerror = null;
   vid.removeAttribute("src");
@@ -2142,12 +2207,16 @@ function playCh(id, serverIndex = 0) {
     serverIndex,
     vid,
     isTheater: false,
+    buffering: panelBuffer,
     onParsed: () => {
-      ov.style.display = "none";
-      vid.play().catch(() => {});
+      const request = vid.dataset.streamRequestId;
+      vid.play().catch(error => {
+        if (error.name !== "AbortError" && vid.dataset.streamRequestId === request) panelBuffer.hide();
+      });
       requestWake();
     },
     onFatalUI: (title, desc, url, offerLocal) => {
+      panelBuffer.stop();
       ov.style.display = "flex";
       ov.innerHTML = ch.fanCodeTitle ? fanCodeErrorUI() : buildHlsErrorUI(id, title, desc, url, offerLocal || ch.localProxy);
     }
@@ -2191,11 +2260,13 @@ function playChInTheater(id, serverIndex = 0) {
     serverIndex,
     vid,
     isTheater: true,
+    buffering: theaterBuffer,
     onParsed: () => {
       startTheaterVideo(vid);
       requestWake();
     },
     onFatalUI: (title, desc, url, offerLocal) => {
+      theaterBuffer.stop();
       if (ch.fanCodeTitle) {
         showTheaterPrompt("", null);
         const device = document.getElementById("echoDevice");
@@ -2235,6 +2306,7 @@ function openTheaterMode() {
 }
 
 function closeTheaterMode() {
+  theaterBuffer.stop();
   const theater = document.getElementById("echoTheater");
   clearTimeout(overlayTimer);
   if (document.fullscreenElement === theater || document.webkitFullscreenElement === theater) {
@@ -2292,7 +2364,10 @@ async function startTheaterVideo(vid) {
         vid.muted = false;
       }
     }
-    if (current()) showTheaterPrompt("Tap to play", togglePlayPause);
+    if (current()) {
+      theaterBuffer.hide();
+      showTheaterPrompt("Tap to play", togglePlayPause);
+    }
   }
 }
 
@@ -2554,6 +2629,7 @@ function setDot(id, s) {
   if (d) d.className = `dot ${s}`;
 }
 function closePlayer() {
+  panelBuffer.stop();
   document.getElementById("playerPanel").classList.add("hidden");
   if (hls) { hls.destroy(); hls = null; }
   const vid = document.getElementById("vid");
